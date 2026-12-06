@@ -9,6 +9,7 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Handler
 import android.os.Looper
+import android.os.Build
 import android.webkit.JavascriptInterface
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
@@ -18,7 +19,14 @@ import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.BackHandler
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -27,11 +35,15 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.webkit.WebViewAssetLoader
+import com.google.firebase.FirebaseApp
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -44,10 +56,23 @@ private const val FIRST_LAUNCH_KEY = "all_media_first_launch_done_v1"
 fun AllMediaWebApp(vm: MainViewModel) {
     val context = LocalContext.current
     val state by vm.state.collectAsStateWithLifecycle()
+    val notificationPermissionLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) {}
     var webView by remember { mutableStateOf<WebView?>(null) }
     var canGoBack by remember { mutableStateOf(false) }
     var pendingDownload by remember { mutableStateOf<PendingDownload?>(null) }
     var pendingQueue by remember { mutableStateOf<PendingQueue?>(null) }
+    LaunchedEffect(Unit) {
+        if (FirebaseApp.getApps(context).isNotEmpty() &&
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) !=
+            PackageManager.PERMISSION_GRANTED
+        ) {
+            notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
+    }
+
     val storagePermissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission()
     ) { granted ->
@@ -98,9 +123,10 @@ fun AllMediaWebApp(vm: MainViewModel) {
         canGoBack = webView?.canGoBack() == true
     }
 
-    AndroidView(
-        modifier = Modifier.fillMaxSize(),
-        factory = { viewContext ->
+    Box(modifier = Modifier.fillMaxSize()) {
+        AndroidView(
+            modifier = Modifier.fillMaxSize(),
+            factory = { viewContext ->
             val assetLoader = WebViewAssetLoader.Builder()
                 .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(viewContext))
                 .build()
@@ -170,9 +196,49 @@ fun AllMediaWebApp(vm: MainViewModel) {
                 }
                 loadUrl(START_PAGE)
             }
-        },
-        update = { webView = it }
-    )
+            },
+            update = { webView = it }
+        )
+
+        if (state.maintenanceMode) {
+            BackHandler(enabled = true) {}
+            Surface(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null
+                    ) {},
+                color = Bg
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(32.dp),
+                    verticalArrangement = Arrangement.Center,
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Text(
+                        text = "All Media",
+                        color = Purple,
+                        style = androidx.compose.material3.MaterialTheme.typography.titleLarge
+                    )
+                    Text(
+                        text = "Under maintenance",
+                        color = androidx.compose.material3.MaterialTheme.colorScheme.onBackground,
+                        style = androidx.compose.material3.MaterialTheme.typography.headlineSmall,
+                        modifier = Modifier.padding(top = 20.dp)
+                    )
+                    Text(
+                        text = state.maintenanceMessage,
+                        color = TextDim,
+                        style = androidx.compose.material3.MaterialTheme.typography.bodyLarge,
+                        modifier = Modifier.padding(top = 12.dp)
+                    )
+                }
+            }
+        }
+    }
 
     LaunchedEffect(state) {
         webView?.evaluateJavascript(

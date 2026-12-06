@@ -2,8 +2,19 @@ package com.videosaver.app
 
 import android.app.Application
 import android.content.Context
+import android.os.Bundle
+import android.util.Log
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.google.firebase.FirebaseApp
+import com.google.firebase.analytics.FirebaseAnalytics
+import com.google.firebase.messaging.FirebaseMessaging
+import com.google.firebase.remoteconfig.ConfigUpdate
+import com.google.firebase.remoteconfig.ConfigUpdateListener
+import com.google.firebase.remoteconfig.ConfigUpdateListenerRegistration
+import com.google.firebase.remoteconfig.FirebaseRemoteConfig
+import com.google.firebase.remoteconfig.FirebaseRemoteConfigException
+import com.google.firebase.remoteconfig.FirebaseRemoteConfigSettings
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -24,6 +35,9 @@ data class HistoryItem(
     val mime: String
 )
 
+private const val DEFAULT_MAINTENANCE_MESSAGE =
+    "All Media is temporarily unavailable while we perform maintenance. Please try again soon."
+
 data class UiState(
     val ready: Boolean = false,
     val engineStatus: String = "Preparing engine…",
@@ -36,6 +50,8 @@ data class UiState(
     val progress: Float = 0f,
     val downloadedBytes: Long = 0L,
     val statusLine: String = "",
+    val maintenanceMode: Boolean = false,
+    val maintenanceMessage: String = DEFAULT_MAINTENANCE_MESSAGE,
     val message: String? = null,
     val history: List<HistoryItem> = emptyList(),
     val queue: List<QueuedDownload> = emptyList()
@@ -54,8 +70,16 @@ data class QueuedDownload(
 
 class MainViewModel(application: Application) : AndroidViewModel(application) {
 
+    companion object {
+        private const val TAG = "AllMediaFirebase"
+        private const val REMOTE_MAINTENANCE_MODE = "maintenance_mode"
+        private const val REMOTE_MAINTENANCE_MESSAGE = "maintenance_message"
+    }
+
     private val ctx: Application get() = getApplication()
     private val prefs = ctx.getSharedPreferences("history", Context.MODE_PRIVATE)
+    private var firebaseAnalytics: FirebaseAnalytics? = null
+    private var remoteConfigRegistration: ConfigUpdateListenerRegistration? = null
 
     private val _state = MutableStateFlow(UiState())
     val state: StateFlow<UiState> = _state.asStateFlow()
@@ -68,6 +92,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     init {
         _state.update { it.copy(history = loadHistory()) }
+        initializeFirebase()
         viewModelScope.launch(Dispatchers.IO) {
             try {
                 Engine.init(ctx)
@@ -87,6 +112,79 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 _state.update { it.copy(error = "Engine failed to start: ${e.message}", engineStatus = "") }
             }
         }
+    }
+
+    private fun initializeFirebase() {
+        val firebaseApp = FirebaseApp.getApps(ctx).firstOrNull()
+        if (firebaseApp == null) {
+            Log.w(TAG, "Firebase is not configured; add app/google-services.json to enable cloud features.")
+            return
+        }
+
+        firebaseAnalytics = FirebaseAnalytics.getInstance(ctx)
+        FirebaseMessaging.getInstance(firebaseApp)
+            .subscribeToTopic(AppFirebaseMessagingService.ANNOUNCEMENTS_TOPIC)
+            .addOnFailureListener { error ->
+                Log.w(TAG, "Could not subscribe to announcement notifications", error)
+            }
+
+        val remoteConfig = FirebaseRemoteConfig.getInstance(firebaseApp)
+        remoteConfig.setConfigSettingsAsync(
+            FirebaseRemoteConfigSettings.Builder()
+                .setMinimumFetchIntervalInSeconds(3600)
+                .build()
+        )
+        remoteConfig.setDefaultsAsync(
+            mapOf<String, Any>(
+                REMOTE_MAINTENANCE_MODE to false,
+                REMOTE_MAINTENANCE_MESSAGE to DEFAULT_MAINTENANCE_MESSAGE
+            )
+        ).addOnCompleteListener { defaults ->
+            if (!defaults.isSuccessful) {
+                Log.w(TAG, "Could not set Remote Config defaults", defaults.exception)
+            }
+            remoteConfig.fetchAndActivate().addOnCompleteListener { fetch ->
+                if (fetch.isSuccessful) {
+                    updateMaintenanceState(remoteConfig)
+                } else {
+                    Log.w(TAG, "Could not fetch Remote Config", fetch.exception)
+                    updateMaintenanceState(remoteConfig)
+                }
+            }
+        }
+        remoteConfigRegistration = remoteConfig.addOnConfigUpdateListener(object : ConfigUpdateListener {
+            override fun onUpdate(configUpdate: ConfigUpdate) {
+                remoteConfig.activate().addOnCompleteListener { activation ->
+                    if (activation.isSuccessful) {
+                        updateMaintenanceState(remoteConfig)
+                    } else {
+                        Log.w(TAG, "Could not activate Remote Config update", activation.exception)
+                    }
+                }
+            }
+
+            override fun onError(error: FirebaseRemoteConfigException) {
+                Log.w(TAG, "Remote Config real-time updates are unavailable", error)
+            }
+        })
+    }
+
+    private fun updateMaintenanceState(remoteConfig: FirebaseRemoteConfig) {
+        val maintenanceMode = remoteConfig.getBoolean(REMOTE_MAINTENANCE_MODE)
+        val maintenanceMessage = remoteConfig.getString(REMOTE_MAINTENANCE_MESSAGE)
+            .ifBlank { DEFAULT_MAINTENANCE_MESSAGE }
+        _state.update {
+            it.copy(
+                maintenanceMode = maintenanceMode,
+                maintenanceMessage = maintenanceMessage
+            )
+        }
+        if (!maintenanceMode) startQueueWorker()
+    }
+
+    override fun onCleared() {
+        remoteConfigRegistration?.remove()
+        super.onCleared()
     }
 
     fun onLinkChange(text: String) {
@@ -112,6 +210,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun analyze() {
+        if (_state.value.maintenanceMode) return
         val url = extractUrl(_state.value.link)
         if (url == null) {
             _state.update { it.copy(error = "Please paste a valid link (starting with http:// or https://).") }
@@ -128,6 +227,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             try {
                 val meta = Engine.analyze(url)
                 _state.update { it.copy(analyzing = false, info = meta) }
+                firebaseAnalytics?.logEvent(
+                    "media_link_analyzed",
+                    Bundle().apply { putString("source_site", meta.site) }
+                )
             } catch (e: Exception) {
                 _state.update { it.copy(analyzing = false, error = friendlyError(e)) }
             }
@@ -143,7 +246,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private suspend fun performDownload(audioOnly: Boolean, audioFormat: String) {
         val st = _state.value
         val info = st.info ?: return
-        if (st.downloading || !st.ready) return
+        if (st.downloading || !st.ready || st.maintenanceMode) return
         val id = UUID.randomUUID().toString().take(8)
         processId = id
         cancelled = false
@@ -196,6 +299,14 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 time = System.currentTimeMillis(),
                 mime = Storage.mimeOf(file.name)
             )
+            firebaseAnalytics?.logEvent(
+                "download_completed",
+                Bundle().apply {
+                    putLong("file_size_bytes", item.size)
+                    putLong("quality_height", height.toLong())
+                    putString("media_type", if (audioOnly) "audio" else "video")
+                }
+            )
             val newHistory = (listOf(item) + _state.value.history).take(30)
             saveHistory(newHistory)
             _state.update {
@@ -220,6 +331,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun enqueueDownloads(urls: List<String>, height: Int, audioOnly: Boolean, audioFormat: String) {
+        if (_state.value.maintenanceMode) return
         val entries = urls.mapNotNull { extractUrl(it) }.distinct().map { url ->
             QueuedDownload(
                 id = UUID.randomUUID().toString(),
@@ -260,9 +372,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     private fun startQueueWorker() {
-        if (queueWorker?.isActive == true || !_state.value.ready) return
+        if (queueWorker?.isActive == true || !_state.value.ready || _state.value.maintenanceMode) return
         queueWorker = viewModelScope.launch(Dispatchers.IO) {
-            while (true) {
+            while (!_state.value.maintenanceMode) {
                 val next = _state.value.queue.firstOrNull { it.status == "Waiting" } ?: break
                 _state.update { current ->
                     current.copy(
@@ -276,10 +388,22 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 }
                 try {
                     val metadata = Engine.analyze(next.url)
+                    if (_state.value.maintenanceMode) {
+                        _state.update { current ->
+                            current.copy(
+                                queue = current.queue.map {
+                                    if (it.id == next.id) it.copy(status = "Waiting") else it
+                                }
+                            )
+                        }
+                        break
+                    }
                     _state.update {
                         it.copy(
                             info = metadata,
                             selectedHeight = next.height,
+                            error = null,
+                            message = null,
                             queue = it.queue.map { queued ->
                                 if (queued.id == next.id) queued.copy(status = "Downloading") else queued
                             }
@@ -292,11 +416,19 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                         current.copy(
                             queue = current.queue.map {
                                 if (it.id == next.id) {
-                                    it.copy(status = if (finished) "Completed" else "Failed", error = current.error)
+                                    it.copy(
+                                        status = when {
+                                            finished -> "Completed"
+                                            current.maintenanceMode -> "Waiting"
+                                            else -> "Failed"
+                                        },
+                                        error = if (current.maintenanceMode) null else current.error
+                                    )
                                 } else it
                             }
                         )
                     }
+                    if (_state.value.maintenanceMode) break
                 } catch (e: Exception) {
                     _state.update { current ->
                         current.copy(
@@ -310,6 +442,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 }
             }
             queueWorker = null
+            if (!_state.value.maintenanceMode && _state.value.queue.any { it.status == "Waiting" }) {
+                startQueueWorker()
+            }
         }
     }
 

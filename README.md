@@ -17,6 +17,24 @@ Android app ka APK GitHub Actions se banane ke liye:
 Manual build ke liye Android Studio me project folder open karke Gradle sync karo,
 phir `:app:assembleDebug` run karo. Is project ke liye JDK 17 aur Android SDK 34 chahiye.
 
+## Firebase controls
+
+Firebase Android app ka package name `com.videosave.app` hai. `google-services.json`
+`app/google-services.json` me rakha gaya hai; Google Services aur Crashlytics Gradle plugins
+build ke waqt apply hote hain.
+
+- **Maintenance mode:** Firebase Remote Config me `maintenance_mode` (Boolean) aur
+  `maintenance_message` (String) parameters banao. `maintenance_mode=true` publish karne par
+  app real-time full-screen maintenance screen dikhati hai; false karne par normal app use aur
+  waiting downloads resume hote hain. Firebase Remote Config ka real-time update listener enabled hai.
+- **Push announcements:** Firebase Cloud Messaging me `all_users` topic ko target karke
+  notification bhejo. App launch par topic subscribe karti hai; Android 13+ par notification
+  permission maangi jayegi.
+- **In-app messages:** Firebase In-App Messaging me campaign banao aur Analytics events
+  (`media_link_analyzed`, `download_completed`) ko targeting/triggers ke liye use karo.
+- **Analytics and crash reports:** Analytics me link analysis/download completion events record
+  hote hain (video URLs record nahi hote); Crashlytics SDK automatic crash reports bhejta hai.
+
 ## Notes
 - App ka naam **All Media** hai.
 - Pehli baar app kholne par Ayush Welcome screen dikhegi; **Start App** dabane ke baad woh dobara nahi dikhegi.
