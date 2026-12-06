@@ -72,7 +72,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     companion object {
         private const val TAG = "AllMediaFirebase"
-        private const val REMOTE_MAINTENANCE_MODE = "maintenance_mode"
+        private const val REMOTE_MAINTENANCE_MODE = "maintenance_mode1"
         private const val REMOTE_MAINTENANCE_MESSAGE = "maintenance_message"
     }
 

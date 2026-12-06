@@ -23,8 +23,8 @@ Firebase Android app ka package name `com.videosave.app` hai. `google-services.j
 `app/google-services.json` me rakha gaya hai; Google Services aur Crashlytics Gradle plugins
 build ke waqt apply hote hain.
 
-- **Maintenance mode:** Firebase Remote Config me `maintenance_mode` (Boolean) aur
-  `maintenance_message` (String) parameters banao. `maintenance_mode=true` publish karne par
+- **Maintenance mode:** Firebase Remote Config me `maintenance_mode1` (Boolean) aur
+  `maintenance_message` (String) parameters banao. `maintenance_mode1=true` publish karne par
   app real-time full-screen maintenance screen dikhati hai; false karne par normal app use aur
   waiting downloads resume hote hain. Firebase Remote Config ka real-time update listener enabled hai.
 - **Push announcements:** Firebase Cloud Messaging me `all_users` topic ko target karke
