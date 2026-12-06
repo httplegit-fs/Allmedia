@@ -122,7 +122,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
 
         firebaseAnalytics = FirebaseAnalytics.getInstance(ctx)
-        FirebaseMessaging.getInstance(firebaseApp)
+        FirebaseMessaging.getInstance()
             .subscribeToTopic(AppFirebaseMessagingService.ANNOUNCEMENTS_TOPIC)
             .addOnFailureListener { error ->
                 Log.w(TAG, "Could not subscribe to announcement notifications", error)

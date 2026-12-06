@@ -11,7 +11,7 @@ import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
-import com.google.firebase.FirebaseApp
+import com.google.firebase.messaging.FirebaseMessaging
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
 
@@ -32,7 +32,7 @@ class AppFirebaseMessagingService : FirebaseMessagingService() {
     }
 
     private fun subscribeToAnnouncements() {
-        com.google.firebase.messaging.FirebaseMessaging.getInstance(FirebaseApp.getInstance())
+        FirebaseMessaging.getInstance()
             .subscribeToTopic(ANNOUNCEMENTS_TOPIC)
             .addOnFailureListener { error ->
                 Log.w(TAG, "Could not subscribe to announcement notifications", error)
