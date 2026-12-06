@@ -1,0 +1,1 @@
+proguard: keep all

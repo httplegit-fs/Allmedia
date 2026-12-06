@@ -1,0 +1,341 @@
+package com.videosaver.app
+
+import android.Manifest
+import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.net.Uri
+import android.os.Build
+import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.core.content.ContextCompat
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import coil.compose.AsyncImage
+
+@Composable
+fun AppScreen(vm: MainViewModel) {
+    val s by vm.state.collectAsStateWithLifecycle()
+    val ctx = LocalContext.current
+
+    val permLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
+    LaunchedEffect(Unit) {
+        if (Build.VERSION.SDK_INT <= 28 &&
+            ContextCompat.checkSelfPermission(ctx, Manifest.permission.WRITE_EXTERNAL_STORAGE)
+            != PackageManager.PERMISSION_GRANTED
+        ) {
+            permLauncher.launch(Manifest.permission.WRITE_EXTERNAL_STORAGE)
+        }
+    }
+
+    LazyColumn(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Bg)
+            .statusBarsPadding()
+            .navigationBarsPadding(),
+        contentPadding = PaddingValues(16.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp)
+    ) {
+        item { Header(s) }
+        item { LinkCard(s, vm) }
+        s.error?.let { e -> item { ErrorCard(e) } }
+        if (s.analyzing) item { LoadingCard() }
+        s.info?.let { info -> item { InfoCard(info, s, vm) } }
+        if (s.downloading) item { ProgressCard(s, vm) }
+        s.message?.let { m -> item { MessageCard(m, vm) } }
+        if (s.history.isNotEmpty()) {
+            item {
+                Text(
+                    "Recent downloads",
+                    color = TextDim,
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier.padding(top = 6.dp)
+                )
+            }
+            items(s.history, key = { it.uri + it.time }) { h -> HistoryRow(h, vm) }
+        }
+        item { Footer(vm, s) }
+    }
+}
+
+@Composable
+private fun Header(s: UiState) {
+    Column(Modifier.padding(top = 8.dp)) {
+        Text(
+            "Video Saver",
+            style = TextStyle(
+                brush = Brush.linearGradient(listOf(Purple, Cyan)),
+                fontSize = 32.sp,
+                fontWeight = FontWeight.ExtraBold
+            )
+        )
+        Text("1000+ sites  ·  one link  ·  up to 4K", color = TextDim, fontSize = 14.sp)
+        if (!s.ready && s.engineStatus.isNotBlank()) {
+            Spacer(Modifier.size(8.dp))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                CircularProgressIndicator(Modifier.size(14.dp), strokeWidth = 2.dp, color = Cyan)
+                Spacer(Modifier.width(8.dp))
+                Text(s.engineStatus, color = Cyan, fontSize = 12.sp)
+            }
+        }
+    }
+}
+
+@Composable
+private fun LinkCard(s: UiState, vm: MainViewModel) {
+    val clipboard = LocalClipboardManager.current
+    Card(colors = CardDefaults.cardColors(containerColor = Surface1), shape = RoundedCornerShape(20.dp)) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            OutlinedTextField(
+                value = s.link,
+                onValueChange = { vm.onLinkChange(it) },
+                modifier = Modifier.fillMaxWidth(),
+                label = { Text("Paste video link") },
+                singleLine = true,
+                shape = RoundedCornerShape(14.dp),
+                trailingIcon = {
+                    TextButton(onClick = {
+                        clipboard.getText()?.text?.let { vm.onLinkChange(it) }
+                    }) { Text("Paste") }
+                }
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Button(
+                    onClick = { vm.analyze() },
+                    enabled = s.ready && !s.analyzing && !s.downloading && s.link.isNotBlank(),
+                    modifier = Modifier.weight(1f),
+                    shape = RoundedCornerShape(14.dp)
+                ) { Text("🔍  Analyze") }
+                if (s.link.isNotEmpty()) {
+                    OutlinedButton(onClick = { vm.clear() }, shape = RoundedCornerShape(14.dp)) {
+                        Text("Clear")
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ErrorCard(text: String) {
+    Card(colors = CardDefaults.cardColors(containerColor = ErrorBg), shape = RoundedCornerShape(16.dp)) {
+        Column(Modifier.padding(16.dp)) {
+            Text("❌  Couldn't continue", fontWeight = FontWeight.Bold)
+            Spacer(Modifier.size(6.dp))
+            Text(text, color = TextDim, fontSize = 13.sp)
+        }
+    }
+}
+
+@Composable
+private fun LoadingCard() {
+    Card(colors = CardDefaults.cardColors(containerColor = Surface1), shape = RoundedCornerShape(16.dp)) {
+        Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+            CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp, color = Cyan)
+            Spacer(Modifier.width(12.dp))
+            Text("Reading your link…", color = TextDim)
+        }
+    }
+}
+
+private fun qualityLabel(q: Quality): String =
+    "${q.height}p" + if (q.sizeBytes > 0) "  ·  ~${humanSize(q.sizeBytes)}" else ""
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun InfoCard(info: VideoMeta, s: UiState, vm: MainViewModel) {
+    Card(colors = CardDefaults.cardColors(containerColor = Surface1), shape = RoundedCornerShape(20.dp)) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            if (info.thumbnail.startsWith("http")) {
+                AsyncImage(
+                    model = info.thumbnail,
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .aspectRatio(16f / 9f)
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(Surface2)
+                )
+            }
+            Text(info.title, fontWeight = FontWeight.Bold, fontSize = 17.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            val meta = buildList {
+                if (info.uploader.isNotBlank()) add("👤 ${info.uploader}")
+                if (info.durationSec > 0) add("⏱ ${fmtDur(info.durationSec)}")
+                add("🌐 ${info.site}")
+            }.joinToString("   ")
+            Text(meta, color = TextDim, fontSize = 13.sp)
+
+            if (info.qualities.isNotEmpty()) {
+                Text("Quality", color = TextDim, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FilterChip(
+                        selected = s.selectedHeight == 0,
+                        onClick = { vm.selectQuality(0) },
+                        label = { Text("⭐ Best") }
+                    )
+                    info.qualities.forEach { q ->
+                        FilterChip(
+                            selected = s.selectedHeight == q.height,
+                            onClick = { vm.selectQuality(q.height) },
+                            label = { Text(qualityLabel(q)) }
+                        )
+                    }
+                }
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Button(
+                    onClick = { vm.download(false) },
+                    enabled = !s.downloading,
+                    modifier = Modifier.weight(1f),
+                    shape = RoundedCornerShape(14.dp)
+                ) { Text("⬇  Download") }
+                OutlinedButton(
+                    onClick = { vm.download(true) },
+                    enabled = !s.downloading,
+                    shape = RoundedCornerShape(14.dp)
+                ) { Text("🎧  MP3") }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ProgressCard(s: UiState, vm: MainViewModel) {
+    Card(colors = CardDefaults.cardColors(containerColor = Surface2), shape = RoundedCornerShape(20.dp)) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text("⬇️  Downloading", fontWeight = FontWeight.Bold)
+            if (s.progress > 0f) {
+                LinearProgressIndicator(
+                    progress = { s.progress / 100f },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(8.dp)),
+                    color = Cyan,
+                    trackColor = Surface1
+                )
+            } else {
+                LinearProgressIndicator(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(8.dp)),
+                    color = Cyan,
+                    trackColor = Surface1
+                )
+            }
+            Text(s.statusLine, color = TextDim, fontSize = 13.sp)
+            OutlinedButton(onClick = { vm.cancel() }, shape = RoundedCornerShape(14.dp)) {
+                Text("✖  Cancel")
+            }
+        }
+    }
+}
+
+@Composable
+private fun MessageCard(text: String, vm: MainViewModel) {
+    Card(colors = CardDefaults.cardColors(containerColor = Surface1), shape = RoundedCornerShape(16.dp)) {
+        Row(Modifier.padding(start = 16.dp, top = 8.dp, bottom = 8.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(text, modifier = Modifier.weight(1f), fontSize = 14.sp)
+            TextButton(onClick = { vm.dismissMessage() }) { Text("OK") }
+        }
+    }
+}
+
+@Composable
+private fun HistoryRow(h: HistoryItem, vm: MainViewModel) {
+    val ctx = LocalContext.current
+    Card(colors = CardDefaults.cardColors(containerColor = Surface1), shape = RoundedCornerShape(16.dp)) {
+        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(h.name, maxLines = 2, overflow = TextOverflow.Ellipsis, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+            Text(humanSize(h.size), color = TextDim, fontSize = 12.sp)
+            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                TextButton(onClick = { openFile(ctx, h) }) { Text("▶ Open") }
+                TextButton(onClick = { shareFile(ctx, h) }) { Text("↗ Share") }
+                TextButton(onClick = { vm.removeFromHistory(h) }) { Text("🗑 Remove") }
+            }
+        }
+    }
+}
+
+@Composable
+private fun Footer(vm: MainViewModel, s: UiState) {
+    Column(Modifier.fillMaxWidth().padding(vertical = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        TextButton(onClick = { vm.updateEngine() }, enabled = !s.downloading) {
+            Text("🔄  Update download engine", color = Cyan)
+        }
+        Text(
+            "Only download content you have the right to save.",
+            color = TextDim,
+            fontSize = 11.sp
+        )
+    }
+}
+
+private fun openFile(ctx: Context, h: HistoryItem) {
+    val i = Intent(Intent.ACTION_VIEW)
+        .setDataAndType(Uri.parse(h.uri), h.mime)
+        .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
+    try {
+        ctx.startActivity(i)
+    } catch (_: Exception) {
+        Toast.makeText(ctx, "No app found to open this file", Toast.LENGTH_SHORT).show()
+    }
+}
+
+private fun shareFile(ctx: Context, h: HistoryItem) {
+    val send = Intent(Intent.ACTION_SEND)
+        .setType(h.mime)
+        .putExtra(Intent.EXTRA_STREAM, Uri.parse(h.uri))
+        .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+    try {
+        ctx.startActivity(Intent.createChooser(send, "Share").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+    } catch (_: Exception) {
+        Toast.makeText(ctx, "Could not share this file", Toast.LENGTH_SHORT).show()
+    }
+}
