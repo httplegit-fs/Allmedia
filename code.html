@@ -1,0 +1,242 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — ALL Media By Ayush</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#EFA950',
+        'canvas-top': '#1A1A1A',
+        'canvas-bottom': '#0E0E0E',
+        'on-canvas': '#E5E5E5',
+        'on-canvas-muted': '#A3A3A3',
+        'light-primary': '#865300',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EFA950',
+        'light-on-primary-container': '#673F00',
+        'light-secondary': '#765936',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#FFF8F4',
+        'light-surface-container-low': '#FEF1E7',
+        'light-surface-container': '#F9ECE1',
+        'light-on-surface': '#201B14',
+        'light-on-surface-variant': '#514537',
+        'light-outline': '#847465',
+        'light-outline-variant': '#D6C3B1',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'dark-primary': '#FFC98A',
+        'dark-on-primary': '#472A00',
+        'dark-primary-container': '#EFA950',
+        'dark-on-primary-container': '#673F00',
+        'dark-secondary': '#E7C095',
+        'dark-on-secondary': '#432B0C',
+        'dark-surface': '#141414',
+        'dark-surface-container-low': '#1A1A1A',
+        'dark-surface-container': '#222222',
+        'dark-on-surface': '#EDE0D6',
+        'dark-on-surface-variant': '#B8B8B8',
+        'dark-outline': '#8C8C8C',
+        'dark-outline-variant': '#3D3D3D',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '1.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '1px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '4px', fontWeight: '300' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '6px', fontWeight: '300' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '3px', fontWeight: '400' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Geist:wght@300;400;500;600&amp;family=Great+Vibes&amp;family=Space+Grotesk:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <style>
+    .avatar-perspective {
+      perspective: 900px;
+    }
+    .avatar-flip-card {
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .avatar-flip-card.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .avatar-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transition: opacity 0.2s ease;
+    }
+    .avatar-face-back {
+      transform: rotateY(180deg);
+      opacity: 0;
+    }
+    .avatar-flip-card.is-flipped .avatar-face-back {
+      opacity: 1;
+    }
+    .avatar-flip-card.is-flipped .avatar-face-front {
+      opacity: 0;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .avatar-flip-card { transition: none; }
+    }
+  </style>
+  <style id="perf-120hz">
+    html, body { scroll-behavior: smooth; overscroll-behavior-y: contain; }
+    button, a { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+    .avatar-flip-card { will-change: transform; }
+  </style>
+  <style id="theme-overrides">
+    html.light body { background-color: #FFF8F4 !important; color: #201B14 !important; }
+    html.light .bg-dark-surface { background-color: #FFF8F4 !important; }
+    html.light .bg-dark-surface-container { background-color: #F9ECE1 !important; }
+    html.light .bg-dark-surface-container-low { background-color: #FEF1E7 !important; }
+    html.light .text-on-canvas { color: #201B14 !important; }
+    html.light .text-on-canvas-muted { color: #514537 !important; }
+    html.light .text-accent { color: #865300 !important; }
+    html.light .border-dark-outline-variant { border-color: #D6C3B1 !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-on-canvas antialiased selection:bg-accent selection:text-dark-on-primary">
+
+  <div class="min-h-[884px] flex flex-col bg-dark-surface px-page-margin pt-gutter-lg pb-gutter-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Bar: Back Arrow + About -->
+    <header class="flex items-center gap-gutter-md pb-gutter-xl">
+      <button type="button" onclick="handleAndroidBack()" aria-label="Back" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-on-canvas transition-opacity duration-state-change hover:opacity-75 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+      </button>
+      <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-canvas">About</h1>
+    </header>
+
+    <main class="flex-1 w-full max-w-sm mx-auto flex flex-col items-center pt-gutter-md gap-gutter-xl">
+
+      <!-- Flippable Circular Avatar + Script App Name + Version Pill (no DEBUG pill) -->
+      <div class="flex flex-col items-center gap-gutter-md">
+        <button id="avatar-flip-btn" type="button" onclick="flipAvatar()" aria-label="Flip developer avatar" aria-pressed="false" class="avatar-perspective w-28 h-28 rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent cursor-pointer">
+          <span id="avatar-flip-card" class="avatar-flip-card relative block w-full h-full rounded-full">
+            <!-- Front Face: Monochrome Portrait -->
+            <span class="avatar-face avatar-face-front absolute inset-0 rounded-full overflow-hidden border border-dark-outline-variant bg-dark-surface-container block">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDi09cbvVGumaAXYuVb_F1uRv-dpILp9mZzErJDjvLcU5UM2sYIKnk0BnyBNBFTCZ5cJJhC-XnYk375Pi_nbKcKFkzi9I8wQcvOjDMOagHXQpGhbfDpF7UjHDUZQ5gBPm9Rk5zk6vbKpc51Dz31uSIxZDzBksoLKapU53dvgi1osvdn4ZBF7Xk73JI1n2aU2N7pyXpl-pXh_yZninEDAJrYaqWzeSJFMHgjK4HzYaMTmWdCfo8_gChglVM" alt="Ayush developer avatar" class="w-full h-full object-cover">
+            </span>
+            <!-- Back Face: Flipped Developer Emblem -->
+            <span class="avatar-face avatar-face-back absolute inset-0 rounded-full border border-accent bg-dark-surface-container flex flex-col items-center justify-center gap-gutter-xs p-gutter-sm">
+              <span class="font-headline text-title-lg text-accent">~ Ayush</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-canvas-muted">Developer</span>
+            </span>
+          </span>
+        </button>
+
+        <!-- Cursive Script App Title -->
+        <p data-design-text-token="display-lg-mobile" class="text-display-lg-mobile text-on-canvas text-center" style="font-family: &#39;Great Vibes&#39;, cursive; font-size: 34px; line-height: 42px; letter-spacing: 0.5px;">All Media</p>
+
+        <!-- Version Pill Only (DEBUG intentionally omitted) -->
+        <span data-design-text-token="label-sm" class="inline-flex items-center rounded-md bg-dark-surface-container px-gutter-sm py-gutter-xs font-label text-label-sm text-on-canvas-muted tabular-nums">2.4.0</span>
+      </div>
+
+      <!-- Developer Section -->
+      <section aria-label="Developer" class="w-full flex flex-col gap-gutter-sm pt-gutter-md">
+        <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-canvas-muted uppercase tracking-wider px-gutter-xs">Developer</span>
+        <div class="w-full rounded-2xl bg-dark-surface-container px-gutter-md py-gutter-md">
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-canvas">Developed by ~ Ayush</p>
+        </div>
+      </section>
+
+      <!-- Telegram Contact Section -->
+      <section aria-label="Telegram" class="w-full flex flex-col gap-gutter-sm">
+        <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-canvas-muted uppercase tracking-wider px-gutter-xs">Telegram</span>
+        <a href="https://t.me/Zerotracechatbot" target="_blank" rel="noopener noreferrer" aria-label="Open @Zerotracechatbot on Telegram" class="w-full rounded-2xl bg-dark-surface-container px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm text-on-canvas hover:text-accent transition-colors duration-state-change active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <span class="material-symbols-outlined text-accent text-title-lg shrink-0" aria-hidden="true">send</span>
+            <span data-design-text-token="body-lg" class="font-body text-body-lg truncate">@Zerotracechatbot</span>
+          </div>
+          <span class="material-symbols-outlined text-body-lg text-on-canvas-muted shrink-0" aria-hidden="true">open_in_new</span>
+        </a>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script>
+    const THEME_KEY = 'all_media_theme_v1';
+    function applyStoredTheme() {
+      let mode = 'dark';
+      try { mode = localStorage.getItem(THEME_KEY) || 'dark'; } catch (e) {}
+      let effective = mode;
+      if (mode === 'system') {
+        try { effective = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; } catch (e) { effective = 'dark'; }
+      }
+      document.documentElement.classList.toggle('dark', effective === 'dark');
+      document.documentElement.classList.toggle('light', effective === 'light');
+    }
+    applyStoredTheme();
+
+    function handleAndroidBack() {
+      if (window.history.length > 1) window.history.back();
+      else window.location.href = '../home/BlackHoleHome.html';
+    }
+
+    function flipAvatar() {
+      const card = document.getElementById('avatar-flip-card');
+      const btn = document.getElementById('avatar-flip-btn');
+      if (!card || !btn) return;
+      const flipped = card.classList.toggle('is-flipped');
+      btn.setAttribute('aria-pressed', String(flipped));
+    }
+  </script>
+
+
+
+</body></html>
