@@ -310,6 +310,15 @@ private fun stateJson(state: UiState): String {
             .put("site", metadata.site)
             .put("qualities", qualities)
     }
+    val storage = state.storageSummary?.let { summary ->
+        JSONObject()
+            .put("videoBytes", summary.videoBytes)
+            .put("audioBytes", summary.audioBytes)
+            .put("cacheBytes", summary.cacheBytes)
+            .put("managedBytes", summary.managedBytes)
+            .put("deviceTotalBytes", summary.deviceTotalBytes)
+            .put("deviceAvailableBytes", summary.deviceAvailableBytes)
+    }
     return JSONObject()
         .put("link", state.link)
         .put("ready", state.ready)
@@ -318,6 +327,10 @@ private fun stateJson(state: UiState): String {
         .put("downloading", state.downloading)
         .put("progress", state.progress)
         .put("statusLine", state.statusLine)
+        .put("storage", storage)
+        .put("storageLoading", state.storageLoading)
+        .put("clearingStorage", state.clearingStorage)
+        .put("storageStatus", state.storageStatus)
         .put("error", state.error)
         .put("message", state.message)
         .put("info", info)
@@ -360,6 +373,16 @@ private class NativeWebBridge(
     @JavascriptInterface
     fun updateEngine() {
         mainHandler.post { vm.updateEngine() }
+    }
+
+    @JavascriptInterface
+    fun refreshStorageInfo() {
+        mainHandler.post { vm.refreshStorageInfo() }
+    }
+
+    @JavascriptInterface
+    fun clearTemporaryCache() {
+        mainHandler.post { vm.clearTemporaryCache() }
     }
 
     @JavascriptInterface

@@ -34,6 +34,10 @@ build ke waqt apply hote hain.
   (`media_link_analyzed`, `download_completed`) ko targeting/triggers ke liye use karo.
 - **Analytics and crash reports:** Analytics me link analysis/download completion events record
   hote hain (video URLs record nahi hote); Crashlytics SDK automatic crash reports bhejta hai.
+- **Storage Manager:** Downloads/VideoSaver ke video/audio sizes, temporary cache aur device
+  free space actual storage se read hote hain. Clear Temporary Cache sirf app cache aur temporary
+  download files delete karta hai; saved media safe rehti hai, aur active download ke waqt cleanup
+  blocked hota hai.
 
 ## Notes
 - App ka naam **All Media** hai.

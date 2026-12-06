@@ -6,6 +6,7 @@ import android.media.MediaScannerConnection
 import android.net.Uri
 import android.os.Build
 import android.os.Environment
+import android.os.StatFs
 import android.provider.MediaStore
 import android.webkit.MimeTypeMap
 import androidx.core.content.FileProvider
@@ -27,6 +28,16 @@ data class VideoMeta(
     val site: String,
     val qualities: List<Quality>
 )
+
+data class StorageSummary(
+    val videoBytes: Long,
+    val audioBytes: Long,
+    val cacheBytes: Long,
+    val deviceTotalBytes: Long,
+    val deviceAvailableBytes: Long
+) {
+    val managedBytes: Long get() = videoBytes + audioBytes + cacheBytes
+}
 
 /** Thin wrapper around youtubedl-android (yt-dlp + ffmpeg bundled in the app). */
 object Engine {
@@ -150,6 +161,110 @@ object Engine {
 }
 
 object Storage {
+
+    fun summary(ctx: Context): StorageSummary {
+        val (videoBytes, audioBytes) = downloadedMediaBytes(ctx)
+        val cacheBytes = directorySize(ctx.cacheDir) +
+            directorySize(ctx.codeCacheDir) +
+            directorySize(File(ctx.filesDir, "dl"))
+        val stat = StatFs(Environment.getDataDirectory().path)
+        return StorageSummary(
+            videoBytes = videoBytes,
+            audioBytes = audioBytes,
+            cacheBytes = cacheBytes,
+            deviceTotalBytes = stat.blockCountLong * stat.blockSizeLong,
+            deviceAvailableBytes = stat.availableBlocksLong * stat.blockSizeLong
+        )
+    }
+
+    fun clearTemporaryCache(ctx: Context): Long {
+        val bytesBeforeClear = directorySize(ctx.cacheDir) +
+            directorySize(ctx.codeCacheDir) +
+            directorySize(File(ctx.filesDir, "dl"))
+        listOf(ctx.cacheDir, ctx.codeCacheDir, File(ctx.filesDir, "dl")).forEach { directory ->
+            clearDirectoryContents(directory)
+        }
+        return bytesBeforeClear
+    }
+
+    private fun downloadedMediaBytes(ctx: Context): Pair<Long, Long> {
+        var videoBytes = 0L
+        var audioBytes = 0L
+        if (Build.VERSION.SDK_INT >= 29) {
+            val collection = MediaStore.Downloads.EXTERNAL_CONTENT_URI
+            val projection = arrayOf(
+                MediaStore.MediaColumns.SIZE,
+                MediaStore.MediaColumns.MIME_TYPE
+            )
+            val selection = "${MediaStore.MediaColumns.RELATIVE_PATH} = ?"
+            val selectionArgs = arrayOf("${Environment.DIRECTORY_DOWNLOADS}/VideoSaver/")
+            ctx.contentResolver.query(collection, projection, selection, selectionArgs, null)?.use { cursor ->
+                val sizeColumn = cursor.getColumnIndexOrThrow(MediaStore.MediaColumns.SIZE)
+                val mimeColumn = cursor.getColumnIndexOrThrow(MediaStore.MediaColumns.MIME_TYPE)
+                while (cursor.moveToNext()) {
+                    val size = cursor.getLong(sizeColumn).coerceAtLeast(0L)
+                    if (cursor.getString(mimeColumn).orEmpty().startsWith("audio/")) {
+                        audioBytes += size
+                    } else {
+                        videoBytes += size
+                    }
+                }
+            } ?: throw IllegalStateException("Could not read downloaded files from storage.")
+        } else {
+            if (ctx.checkSelfPermission(android.Manifest.permission.WRITE_EXTERNAL_STORAGE) !=
+                android.content.pm.PackageManager.PERMISSION_GRANTED
+            ) {
+                throw IllegalStateException("Allow storage access to view downloaded file sizes.")
+            }
+            val downloadDirectory = File(
+                Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS),
+                "VideoSaver"
+            )
+            listFilesRecursively(downloadDirectory).forEach { file ->
+                if (mimeOf(file.name).startsWith("audio/")) {
+                    audioBytes += file.length()
+                } else {
+                    videoBytes += file.length()
+                }
+            }
+        }
+        return videoBytes to audioBytes
+    }
+
+    private fun directorySize(directory: File): Long {
+        if (!directory.exists()) return 0L
+        if (!directory.isDirectory || !directory.canRead()) {
+            throw IllegalStateException("Could not read temporary storage.")
+        }
+        val children = directory.listFiles()
+            ?: throw IllegalStateException("Could not read temporary storage.")
+        return children.sumOf { child ->
+            if (child.isDirectory) directorySize(child) else child.length().coerceAtLeast(0L)
+        }
+    }
+
+    private fun clearDirectoryContents(directory: File) {
+        if (!directory.exists()) return
+        val children = directory.listFiles()
+            ?: throw IllegalStateException("Could not access temporary storage for cleanup.")
+        children.forEach { child ->
+            if (!child.deleteRecursively()) {
+                throw IllegalStateException("Could not remove temporary file ${child.name}.")
+            }
+        }
+    }
+
+    private fun listFilesRecursively(directory: File): List<File> {
+        if (!directory.exists()) return emptyList()
+        if (!directory.isDirectory || !directory.canRead()) {
+            throw IllegalStateException("Could not read downloaded files from storage.")
+        }
+        val children = directory.listFiles()
+            ?: throw IllegalStateException("Could not read downloaded files from storage.")
+        return children.flatMap { child ->
+            if (child.isDirectory) listFilesRecursively(child) else listOf(child)
+        }
+    }
 
     fun mimeOf(name: String): String {
         val ext = name.substringAfterLast('.', "").lowercase()

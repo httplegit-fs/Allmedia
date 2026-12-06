@@ -345,6 +345,9 @@
 
     syncHistory(state.history || []);
     syncQueue(state.queue || []);
+    if (isMore && typeof window.updateStorageManager === 'function') {
+      window.updateStorageManager(state);
+    }
     if (isHome) {
       if (state.link && !window.__allMediaCurrentUrl) {
         window.__allMediaCurrentUrl = state.link;

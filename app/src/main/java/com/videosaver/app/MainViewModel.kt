@@ -52,6 +52,10 @@ data class UiState(
     val statusLine: String = "",
     val maintenanceMode: Boolean = false,
     val maintenanceMessage: String = DEFAULT_MAINTENANCE_MESSAGE,
+    val storageSummary: StorageSummary? = null,
+    val storageLoading: Boolean = false,
+    val clearingStorage: Boolean = false,
+    val storageStatus: String? = null,
     val message: String? = null,
     val history: List<HistoryItem> = emptyList(),
     val queue: List<QueuedDownload> = emptyList()
@@ -92,6 +96,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     init {
         _state.update { it.copy(history = loadHistory()) }
+        refreshStorageInfo()
         initializeFirebase()
         viewModelScope.launch(Dispatchers.IO) {
             try {
@@ -209,6 +214,57 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         _state.update { it.copy(message = null) }
     }
 
+    fun refreshStorageInfo() {
+        if (_state.value.storageLoading) return
+        _state.update { it.copy(storageLoading = true, storageStatus = null) }
+        viewModelScope.launch(Dispatchers.IO) {
+            try {
+                val summary = Storage.summary(ctx)
+                _state.update {
+                    it.copy(storageSummary = summary, storageLoading = false)
+                }
+            } catch (e: Exception) {
+                _state.update {
+                    it.copy(
+                        storageLoading = false,
+                        storageStatus = "Could not read storage: ${e.message ?: "Unknown error"}"
+                    )
+                }
+            }
+        }
+    }
+
+    fun clearTemporaryCache() {
+        if (_state.value.clearingStorage) return
+        if (_state.value.downloading) {
+            _state.update {
+                it.copy(storageStatus = "Stop the active download before clearing temporary files.")
+            }
+            return
+        }
+        _state.update { it.copy(clearingStorage = true, storageStatus = null) }
+        viewModelScope.launch(Dispatchers.IO) {
+            try {
+                val clearedBytes = Storage.clearTemporaryCache(ctx)
+                val summary = Storage.summary(ctx)
+                _state.update {
+                    it.copy(
+                        storageSummary = summary,
+                        clearingStorage = false,
+                        storageStatus = "Cleared ${humanSize(clearedBytes)} of temporary files."
+                    )
+                }
+            } catch (e: Exception) {
+                _state.update {
+                    it.copy(
+                        clearingStorage = false,
+                        storageStatus = "Could not clear temporary files: ${e.message ?: "Unknown error"}"
+                    )
+                }
+            }
+        }
+    }
+
     fun analyze() {
         if (_state.value.maintenanceMode) return
         val url = extractUrl(_state.value.link)
@@ -315,6 +371,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     message = "✅ Saved to Downloads/VideoSaver\n${file.name}"
                 )
             }
+            refreshStorageInfo()
         } catch (e: Exception) {
             if (cancelled) {
                 _state.update { it.copy(message = "🚫 Download cancelled") }
@@ -480,6 +537,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 val list = _state.value.history.filterNot { it.uri == item.uri && it.time == item.time }
                 saveHistory(list)
                 _state.update { it.copy(history = list, message = "Removed ${item.name}") }
+                refreshStorageInfo()
             } catch (e: Exception) {
                 _state.update { it.copy(error = "Could not delete ${item.name}: ${e.message}") }
             }

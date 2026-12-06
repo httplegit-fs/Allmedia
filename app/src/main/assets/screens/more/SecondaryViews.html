@@ -149,17 +149,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <section id="view-storage" class="sec-panel rounded-xl border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-md" style="background: linear-gradient(145deg, rgba(255,255,255,0.09) 0%, rgba(22,22,22,0.88) 100%); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);">
         <div class="flex items-center justify-between">
           <span data-design-text-token="label-sm" class="font-body text-label-sm text-accent uppercase">Storage Manager</span>
-          <span id="storage-total" data-design-text-token="label-sm" class="font-body text-label-sm text-on-canvas tabular-nums">229.6 MB Used</span>
+          <span id="storage-total" data-design-text-token="label-sm" class="font-body text-label-sm text-on-canvas tabular-nums">Loading…</span>
         </div>
         <div class="w-full h-2 rounded-full bg-dark-surface-container overflow-hidden">
-          <div class="h-full rounded-full bg-accent" style="width: 38%;"></div>
+          <div id="storage-device-bar" class="h-full rounded-full bg-accent" style="width: 0%;"></div>
         </div>
+        <p id="storage-device-usage" class="font-body text-label-sm text-on-canvas-muted tabular-nums">Checking device storage…</p>
         <div class="flex flex-col gap-gutter-xs">
-          <div class="flex items-center justify-between"><span class="font-body text-body-md text-on-canvas-muted">Downloaded Videos</span><span class="font-body text-label-sm text-on-canvas tabular-nums">220.0 MB</span></div>
-          <div class="flex items-center justify-between"><span class="font-body text-body-md text-on-canvas-muted">Downloaded Audio</span><span class="font-body text-label-sm text-on-canvas tabular-nums">9.6 MB</span></div>
-          <div class="flex items-center justify-between"><span class="font-body text-body-md text-on-canvas-muted">Temp Cache</span><span id="cache-size" class="font-body text-label-sm text-on-canvas tabular-nums">18.4 MB</span></div>
+          <div class="flex items-center justify-between"><span class="font-body text-body-md text-on-canvas-muted">Downloaded Videos</span><span id="storage-videos" class="font-body text-label-sm text-on-canvas tabular-nums">—</span></div>
+          <div class="flex items-center justify-between"><span class="font-body text-body-md text-on-canvas-muted">Downloaded Audio</span><span id="storage-audio" class="font-body text-label-sm text-on-canvas tabular-nums">—</span></div>
+          <div class="flex items-center justify-between"><span class="font-body text-body-md text-on-canvas-muted">Temp Cache</span><span id="cache-size" class="font-body text-label-sm text-on-canvas tabular-nums">—</span></div>
         </div>
-        <button type="button" onclick="clearAppCache()" class="w-full rounded-full bg-accent text-dark-on-primary py-gutter-sm font-label text-label-sm hover:opacity-90">Clear Temporary Cache</button>
+        <p id="storage-status" role="status" aria-live="polite" class="font-body text-label-sm text-on-canvas-muted"></p>
+        <button type="button" onclick="window.AndroidApp?.refreshStorageInfo()" class="w-full rounded-full border border-dark-outline-variant text-on-canvas py-gutter-sm font-label text-label-sm hover:border-accent">Refresh Storage Info</button>
+        <button id="clear-cache-btn" type="button" onclick="clearAppCache()" class="w-full rounded-full bg-accent text-dark-on-primary py-gutter-sm font-label text-label-sm hover:opacity-90">Clear Temporary Cache</button>
       </section>
 
       <!-- Engine Update Status -->
@@ -231,11 +234,67 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           ? 'sec-tab-btn rounded-full border border-accent bg-accent text-dark-on-primary px-gutter-sm py-gutter-xs font-label text-label-sm'
           : 'sec-tab-btn rounded-full border border-dark-outline-variant text-on-canvas-muted px-gutter-sm py-gutter-xs font-label text-label-sm';
       });
+      if (viewName === 'storage' && window.AndroidApp?.refreshStorageInfo) {
+        window.AndroidApp.refreshStorageInfo();
+      }
     }
 
     function clearAppCache() {
-      const el = document.getElementById('cache-size');
-      if (el) el.textContent = '0.0 MB';
+      window.AndroidApp?.clearTemporaryCache();
+    }
+
+    function formatStorageSize(bytes) {
+      if (!Number.isFinite(bytes) || bytes < 0) return 'Unavailable';
+      const units = ['B', 'KB', 'MB', 'GB', 'TB'];
+      let value = bytes;
+      let unit = 0;
+      while (value >= 1024 && unit < units.length - 1) {
+        value /= 1024;
+        unit += 1;
+      }
+      return `${value.toFixed(1)} ${units[unit]}`;
+    }
+
+    function updateStorageManager(state) {
+      if (!state || !document.getElementById('storage-total')) return;
+      const summary = state.storage;
+      const total = document.getElementById('storage-total');
+      const video = document.getElementById('storage-videos');
+      const audio = document.getElementById('storage-audio');
+      const cache = document.getElementById('cache-size');
+      const usage = document.getElementById('storage-device-usage');
+      const bar = document.getElementById('storage-device-bar');
+      const status = document.getElementById('storage-status');
+      const clearButton = document.getElementById('clear-cache-btn');
+      if (summary) {
+        if (total) total.textContent = `${formatStorageSize(summary.managedBytes)} Managed`;
+        if (video) video.textContent = formatStorageSize(summary.videoBytes);
+        if (audio) audio.textContent = formatStorageSize(summary.audioBytes);
+        if (cache) cache.textContent = formatStorageSize(summary.cacheBytes);
+        const deviceTotal = Number(summary.deviceTotalBytes) || 0;
+        const deviceFree = Number(summary.deviceAvailableBytes) || 0;
+        const deviceUsed = Math.max(0, deviceTotal - deviceFree);
+        const usedPercent = deviceTotal > 0 ? Math.min(100, (deviceUsed / deviceTotal) * 100) : 0;
+        if (usage) {
+          usage.textContent = deviceTotal > 0
+            ? `Device: ${formatStorageSize(deviceUsed)} used • ${formatStorageSize(deviceFree)} free of ${formatStorageSize(deviceTotal)}`
+            : 'Device storage information unavailable';
+        }
+        if (bar) bar.style.width = `${usedPercent.toFixed(1)}%`;
+      } else if (state.storageLoading) {
+        if (total) total.textContent = 'Loading…';
+        if (usage) usage.textContent = 'Checking device storage…';
+      }
+      if (status) status.textContent = state.storageStatus || '';
+      if (clearButton) {
+        clearButton.disabled = !!state.clearingStorage || !!state.downloading;
+        clearButton.textContent = state.clearingStorage
+          ? 'Clearing…'
+          : state.downloading
+            ? 'Download in progress'
+            : 'Clear Temporary Cache';
+        clearButton.classList.toggle('opacity-50', clearButton.disabled);
+      }
     }
 
     function checkEngineUpdates() {
