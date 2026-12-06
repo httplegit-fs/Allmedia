@@ -56,6 +56,7 @@
   }
 
   function syncHistory(items) {
+    window.__nativeHistory = items || [];
     const mapped = historyForUi(items || []);
     try {
       localStorage.setItem(historyKey, JSON.stringify(mapped));
