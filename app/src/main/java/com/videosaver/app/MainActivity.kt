@@ -15,7 +15,7 @@ class MainActivity : ComponentActivity() {
         if (savedInstanceState == null) handleIntent(intent)
         setContent {
             VideoSaverTheme {
-                AppScreen(vm)
+                AllMediaWebApp(vm)
             }
         }
     }

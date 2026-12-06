@@ -103,6 +103,7 @@ object Engine {
         height: Int,
         audioOnly: Boolean,
         processId: String,
+        audioFormat: String = "mp3",
         onProgress: (Float, Long, String) -> Unit
     ): File {
         val dir = File(ctx.filesDir, "dl/$processId").apply { mkdirs() }
@@ -114,7 +115,7 @@ object Engine {
         if (audioOnly) {
             req.addOption("-f", "bestaudio/best")
             req.addOption("-x")
-            req.addOption("--audio-format", "mp3")
+            req.addOption("--audio-format", audioFormat)
         } else {
             val fmt = if (height > 0) {
                 "bv*[ext=mp4][height<=$height]+ba[ext=m4a]/bv*[height<=$height]+ba/b[height<=$height]/b"
@@ -177,4 +178,52 @@ object Storage {
             return FileProvider.getUriForFile(ctx, ctx.packageName + ".fileprovider", dest)
         }
     }
+
+    fun deleteDownload(ctx: Context, item: HistoryItem) {
+        if (Build.VERSION.SDK_INT >= 29) {
+            if (ctx.contentResolver.delete(Uri.parse(item.uri), null, null) == 0) {
+                throw IllegalStateException("File was not found in Downloads.")
+            }
+        } else {
+            val file = legacyDownloadFile(item.name)
+            if (!file.exists() || !file.delete()) {
+                throw IllegalStateException("File was not found or could not be deleted.")
+            }
+        }
+    }
+
+    fun renameDownload(ctx: Context, item: HistoryItem, requestedName: String): Pair<String, Uri> {
+        val extension = item.name.substringAfterLast('.', "")
+        val base = requestedName.trim()
+            .substringBeforeLast('.', requestedName.trim())
+            .replace(Regex("[\\\\/:*?\"<>|]"), "_")
+            .take(120)
+        if (base.isBlank()) throw IllegalArgumentException("Enter a file name.")
+        val newName = if (extension.isBlank()) base else "$base.$extension"
+
+        if (Build.VERSION.SDK_INT >= 29) {
+            val values = ContentValues().apply { put(MediaStore.MediaColumns.DISPLAY_NAME, newName) }
+            if (ctx.contentResolver.update(Uri.parse(item.uri), values, null, null) == 0) {
+                throw IllegalStateException("File could not be renamed.")
+            }
+            return newName to Uri.parse(item.uri)
+        } else {
+            val oldFile = legacyDownloadFile(item.name)
+            val newFile = File(oldFile.parentFile, newName)
+            if (!oldFile.exists() || !oldFile.renameTo(newFile)) {
+                throw IllegalStateException("File could not be renamed.")
+            }
+            return newName to FileProvider.getUriForFile(
+                ctx,
+                ctx.packageName + ".fileprovider",
+                newFile
+            )
+        }
+    }
+
+    private fun legacyDownloadFile(name: String): File =
+        File(
+            Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS),
+            "VideoSaver/$name"
+        )
 }

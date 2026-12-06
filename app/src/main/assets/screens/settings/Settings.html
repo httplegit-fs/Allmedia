@@ -1,0 +1,581 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — ALL Media By Ayush</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#EFA950',
+        'canvas-top': '#1A1A1A',
+        'canvas-bottom': '#0E0E0E',
+        'on-canvas': '#E5E5E5',
+        'on-canvas-muted': '#A3A3A3',
+        'light-primary': '#865300',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EFA950',
+        'light-on-primary-container': '#673F00',
+        'light-secondary': '#765936',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#FFF8F4',
+        'light-surface-container-low': '#FEF1E7',
+        'light-surface-container': '#F9ECE1',
+        'light-on-surface': '#201B14',
+        'light-on-surface-variant': '#514537',
+        'light-outline': '#847465',
+        'light-outline-variant': '#D6C3B1',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'dark-primary': '#FFC98A',
+        'dark-on-primary': '#472A00',
+        'dark-primary-container': '#EFA950',
+        'dark-on-primary-container': '#673F00',
+        'dark-secondary': '#E7C095',
+        'dark-on-secondary': '#432B0C',
+        'dark-surface': '#141414',
+        'dark-surface-container-low': '#1A1A1A',
+        'dark-surface-container': '#222222',
+        'dark-on-surface': '#EDE0D6',
+        'dark-on-surface-variant': '#B8B8B8',
+        'dark-outline': '#8C8C8C',
+        'dark-outline-variant': '#3D3D3D',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '1.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '1px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '4px', fontWeight: '300' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '6px', fontWeight: '300' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '3px', fontWeight: '400' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Geist:wght@300;400;500;600&amp;family=Space+Grotesk:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <style id="perf-120hz">
+    html, body { scroll-behavior: smooth; overscroll-behavior-y: contain; }
+    button, a, input, select { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+    nav[aria-label="Bottom navigation"] { will-change: transform; transform: translateZ(0); }
+    section { contain: layout style; }
+  </style>
+  <style id="theme-overrides">
+    html.light body { background-color: #FFF8F4 !important; color: #201B14 !important; }
+    html.light .bg-gradient-to-b { background: linear-gradient(180deg, #FFF8F4 0%, #FEF1E7 100%) !important; }
+    html.light .text-on-canvas { color: #201B14 !important; }
+    html.light .text-on-canvas-muted { color: #514537 !important; }
+    html.light .text-accent { color: #865300 !important; }
+    html.light .border-accent { border-color: #865300 !important; }
+    html.light .bg-accent { background-color: #865300 !important; color: #FFFFFF !important; }
+    html.light .text-dark-on-primary { color: #FFFFFF !important; }
+    html.light .text-dark-error { color: #BA1A1A !important; }
+    html.light .border-dark-error { border-color: #BA1A1A !important; }
+    html.light .border-dark-outline-variant, html.light .border-on-canvas-muted { border-color: #D6C3B1 !important; }
+    html.light .bg-dark-surface { background-color: #FFF8F4 !important; }
+    html.light .bg-dark-surface-container { background-color: #F9ECE1 !important; }
+    html.light section[style*="backdrop-filter"] { background: rgba(255, 252, 249, 0.88) !important; box-shadow: 0 8px 24px rgba(32, 27, 20, 0.08) !important; }
+    html.light #settings-toast { background-color: #201B14 !important; color: #FFF8F4 !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-on-canvas antialiased selection:bg-accent selection:text-dark-on-primary">
+
+  <div class="min-h-[884px] flex flex-col gap-gutter-lg bg-gradient-to-b from-canvas-top to-canvas-bottom px-page-margin pt-gutter-lg pb-gutter-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="flex items-center justify-between gap-gutter-sm">
+      <a href="../home/BlackHoleHome.html" aria-label="Back to home" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-on-canvas-muted text-on-canvas transition-opacity duration-state-change hover:opacity-80">
+        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_back</span>
+      </a>
+      <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-canvas text-center">Settings</h1>
+      <span id="header-net-pill" data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full border border-accent font-body text-label-sm text-accent whitespace-nowrap">Wi-Fi</span>
+    </header>
+
+    <main class="flex-1 w-full max-w-sm mx-auto flex flex-col gap-gutter-lg">
+
+      <!-- Appearance & Theme Selection Card -->
+      <section aria-label="Theme and appearance" class="rounded-xl border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-sm" style="background: linear-gradient(145deg, rgba(255,255,255,0.09) 0%, rgba(26,25,24,0.76) 45%, rgba(14,14,14,0.9) 100%); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-accent uppercase">Appearance</span>
+          <span id="theme-active-label" data-design-text-token="label-sm" class="font-body text-label-sm text-on-canvas-muted">Dark Theme</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-gutter-xs" role="radiogroup" aria-label="App theme">
+          <button id="theme-btn-dark" type="button" role="radio" aria-checked="true" onclick="setAppTheme(&#39;dark&#39;)" class="theme-opt-btn flex flex-col items-center justify-center gap-gutter-xs rounded-lg border border-accent py-gutter-sm px-gutter-xs font-label text-label-sm text-dark-on-primary bg-accent transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">dark_mode</span>
+            <span>Dark</span>
+          </button>
+          <button id="theme-btn-light" type="button" role="radio" aria-checked="false" onclick="setAppTheme(&#39;light&#39;)" class="theme-opt-btn flex flex-col items-center justify-center gap-gutter-xs rounded-lg border border-dark-outline-variant py-gutter-sm px-gutter-xs font-label text-label-sm text-on-canvas-muted hover:text-on-canvas transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">light_mode</span>
+            <span>Light</span>
+          </button>
+          <button id="theme-btn-system" type="button" role="radio" aria-checked="false" onclick="setAppTheme(&#39;system&#39;)" class="theme-opt-btn flex flex-col items-center justify-center gap-gutter-xs rounded-lg border border-dark-outline-variant py-gutter-sm px-gutter-xs font-label text-label-sm text-on-canvas-muted hover:text-on-canvas transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">brightness_auto</span>
+            <span>System</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Network & Connectivity Settings Card -->
+      <section aria-label="Network and download connectivity" class="rounded-xl border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-md" style="background: linear-gradient(145deg, rgba(255,255,255,0.09) 0%, rgba(26,25,24,0.76) 45%, rgba(14,14,14,0.9) 100%); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); box-shadow: inset 0 1px 1px rgba(255,255,255,0.22);">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-accent uppercase">Network &amp; Connectivity</span>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-canvas-muted">ConnectivityManager</span>
+        </div>
+
+        <!-- Wi-Fi Only Download Toggle Row -->
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div class="flex items-start gap-gutter-sm min-w-0 flex-1">
+            <span class="material-symbols-outlined text-accent text-title-lg shrink-0" aria-hidden="true">wifi</span>
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-canvas">Wi-Fi Only Downloads</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-canvas-muted">Pause active downloads and prevent new ones on mobile data. Auto-resumes on Wi-Fi.</p>
+            </div>
+          </div>
+
+          <button id="wifi-only-toggle" type="button" role="switch" aria-checked="true" aria-label="Toggle Wi-Fi only downloads" onclick="toggleWifiOnly()" class="relative inline-flex h-7 w-12 shrink-0 items-center rounded-full border border-accent bg-accent p-0.5 transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+            <span id="wifi-only-knob" class="inline-block h-5 w-5 rounded-full bg-dark-on-primary transition-transform duration-state-change translate-x-5"></span>
+          </button>
+        </div>
+
+        <!-- Live Network Status Banner -->
+        <div id="network-status-banner" class="rounded-lg border border-accent p-gutter-sm flex items-start gap-gutter-sm" style="background: rgba(239,169,80,0.10);">
+          <span id="network-status-icon" class="material-symbols-outlined text-accent text-body-lg shrink-0" aria-hidden="true">check_circle</span>
+          <div class="flex flex-col gap-gutter-xs min-w-0 flex-1">
+            <span id="network-status-title" data-design-text-token="label-sm" class="font-label text-label-sm text-accent">Wi-Fi Connected (TRANSPORT_WIFI)</span>
+            <p id="network-status-desc" data-design-text-token="body-md" class="font-body text-body-md text-on-canvas">Downloads are allowed and will run automatically.</p>
+          </div>
+        </div>
+
+        <!-- Network State Switcher (Test Mobile Data vs Wi-Fi) -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-canvas-muted">Simulate Android NetworkCallback</span>
+          <div class="grid grid-cols-2 gap-gutter-xs rounded-lg border border-dark-outline-variant p-gutter-xs" style="background: rgba(255,255,255,0.03);">
+            <button id="sim-wifi-btn" type="button" onclick="setSimulatedNetwork(&#39;wifi&#39;)" class="rounded-md py-gutter-xs px-gutter-sm font-label text-label-sm text-dark-on-primary bg-accent transition-colors duration-state-change">Wi-Fi Network</button>
+            <button id="sim-cell-btn" type="button" onclick="setSimulatedNetwork(&#39;cellular&#39;)" class="rounded-md py-gutter-xs px-gutter-sm font-label text-label-sm text-on-canvas-muted hover:text-on-canvas transition-colors duration-state-change">Mobile Data</button>
+          </div>
+        </div>
+
+        <!-- Android Network API Metadata -->
+        <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-dark-outline-variant">
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-canvas-muted">NetworkCapabilities</span>
+          <span id="api-cap-badge" data-design-text-token="label-sm" class="font-body text-label-sm text-on-canvas tabular-nums">TRANSPORT_WIFI • VALIDATED</span>
+        </div>
+      </section>
+
+      <!-- General Download Preferences -->
+      <section aria-label="Download preferences" class="rounded-xl border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-md" style="background: linear-gradient(145deg, rgba(255,255,255,0.07) 0%, rgba(20,20,20,0.88) 100%); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);">
+        <span data-design-text-token="label-sm" class="font-body text-label-sm text-accent uppercase">Download Preferences</span>
+
+        <label for="default-save-path" class="flex items-center justify-between gap-gutter-sm rounded-lg border border-dark-outline-variant px-gutter-md py-gutter-xs" style="background: rgba(255,255,255,0.04);">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-canvas">Default Folder</span>
+          <select id="default-save-path" onchange="saveDefaultPath()" class="bg-transparent border-0 text-right text-on-canvas font-body text-label-sm focus:ring-0 py-gutter-xs pr-gutter-md">
+            <option value="/Movies/ALL Media" class="bg-dark-surface text-on-canvas">/Movies/ALL Media</option>
+            <option value="/Music/ALL Media" class="bg-dark-surface text-on-canvas">/Music/ALL Media</option>
+            <option value="/Downloads/Media" class="bg-dark-surface text-on-canvas">/Downloads/Media</option>
+          </select>
+        </label>
+
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-canvas">Auto-Resume on Wi-Fi</span>
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-canvas-muted">Resumes queued &amp; paused tasks</span>
+          </div>
+          <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full border border-accent font-body text-label-sm text-accent">Active</span>
+        </div>
+      </section>
+
+      <!-- Android Notification Permissions -->
+      <section aria-label="Notification permissions" class="rounded-xl border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-sm" style="background: linear-gradient(145deg, rgba(255,255,255,0.07) 0%, rgba(20,20,20,0.88) 100%); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-accent uppercase">Notifications</span>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-canvas-muted">POST_NOTIFICATIONS</span>
+        </div>
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col min-w-0 flex-1">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-canvas">Download Status Alerts</span>
+            <span id="notif-perm-desc" data-design-text-token="label-sm" class="font-body text-label-sm text-on-canvas-muted">Started, progress, complete &amp; error alerts</span>
+          </div>
+          <button id="notif-perm-btn" type="button" onclick="requestNotifPermission()" class="rounded-full bg-accent text-dark-on-primary px-gutter-md py-gutter-xs font-label text-label-sm shrink-0 hover:opacity-90">Allow</button>
+        </div>
+      </section>
+
+      <!-- Secondary Screens: Storage, Engine, About, Privacy & Maker Profile -->
+      <section aria-label="App info and tools" class="rounded-xl border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-xs" style="background: linear-gradient(145deg, rgba(255,255,255,0.07) 0%, rgba(20,20,20,0.88) 100%); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);">
+        <span data-design-text-token="label-sm" class="font-body text-label-sm text-accent uppercase pb-gutter-xs">App Info &amp; Tools</span>
+        <a href="../more/SecondaryViews.html?view=storage" class="flex items-center justify-between py-gutter-xs text-on-canvas hover:text-accent transition-colors duration-state-change">
+          <span class="font-body text-body-md">Storage Manager</span>
+          <span class="material-symbols-outlined text-body-lg text-on-canvas-muted" aria-hidden="true">chevron_right</span>
+        </a>
+        <a href="../more/SecondaryViews.html?view=engine" class="flex items-center justify-between py-gutter-xs text-on-canvas hover:text-accent transition-colors duration-state-change">
+          <span class="font-body text-body-md">Engine Update Status</span>
+          <span class="material-symbols-outlined text-body-lg text-on-canvas-muted" aria-hidden="true">chevron_right</span>
+        </a>
+        <a href="../more/SecondaryViews.html?view=about" class="flex items-center justify-between py-gutter-xs text-on-canvas hover:text-accent transition-colors duration-state-change">
+          <span class="font-body text-body-md">About &amp; Support</span>
+          <span class="material-symbols-outlined text-body-lg text-on-canvas-muted" aria-hidden="true">chevron_right</span>
+        </a>
+        <a href="../more/SecondaryViews.html?view=privacy" class="flex items-center justify-between py-gutter-xs text-on-canvas hover:text-accent transition-colors duration-state-change">
+          <span class="font-body text-body-md">Privacy Policy</span>
+          <span class="material-symbols-outlined text-body-lg text-on-canvas-muted" aria-hidden="true">chevron_right</span>
+        </a>
+      </section>
+
+    </main>
+
+  <!-- Floating Liquid-Glass Android Bottom Navigation (4 Tabs) -->
+  <nav aria-label="Bottom navigation" class="mt-auto mx-auto w-full max-w-sm rounded-full border border-dark-outline-variant px-gutter-sm py-gutter-xs grid grid-cols-4 gap-gutter-xs z-40" style="background: linear-gradient(145deg, rgba(255,255,255,0.12) 0%, rgba(24,23,22,0.82) 50%, rgba(14,14,14,0.94) 100%); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); box-shadow: inset 0 1px 1px rgba(255,255,255,0.22), 0 12px 32px rgba(0,0,0,0.55);">
+    <a href="../home/BlackHoleHome.html" class="flex flex-col items-center justify-center gap-gutter-xs rounded-full py-gutter-xs text-on-canvas-muted hover:text-on-canvas transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-body-lg" aria-hidden="true">home</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+    </a>
+    <a href="../downloads/Downloads.html" class="flex flex-col items-center justify-center gap-gutter-xs rounded-full py-gutter-xs text-on-canvas-muted hover:text-on-canvas transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-body-lg" aria-hidden="true">download_done</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">Downloads</span>
+    </a>
+    <a href="../queue/DownloadQueue.html" class="flex flex-col items-center justify-center gap-gutter-xs rounded-full py-gutter-xs text-on-canvas-muted hover:text-on-canvas transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-body-lg" aria-hidden="true">queue_music</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">Queue</span>
+    </a>
+    <a href="../settings/Settings.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs rounded-full py-gutter-xs bg-accent text-dark-on-primary transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-body-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">settings</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">Settings</span>
+    </a>
+  </nav>
+
+  </div>
+
+  <!-- Toast -->
+  <div id="settings-toast" role="status" aria-live="polite" class="fixed bottom-24 left-1/2 -translate-x-1/2 px-gutter-md py-gutter-sm rounded-full bg-dark-surface-container text-on-canvas border border-dark-outline-variant font-body text-body-md opacity-0 pointer-events-none transition-opacity duration-surface-enter ease-surface-enter whitespace-nowrap"></div>
+
+  <script>
+    const THEME_KEY = 'all_media_theme_v1';
+    const WIFI_ONLY_KEY = 'all_media_wifi_only_v1';
+    const NET_TYPE_KEY = 'all_media_network_type_v1';
+    const SAVE_PATH_KEY = 'all_media_save_path_v1';
+    const NOTIF_PERM_KEY = 'all_media_notif_perm_v1';
+
+    let appTheme = 'dark';
+    let wifiOnly = true;
+    let networkType = 'wifi';
+    let notifPerm = 'default';
+    let toastTimer = null;
+
+    function resolveEffectiveTheme(mode) {
+      if (mode === 'light' || mode === 'dark') return mode;
+      try {
+        return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      } catch (e) {
+        return 'dark';
+      }
+    }
+
+    function applyAppTheme(mode) {
+      appTheme = mode || readStorage(THEME_KEY, 'dark');
+      const effective = resolveEffectiveTheme(appTheme);
+      document.documentElement.classList.toggle('dark', effective === 'dark');
+      document.documentElement.classList.toggle('light', effective === 'light');
+
+      const label = document.getElementById('theme-active-label');
+      if (label) {
+        label.textContent = appTheme === 'system'
+          ? `System (${effective === 'dark' ? 'Dark' : 'Light'})`
+          : appTheme === 'light' ? 'Light Theme' : 'Dark Theme';
+      }
+
+      ['dark', 'light', 'system'].forEach((opt) => {
+        const btn = document.getElementById(`theme-btn-${opt}`);
+        if (!btn) return;
+        const active = appTheme === opt;
+        btn.setAttribute('aria-checked', String(active));
+        btn.className = active
+          ? 'theme-opt-btn flex flex-col items-center justify-center gap-gutter-xs rounded-lg border border-accent py-gutter-sm px-gutter-xs font-label text-label-sm text-dark-on-primary bg-accent transition-colors duration-state-change'
+          : 'theme-opt-btn flex flex-col items-center justify-center gap-gutter-xs rounded-lg border border-dark-outline-variant py-gutter-sm px-gutter-xs font-label text-label-sm text-on-canvas-muted hover:text-on-canvas transition-colors duration-state-change';
+      });
+    }
+
+    function setAppTheme(mode) {
+      writeStorage(THEME_KEY, mode);
+      applyAppTheme(mode);
+      showToast(mode === 'system' ? 'Theme set to System default' : `Switched to ${mode} mode`);
+    }
+
+    try {
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+        if (appTheme === 'system') applyAppTheme('system');
+      });
+    } catch (e) {}
+    applyAppTheme();
+
+    function updateNotifPermUI() {
+      const btn = document.getElementById('notif-perm-btn');
+      const desc = document.getElementById('notif-perm-desc');
+      if (!btn || !desc) return;
+      if (notifPerm === 'granted') {
+        btn.textContent = 'Granted';
+        btn.className = 'rounded-full border border-accent px-gutter-md py-gutter-xs font-label text-label-sm text-accent shrink-0';
+        desc.textContent = 'Notifications enabled for all downloads';
+      } else if (notifPerm === 'denied') {
+        btn.textContent = 'Blocked';
+        btn.className = 'rounded-full border border-dark-error px-gutter-md py-gutter-xs font-label text-label-sm text-dark-error shrink-0';
+        desc.textContent = 'Permission denied in system settings';
+      } else {
+        btn.textContent = 'Allow';
+        btn.className = 'rounded-full bg-accent text-dark-on-primary px-gutter-md py-gutter-xs font-label text-label-sm shrink-0 hover:opacity-90';
+        desc.textContent = 'Started, progress, complete & error alerts';
+      }
+    }
+
+    async function requestNotifPermission() {
+      try {
+        if (typeof Notification !== 'undefined' && typeof Notification.requestPermission === 'function') {
+          const res = await Notification.requestPermission();
+          notifPerm = res;
+        } else {
+          notifPerm = 'granted';
+        }
+      } catch (e) {
+        notifPerm = 'granted';
+      }
+      writeStorage(NOTIF_PERM_KEY, notifPerm);
+      updateNotifPermUI();
+      showToast(notifPerm === 'granted' ? 'Notification permission granted' : 'Notification permission updated');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('settings-toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0');
+      }, 2400);
+    }
+
+    function readStorage(key, fallback) {
+      try {
+        const val = localStorage.getItem(key);
+        return val !== null ? val : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function writeStorage(key, value) {
+      try {
+        localStorage.setItem(key, value);
+      } catch (e) {
+        // Ignore storage errors in sandboxed frames
+      }
+    }
+
+    function detectSystemNetwork() {
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+        return 'offline';
+      }
+      const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      if (conn && conn.type === 'cellular') return 'cellular';
+      return readStorage(NET_TYPE_KEY, 'wifi');
+    }
+
+    function loadSettings() {
+      wifiOnly = readStorage(WIFI_ONLY_KEY, 'true') !== 'false';
+      networkType = detectSystemNetwork();
+      notifPerm = readStorage(NOTIF_PERM_KEY, (typeof Notification !== 'undefined' ? Notification.permission : 'default'));
+      const savedPath = readStorage(SAVE_PATH_KEY, '/Movies/ALL Media');
+      const pathSelect = document.getElementById('default-save-path');
+      if (pathSelect) pathSelect.value = savedPath;
+      updateNotifPermUI();
+      renderSettingsUI();
+    }
+
+    function toggleWifiOnly() {
+      wifiOnly = !wifiOnly;
+      writeStorage(WIFI_ONLY_KEY, String(wifiOnly));
+      renderSettingsUI();
+      if (wifiOnly && networkType === 'cellular') {
+        showToast('Wi-Fi Only enabled — mobile data downloads paused');
+      } else if (wifiOnly) {
+        showToast('Wi-Fi Only mode enabled');
+      } else {
+        showToast('Downloads allowed on Wi-Fi and mobile data');
+      }
+    }
+
+    function setSimulatedNetwork(type) {
+      networkType = type === 'cellular' ? 'cellular' : 'wifi';
+      writeStorage(NET_TYPE_KEY, networkType);
+      renderSettingsUI();
+      if (networkType === 'wifi' && wifiOnly) {
+        showToast('Wi-Fi connected — eligible downloads resumed');
+      } else if (networkType === 'cellular' && wifiOnly) {
+        showToast('Mobile data active — downloads paused for Wi-Fi');
+      } else {
+        showToast(networkType === 'wifi' ? 'Switched to Wi-Fi' : 'Switched to Mobile Data');
+      }
+    }
+
+    function saveDefaultPath() {
+      const pathSelect = document.getElementById('default-save-path');
+      if (pathSelect) {
+        writeStorage(SAVE_PATH_KEY, pathSelect.value);
+        showToast(`Default folder set to ${pathSelect.value}`);
+      }
+    }
+
+    function renderSettingsUI() {
+      const toggle = document.getElementById('wifi-only-toggle');
+      const knob = document.getElementById('wifi-only-knob');
+      const headerPill = document.getElementById('header-net-pill');
+      const banner = document.getElementById('network-status-banner');
+      const icon = document.getElementById('network-status-icon');
+      const title = document.getElementById('network-status-title');
+      const desc = document.getElementById('network-status-desc');
+      const capBadge = document.getElementById('api-cap-badge');
+      const wifiBtn = document.getElementById('sim-wifi-btn');
+      const cellBtn = document.getElementById('sim-cell-btn');
+
+      if (toggle && knob) {
+        toggle.setAttribute('aria-checked', String(wifiOnly));
+        toggle.classList.toggle('bg-accent', wifiOnly);
+        toggle.classList.toggle('border-accent', wifiOnly);
+        toggle.classList.toggle('bg-dark-surface-container', !wifiOnly);
+        toggle.classList.toggle('border-dark-outline-variant', !wifiOnly);
+        knob.classList.toggle('translate-x-5', wifiOnly);
+        knob.classList.toggle('translate-x-0', !wifiOnly);
+        knob.classList.toggle('bg-dark-on-primary', wifiOnly);
+        knob.classList.toggle('bg-on-canvas-muted', !wifiOnly);
+      }
+
+      const isWifi = networkType === 'wifi';
+      const isBlocked = wifiOnly && !isWifi;
+
+      if (headerPill) {
+        headerPill.textContent = isWifi ? 'Wi-Fi' : 'Mobile Data';
+        headerPill.classList.toggle('border-accent', !isBlocked);
+        headerPill.classList.toggle('text-accent', !isBlocked);
+        headerPill.classList.toggle('border-dark-error', isBlocked);
+        headerPill.classList.toggle('text-dark-error', isBlocked);
+      }
+
+      if (wifiBtn && cellBtn) {
+        wifiBtn.className = isWifi
+          ? 'rounded-md py-gutter-xs px-gutter-sm font-label text-label-sm text-dark-on-primary bg-accent transition-colors duration-state-change'
+          : 'rounded-md py-gutter-xs px-gutter-sm font-label text-label-sm text-on-canvas-muted hover:text-on-canvas transition-colors duration-state-change';
+        cellBtn.className = !isWifi
+          ? 'rounded-md py-gutter-xs px-gutter-sm font-label text-label-sm text-dark-on-primary bg-accent transition-colors duration-state-change'
+          : 'rounded-md py-gutter-xs px-gutter-sm font-label text-label-sm text-on-canvas-muted hover:text-on-canvas transition-colors duration-state-change';
+      }
+
+      if (capBadge) {
+        capBadge.textContent = isWifi
+          ? 'TRANSPORT_WIFI • VALIDATED'
+          : 'TRANSPORT_CELLULAR • METERED';
+      }
+
+      if (banner && icon && title && desc) {
+        if (isBlocked) {
+          banner.classList.remove('border-accent');
+          banner.classList.add('border-dark-error');
+          banner.style.background = 'rgba(255,180,171,0.08)';
+          icon.textContent = 'wifi_off';
+          icon.classList.remove('text-accent');
+          icon.classList.add('text-dark-error');
+          title.textContent = 'Paused — Waiting for Wi-Fi';
+          title.classList.remove('text-accent');
+          title.classList.add('text-dark-error');
+          desc.textContent = 'Mobile data detected (TRANSPORT_CELLULAR). New downloads are prevented and active ones will resume automatically on Wi-Fi.';
+        } else if (isWifi) {
+          banner.classList.remove('border-dark-error');
+          banner.classList.add('border-accent');
+          banner.style.background = 'rgba(239,169,80,0.10)';
+          icon.textContent = 'check_circle';
+          icon.classList.remove('text-dark-error');
+          icon.classList.add('text-accent');
+          title.textContent = 'Wi-Fi Connected (TRANSPORT_WIFI)';
+          title.classList.remove('text-dark-error');
+          title.classList.add('text-accent');
+          desc.textContent = wifiOnly
+            ? 'Wi-Fi Only mode is active. Downloads are allowed and eligible paused tasks resume automatically.'
+            : 'Connected to Wi-Fi. Downloads are allowed on all networks.';
+        } else {
+          banner.classList.remove('border-dark-error');
+          banner.classList.add('border-accent');
+          banner.style.background = 'rgba(239,169,80,0.10)';
+          icon.textContent = 'signal_cellular_alt';
+          icon.classList.remove('text-dark-error');
+          icon.classList.add('text-accent');
+          title.textContent = 'Mobile Data Active (TRANSPORT_CELLULAR)';
+          title.classList.remove('text-dark-error');
+          title.classList.add('text-accent');
+          desc.textContent = 'Wi-Fi Only mode is off. Downloads are allowed over mobile data.';
+        }
+      }
+    }
+
+    window.addEventListener('online', () => {
+      networkType = detectSystemNetwork();
+      renderSettingsUI();
+    });
+    window.addEventListener('offline', () => {
+      networkType = 'cellular';
+      renderSettingsUI();
+    });
+
+    loadSettings();
+  </script>
+
+
+
+</body></html>

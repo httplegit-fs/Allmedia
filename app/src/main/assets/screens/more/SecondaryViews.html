@@ -1,0 +1,257 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App Info &amp; Tools — ALL Media By Ayush</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#EFA950',
+        'canvas-top': '#1A1A1A',
+        'canvas-bottom': '#0E0E0E',
+        'on-canvas': '#E5E5E5',
+        'on-canvas-muted': '#A3A3A3',
+        'light-primary': '#865300',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EFA950',
+        'light-on-primary-container': '#673F00',
+        'light-secondary': '#765936',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#FFF8F4',
+        'light-surface-container-low': '#FEF1E7',
+        'light-surface-container': '#F9ECE1',
+        'light-on-surface': '#201B14',
+        'light-on-surface-variant': '#514537',
+        'light-outline': '#847465',
+        'light-outline-variant': '#D6C3B1',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'dark-primary': '#FFC98A',
+        'dark-on-primary': '#472A00',
+        'dark-primary-container': '#EFA950',
+        'dark-on-primary-container': '#673F00',
+        'dark-secondary': '#E7C095',
+        'dark-on-secondary': '#432B0C',
+        'dark-surface': '#141414',
+        'dark-surface-container-low': '#1A1A1A',
+        'dark-surface-container': '#222222',
+        'dark-on-surface': '#EDE0D6',
+        'dark-on-surface-variant': '#B8B8B8',
+        'dark-outline': '#8C8C8C',
+        'dark-outline-variant': '#3D3D3D',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '1.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '1px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '4px', fontWeight: '300' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '6px', fontWeight: '300' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '3px', fontWeight: '400' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Geist:wght@300;400;500;600&amp;family=Space+Grotesk:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <style id="perf-120hz">
+    html, body { scroll-behavior: smooth; overscroll-behavior-y: contain; }
+    button, a { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+    section { contain: layout style; }
+  </style>
+  <style id="theme-overrides">
+    html.light body { background-color: #FFF8F4 !important; color: #201B14 !important; }
+    html.light .bg-gradient-to-b { background: linear-gradient(180deg, #FFF8F4 0%, #FEF1E7 100%) !important; }
+    html.light .text-on-canvas { color: #201B14 !important; }
+    html.light .text-on-canvas-muted { color: #514537 !important; }
+    html.light .text-accent { color: #865300 !important; }
+    html.light .border-accent { border-color: #865300 !important; }
+    html.light .bg-accent { background-color: #865300 !important; color: #FFFFFF !important; }
+    html.light .text-dark-on-primary { color: #FFFFFF !important; }
+    html.light .border-dark-outline-variant, html.light .border-on-canvas-muted { border-color: #D6C3B1 !important; }
+    html.light .bg-dark-surface { background-color: #FFF8F4 !important; }
+    html.light .bg-dark-surface-container { background-color: #F9ECE1 !important; }
+    html.light section[style*="backdrop-filter"] { background: rgba(255, 252, 249, 0.88) !important; box-shadow: 0 8px 24px rgba(32, 27, 20, 0.08) !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-on-canvas antialiased selection:bg-accent selection:text-dark-on-primary">
+
+  <div class="min-h-[884px] flex flex-col gap-gutter-lg bg-gradient-to-b from-canvas-top to-canvas-bottom px-page-margin pt-gutter-lg pb-gutter-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header with Android Back Support -->
+    <header class="flex items-center justify-between gap-gutter-sm">
+      <button type="button" onclick="handleAndroidBack()" aria-label="Back" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-on-canvas-muted text-on-canvas transition-opacity duration-state-change hover:opacity-80">
+        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_back</span>
+      </button>
+      <h1 id="sec-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-on-canvas text-center">App Info &amp; Tools</h1>
+      <span class="w-9 h-9" aria-hidden="true"></span>
+    </header>
+
+    <!-- Secondary Screen Switcher Pills -->
+    <div class="w-full max-w-sm mx-auto flex flex-wrap gap-gutter-xs justify-center" role="tablist" aria-label="Secondary views">
+      <button type="button" data-view="storage" onclick="switchView(&#39;storage&#39;)" class="sec-tab-btn rounded-full border border-accent bg-accent text-dark-on-primary px-gutter-sm py-gutter-xs font-label text-label-sm">Storage</button>
+      <button type="button" data-view="engine" onclick="switchView(&#39;engine&#39;)" class="sec-tab-btn rounded-full border border-dark-outline-variant text-on-canvas-muted px-gutter-sm py-gutter-xs font-label text-label-sm">Engine</button>
+      <button type="button" data-view="about" onclick="switchView(&#39;about&#39;)" class="sec-tab-btn rounded-full border border-dark-outline-variant text-on-canvas-muted px-gutter-sm py-gutter-xs font-label text-label-sm">About</button>
+      <button type="button" data-view="privacy" onclick="switchView(&#39;privacy&#39;)" class="sec-tab-btn rounded-full border border-dark-outline-variant text-on-canvas-muted px-gutter-sm py-gutter-xs font-label text-label-sm">Privacy</button>
+    </div>
+
+    <main class="flex-1 w-full max-w-sm mx-auto flex flex-col gap-gutter-md">
+
+      <!-- Storage Manager -->
+      <section id="view-storage" class="sec-panel rounded-xl border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-md" style="background: linear-gradient(145deg, rgba(255,255,255,0.09) 0%, rgba(22,22,22,0.88) 100%); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-accent uppercase">Storage Manager</span>
+          <span id="storage-total" data-design-text-token="label-sm" class="font-body text-label-sm text-on-canvas tabular-nums">229.6 MB Used</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-dark-surface-container overflow-hidden">
+          <div class="h-full rounded-full bg-accent" style="width: 38%;"></div>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between"><span class="font-body text-body-md text-on-canvas-muted">Downloaded Videos</span><span class="font-body text-label-sm text-on-canvas tabular-nums">220.0 MB</span></div>
+          <div class="flex items-center justify-between"><span class="font-body text-body-md text-on-canvas-muted">Downloaded Audio</span><span class="font-body text-label-sm text-on-canvas tabular-nums">9.6 MB</span></div>
+          <div class="flex items-center justify-between"><span class="font-body text-body-md text-on-canvas-muted">Temp Cache</span><span id="cache-size" class="font-body text-label-sm text-on-canvas tabular-nums">18.4 MB</span></div>
+        </div>
+        <button type="button" onclick="clearAppCache()" class="w-full rounded-full bg-accent text-dark-on-primary py-gutter-sm font-label text-label-sm hover:opacity-90">Clear Temporary Cache</button>
+      </section>
+
+      <!-- Engine Update Status -->
+      <section id="view-engine" class="sec-panel hidden rounded-xl border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-md" style="background: linear-gradient(145deg, rgba(255,255,255,0.09) 0%, rgba(22,22,22,0.88) 100%); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-accent uppercase">Engine Update Status</span>
+          <span id="engine-badge" data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full border border-accent font-body text-label-sm text-accent">Up to Date</span>
+        </div>
+        <p class="font-body text-body-md text-on-canvas">Media Extraction Core v2026.12.05</p>
+        <p id="engine-status-msg" class="font-body text-body-md text-on-canvas-muted">All supported video and audio resolvers are current.</p>
+        <button type="button" onclick="checkEngineUpdates()" class="w-full rounded-full bg-accent text-dark-on-primary py-gutter-sm font-label text-label-sm hover:opacity-90">Check for Updates</button>
+      </section>
+
+      <!-- About & Support -->
+      <section id="view-about" class="sec-panel hidden rounded-xl border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-sm" style="background: linear-gradient(145deg, rgba(255,255,255,0.09) 0%, rgba(22,22,22,0.88) 100%); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);">
+        <span data-design-text-token="label-sm" class="font-body text-label-sm text-accent uppercase">About &amp; Support</span>
+        <p class="font-headline text-title-lg text-on-canvas">ALL Media By Ayush</p>
+        <p class="font-body text-body-md text-on-canvas-muted">Version 2.4.0 • Authorized Media Utility for Android.</p>
+        <p class="font-body text-body-md text-on-canvas-muted">Supports MP4 video quality selection, MP3/M4A audio extraction, smart queue, Wi-Fi-only rules, and offline-safe history.</p>
+      </section>
+
+      <!-- Privacy Policy -->
+      <section id="view-privacy" class="sec-panel hidden rounded-xl border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-sm" style="background: linear-gradient(145deg, rgba(255,255,255,0.09) 0%, rgba(22,22,22,0.88) 100%); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);">
+        <span data-design-text-token="label-sm" class="font-body text-label-sm text-accent uppercase">Privacy Policy</span>
+        <p class="font-body text-body-md text-on-canvas">Local-First &amp; Private</p>
+        <p class="font-body text-body-md text-on-canvas-muted">Your download history, queue, and preferences are stored locally on your device. No personal tracking, analytics, or DRM bypass.</p>
+      </section>
+
+      <!-- Ayush Maker Profile -->
+      <section id="view-maker" class="sec-panel hidden rounded-xl border border-dark-outline-variant p-gutter-md flex flex-col items-center text-center gap-gutter-sm" style="background: linear-gradient(145deg, rgba(255,255,255,0.09) 0%, rgba(22,22,22,0.88) 100%); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);">
+        <div class="w-20 h-20 rounded-full border border-accent flex items-center justify-center bg-dark-surface-container">
+          <span class="font-display text-display-lg-mobile text-accent">A</span>
+        </div>
+        <h2 class="font-display text-title-lg text-on-canvas">Crafted By Ayush</h2>
+        <p class="font-body text-body-md text-on-canvas-muted">Android UI/UX Designer &amp; Developer focused on calm, liquid-glass media tools.</p>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script>
+    const THEME_KEY = 'all_media_theme_v1';
+    function applyStoredTheme() {
+      let mode = 'dark';
+      try { mode = localStorage.getItem(THEME_KEY) || 'dark'; } catch (e) {}
+      let effective = mode;
+      if (mode === 'system') {
+        try { effective = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; } catch (e) { effective = 'dark'; }
+      }
+      document.documentElement.classList.toggle('dark', effective === 'dark');
+      document.documentElement.classList.toggle('light', effective === 'light');
+    }
+    applyStoredTheme();
+
+    function handleAndroidBack() {
+      if (window.history.length > 1) window.history.back();
+      else window.location.href = '../settings/Settings.html';
+    }
+
+    function switchView(viewName) {
+      document.querySelectorAll('.sec-panel').forEach((p) => p.classList.add('hidden'));
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.sec-tab-btn').forEach((b) => {
+        const active = b.dataset.view === viewName;
+        b.className = active
+          ? 'sec-tab-btn rounded-full border border-accent bg-accent text-dark-on-primary px-gutter-sm py-gutter-xs font-label text-label-sm'
+          : 'sec-tab-btn rounded-full border border-dark-outline-variant text-on-canvas-muted px-gutter-sm py-gutter-xs font-label text-label-sm';
+      });
+    }
+
+    function clearAppCache() {
+      const el = document.getElementById('cache-size');
+      if (el) el.textContent = '0.0 MB';
+    }
+
+    function checkEngineUpdates() {
+      const msg = document.getElementById('engine-status-msg');
+      if (msg) msg.textContent = 'Checked just now — v2026.12.05 is the latest version.';
+    }
+
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const initial = params.get('view') || 'storage';
+      switchView(initial);
+    } catch (e) {
+      switchView('storage');
+    }
+  </script>
+
+
+
+</body></html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome — ALL Media By Ayush</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#EFA950',
+        'canvas-top': '#1A1A1A',
+        'canvas-bottom': '#0E0E0E',
+        'on-canvas': '#E5E5E5',
+        'on-canvas-muted': '#A3A3A3',
+        'light-primary': '#865300',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EFA950',
+        'light-on-primary-container': '#673F00',
+        'light-secondary': '#765936',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#FFF8F4',
+        'light-surface-container-low': '#FEF1E7',
+        'light-surface-container': '#F9ECE1',
+        'light-on-surface': '#201B14',
+        'light-on-surface-variant': '#514537',
+        'light-outline': '#847465',
+        'light-outline-variant': '#D6C3B1',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'dark-primary': '#FFC98A',
+        'dark-on-primary': '#472A00',
+        'dark-primary-container': '#EFA950',
+        'dark-on-primary-container': '#673F00',
+        'dark-secondary': '#E7C095',
+        'dark-on-secondary': '#432B0C',
+        'dark-surface': '#141414',
+        'dark-surface-container-low': '#1A1A1A',
+        'dark-surface-container': '#222222',
+        'dark-on-surface': '#EDE0D6',
+        'dark-on-surface-variant': '#B8B8B8',
+        'dark-outline': '#8C8C8C',
+        'dark-outline-variant': '#3D3D3D',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '1.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '1px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '4px', fontWeight: '300' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '6px', fontWeight: '300' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '3px', fontWeight: '400' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Geist:wght@300;400;500;600&amp;family=Space+Grotesk:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <style>
+    @keyframes avatar-spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes avatar-breathe {
+      0%, 100% { transform: scale(0.97); opacity: 0.82; }
+      50% { transform: scale(1.03); opacity: 1; }
+    }
+    @keyframes welcome-rise {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .avatar-spin { animation: avatar-spin 18s linear infinite; }
+    .avatar-breathe { animation: avatar-breathe 4.2s ease-in-out infinite; }
+    .welcome-rise { animation: welcome-rise 520ms cubic-bezier(0.2, 0, 0, 1) both; }
+    @media (prefers-reduced-motion: reduce) {
+      .avatar-spin, .avatar-breathe, .welcome-rise { animation: none; }
+    }
+  </style>
+  <style id="perf-120hz">
+    html, body { scroll-behavior: smooth; overscroll-behavior-y: contain; }
+    button, a { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+    .avatar-spin, .avatar-breathe, .welcome-rise { will-change: transform, opacity; backface-visibility: hidden; }
+  </style>
+  <style id="theme-overrides">
+    html.light body { background-color: #FFF8F4 !important; color: #201B14 !important; }
+    html.light .bg-gradient-to-b { background: linear-gradient(180deg, #FFF8F4 0%, #FEF1E7 100%) !important; }
+    html.light .text-on-canvas { color: #201B14 !important; }
+    html.light .text-on-canvas-muted { color: #514537 !important; }
+    html.light .text-accent { color: #865300 !important; }
+    html.light .border-accent { border-color: #865300 !important; }
+    html.light .bg-accent { background-color: #865300 !important; color: #FFFFFF !important; }
+    html.light .text-dark-on-primary { color: #FFFFFF !important; }
+    html.light .border-dark-outline-variant { border-color: #D6C3B1 !important; }
+    html.light .bg-dark-surface { background-color: #FFF8F4 !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-on-canvas antialiased selection:bg-accent selection:text-dark-on-primary">
+
+  <div class="min-h-[884px] flex flex-col justify-between bg-gradient-to-b from-canvas-top to-canvas-bottom px-page-margin pt-gutter-xl pb-gutter-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Brand Pill -->
+    <header class="flex justify-center pt-gutter-md welcome-rise">
+      <span data-design-text-token="label-sm" class="px-gutter-md py-gutter-xs rounded-full border border-dark-outline-variant font-body text-label-sm text-on-canvas-muted uppercase">ALL Media</span>
+    </header>
+
+    <!-- Centerpiece: Animated Circular Avatar & Crafted By Ayush -->
+    <main class="flex-1 flex flex-col items-center justify-center gap-gutter-xl px-gutter-md text-center">
+
+      <!-- Animated Circular Avatar -->
+      <div class="relative w-44 h-44 flex items-center justify-center welcome-rise">
+        <!-- Soft Ambient Glow -->
+        <span aria-hidden="true" class="absolute inset-0 rounded-full avatar-breathe pointer-events-none" style="background: radial-gradient(circle, rgba(239,169,80,0.28) 0%, rgba(239,169,80,0.06) 55%, rgba(14,14,14,0) 75%); filter: blur(14px);"></span>
+
+        <!-- Rotating Conic Rim -->
+        <span aria-hidden="true" class="absolute inset-1 rounded-full avatar-spin pointer-events-none" style="padding: 2px; background: conic-gradient(from 0deg, rgba(239,169,80,0.85), rgba(255,255,255,0.18) 35%, rgba(255,255,255,0.05) 60%, rgba(239,169,80,0.65) 100%); -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude;"></span>
+
+        <!-- Circular Avatar Frame -->
+        <div class="relative w-36 h-36 rounded-full border border-dark-outline-variant overflow-hidden flex items-center justify-center" style="background: linear-gradient(145deg, rgba(255,255,255,0.14) 0%, rgba(36,34,32,0.82) 45%, rgba(14,14,14,0.96) 100%); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: inset 0 1px 2px rgba(255,255,255,0.28), 0 16px 36px rgba(0,0,0,0.6);">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDi09cbvVGumaAXYuVb_F1uRv-dpILp9mZzErJDjvLcU5UM2sYIKnk0BnyBNBFTCZ5cJJhC-XnYk375Pi_nbKcKFkzi9I8wQcvOjDMOagHXQpGhbfDpF7UjHDUZQ5gBPm9Rk5zk6vbKpc51Dz31uSIxZDzBksoLKapU53dvgi1osvdn4ZBF7Xk73JI1n2aU2N7pyXpl-pXh_yZninEDAJrYaqWzeSJFMHgjK4HzYaMTmWdCfo8_gChglVM" alt="Ayush Avatar" class="w-full h-full object-cover">
+        </div>
+      </div>
+
+      <!-- Cool Font Typography -->
+      <div class="flex flex-col items-center gap-gutter-sm max-w-xs welcome-rise">
+        <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-canvas text-balance">This App is Developed By Ayush</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-canvas-muted text-pretty">Fast, clean video and audio downloads with smart queue, offline safety, and liquid-glass controls.</p>
+      </div>
+
+    </main>
+
+    <!-- Bottom Start App Action -->
+    <footer class="w-full max-w-sm mx-auto flex flex-col items-center gap-gutter-sm pb-gutter-md welcome-rise">
+      <button id="start-app-btn" type="button" onclick="completeFirstLaunch()" class="w-full rounded-full bg-accent text-dark-on-primary py-gutter-md px-gutter-lg font-label text-label-lg flex items-center justify-center gap-gutter-xs transition-opacity duration-state-change ease-state-change hover:opacity-90 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+        <span data-design-text-token="label-lg">Start App</span>
+        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_forward</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    const FIRST_LAUNCH_KEY = 'all_media_first_launch_done_v1';
+    const THEME_KEY = 'all_media_theme_v1';
+
+    function applyStoredTheme() {
+      let mode = 'dark';
+      try { mode = localStorage.getItem(THEME_KEY) || 'dark'; } catch (e) {}
+      let effective = mode;
+      if (mode === 'system') {
+        try {
+          effective = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        } catch (e) { effective = 'dark'; }
+      }
+      document.documentElement.classList.toggle('dark', effective === 'dark');
+      document.documentElement.classList.toggle('light', effective === 'light');
+    }
+
+    function checkFirstLaunchRedirect() {
+      let completed = false;
+      try {
+        completed = localStorage.getItem(FIRST_LAUNCH_KEY) === 'true';
+      } catch (e) {
+        completed = false;
+      }
+
+      // Skip welcome screen on normal app launches while keeping canvas previews visible
+      if (completed && window.location.protocol !== 'about:' && window.top === window.self) {
+        window.location.replace('../home/BlackHoleHome.html');
+      }
+    }
+
+    function completeFirstLaunch() {
+      try {
+        localStorage.setItem(FIRST_LAUNCH_KEY, 'true');
+      } catch (e) {
+        // Ignore storage errors in sandboxed frames
+      }
+      window.location.href = '../home/BlackHoleHome.html';
+    }
+
+    applyStoredTheme();
+    checkFirstLaunchRedirect();
+  </script>
+
+
+
+</body></html>

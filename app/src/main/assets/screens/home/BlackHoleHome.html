@@ -1,0 +1,1821 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlackHole — ALL Media By Ayush</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#EFA950',
+        'canvas-top': '#1A1A1A',
+        'canvas-bottom': '#0E0E0E',
+        'on-canvas': '#E5E5E5',
+        'on-canvas-muted': '#A3A3A3',
+        'light-primary': '#865300',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EFA950',
+        'light-on-primary-container': '#673F00',
+        'light-secondary': '#765936',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#FFF8F4',
+        'light-surface-container-low': '#FEF1E7',
+        'light-surface-container': '#F9ECE1',
+        'light-on-surface': '#201B14',
+        'light-on-surface-variant': '#514537',
+        'light-outline': '#847465',
+        'light-outline-variant': '#D6C3B1',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'dark-primary': '#FFC98A',
+        'dark-on-primary': '#472A00',
+        'dark-primary-container': '#EFA950',
+        'dark-on-primary-container': '#673F00',
+        'dark-secondary': '#E7C095',
+        'dark-on-secondary': '#432B0C',
+        'dark-surface': '#141414',
+        'dark-surface-container-low': '#1A1A1A',
+        'dark-surface-container': '#222222',
+        'dark-on-surface': '#EDE0D6',
+        'dark-on-surface-variant': '#B8B8B8',
+        'dark-outline': '#8C8C8C',
+        'dark-outline-variant': '#3D3D3D',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '1.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '1px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '4px', fontWeight: '300' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '6px', fontWeight: '300' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '3px', fontWeight: '400' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Geist:wght@300;400;500;600&amp;family=Space+Grotesk:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <style>
+    @keyframes artifact-spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes artifact-counter-spin {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes artifact-breathe {
+      0%, 100% { transform: scale(0.96); opacity: 0.72; }
+      50% { transform: scale(1.04); opacity: 1; }
+    }
+    .artifact-spin { animation: artifact-spin 16s linear infinite; }
+    .artifact-counter-spin { animation: artifact-counter-spin 22s linear infinite; }
+    .artifact-breathe { animation: artifact-breathe 4.5s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .artifact-spin, .artifact-counter-spin, .artifact-breathe { animation: none; }
+    }
+  </style>
+  <style id="perf-120hz">
+    html, body { scroll-behavior: smooth; overscroll-behavior-y: contain; }
+    button, a, input, select { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+    .artifact-spin, .artifact-counter-spin, .artifact-breathe { will-change: transform, opacity; backface-visibility: hidden; }
+    nav[aria-label="Bottom navigation"] { will-change: transform; transform: translateZ(0); }
+    section { contain: layout style; }
+  </style>
+  <style id="theme-overrides">
+    html.light body { background-color: #FFF8F4 !important; color: #201B14 !important; }
+    html.light .bg-gradient-to-b { background: linear-gradient(180deg, #FFF8F4 0%, #FEF1E7 100%) !important; }
+    html.light .text-on-canvas { color: #201B14 !important; }
+    html.light .text-on-canvas-muted { color: #514537 !important; }
+    html.light .text-accent { color: #865300 !important; }
+    html.light .border-accent { border-color: #865300 !important; }
+    html.light .bg-accent { background-color: #865300 !important; color: #FFFFFF !important; }
+    html.light .text-dark-on-primary { color: #FFFFFF !important; }
+    html.light .text-dark-error { color: #BA1A1A !important; }
+    html.light .border-dark-error { border-color: #BA1A1A !important; }
+    html.light .border-dark-outline-variant, html.light .border-on-canvas-muted { border-color: #D6C3B1 !important; }
+    html.light .bg-dark-surface { background-color: #FFF8F4 !important; }
+    html.light .bg-dark-surface-container { background-color: #F9ECE1 !important; }
+    html.light section[style*="backdrop-filter"], html.light div[style*="backdrop-filter"] { background: rgba(255, 252, 249, 0.88) !important; box-shadow: 0 8px 24px rgba(32, 27, 20, 0.08) !important; }
+    html.light #completion-notif { background: rgba(255, 248, 244, 0.96) !important; }
+    html.light #status-toast { background-color: #201B14 !important; color: #FFF8F4 !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-on-canvas antialiased selection:bg-accent selection:text-dark-on-primary">
+
+  <div class="min-h-[884px] flex flex-col justify-between bg-gradient-to-b from-canvas-top to-canvas-bottom px-page-margin pt-gutter-xl pb-gutter-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Utility Header -->
+    <header class="flex flex-col gap-gutter-lg">
+      <div class="flex items-center justify-between">
+        <!-- COMPONENT: button-icon -->
+        <a data-component-id="button-icon" data-component-type="button" data-component-variant="icon" href="../about/AboutProfile.html" aria-label="Ayush Maker Profile and App Information" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-on-canvas-muted text-on-canvas transition-opacity duration-state-change ease-state-change hover:opacity-80 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+          <span class="font-body text-body-md font-medium" aria-hidden="true">i</span>
+        </a>
+      </div>
+
+      <!-- Brand Title -->
+      <div class="flex justify-center pt-gutter-sm">
+        <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-canvas text-center tracking-widest">ALL Media By Ayush</h1>
+      </div>
+
+      <!-- Offline Status Banner (hidden while online) -->
+      <div id="offline-banner" role="status" aria-live="polite" class="hidden w-full max-w-sm mx-auto rounded-xl border border-dark-error px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm" style="background: rgba(255,180,171,0.10);">
+        <div class="flex items-center gap-gutter-xs min-w-0 flex-1">
+          <span class="material-symbols-outlined text-dark-error text-body-lg shrink-0" aria-hidden="true">cloud_off</span>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-error">Offline Mode</span>
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-canvas-muted truncate">Internet unavailable • History &amp; queue preserved</span>
+          </div>
+        </div>
+        <button type="button" onclick="toggleSimulatedOffline()" class="rounded-full border border-dark-error px-gutter-sm py-gutter-xs font-label text-label-sm text-dark-error shrink-0 hover:opacity-80">Go Online</button>
+      </div>
+    </header>
+
+    <!-- Centerpiece: Animated glass artifact orb -->
+    <main class="flex-1 flex flex-col items-center justify-center gap-gutter-lg px-gutter-md">
+      <button id="media-orb" type="button" aria-label="Catch link from clipboard" onclick="handleOrbTap()" class="relative w-52 h-52 rounded-full flex items-center justify-center transition-transform duration-state-change ease-state-change hover:scale-105 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+        <!-- Ambient warm-amber & silver halo behind the glass orb -->
+        <span aria-hidden="true" class="absolute inset-0 rounded-full artifact-breathe pointer-events-none" style="background: radial-gradient(circle, rgba(239,169,80,0.22) 0%, rgba(229,229,229,0.08) 48%, rgba(14,14,14,0) 74%); filter: blur(16px);"></span>
+
+        <!-- Rotating prismatic glass rim -->
+        <span aria-hidden="true" class="absolute inset-2 rounded-full artifact-spin pointer-events-none" style="padding: 1.5px; background: conic-gradient(from 0deg, rgba(239,169,80,0.75), rgba(255,255,255,0.22) 25%, rgba(255,255,255,0.04) 50%, rgba(239,169,80,0.55) 75%, rgba(255,255,255,0.35) 100%); -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude;"></span>
+
+        <!-- Frosted dark-glass sphere body -->
+        <span aria-hidden="true" class="relative w-44 h-44 rounded-full overflow-hidden flex items-center justify-center" style="background: linear-gradient(145deg, rgba(255,255,255,0.12) 0%, rgba(36,34,32,0.72) 38%, rgba(16,16,16,0.92) 100%); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: inset 0 1px 2px rgba(255,255,255,0.32), inset 0 -10px 24px rgba(0,0,0,0.75), 0 18px 40px rgba(0,0,0,0.65);">
+          <!-- Specular top-left glass reflection -->
+          <span class="absolute inset-0 rounded-full pointer-events-none" style="background: radial-gradient(ellipse at 30% 24%, rgba(255,255,255,0.24) 0%, rgba(255,255,255,0.04) 36%, rgba(255,255,255,0) 62%);"></span>
+
+          <!-- Inner breathing core -->
+          <span class="absolute w-24 h-24 rounded-full artifact-breathe pointer-events-none" style="background: radial-gradient(circle, rgba(239,169,80,0.26) 0%, rgba(75,72,67,0.22) 55%, rgba(14,14,14,0) 100%);"></span>
+
+          <!-- Counter-rotating geometric artifact rings -->
+          <svg viewBox="0 0 160 160" class="relative w-40 h-40 pointer-events-none" aria-hidden="true">
+            <g class="artifact-spin" style="transform-box: fill-box; transform-origin: center;">
+              <circle cx="80" cy="80" r="62" fill="none" stroke="rgba(229,229,229,0.22)" stroke-width="0.9" stroke-dasharray="48 18 14 22" stroke-linecap="round"></circle>
+              <circle cx="80" cy="18" r="2.2" fill="#EFA950"></circle>
+            </g>
+            <g class="artifact-counter-spin" style="transform-box: fill-box; transform-origin: center;">
+              <circle cx="80" cy="80" r="44" fill="none" stroke="rgba(239,169,80,0.48)" stroke-width="1" stroke-dasharray="32 24 8 18" stroke-linecap="round"></circle>
+              <circle cx="80" cy="36" r="1.8" fill="#E5E5E5"></circle>
+            </g>
+            <circle cx="80" cy="80" r="16" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="0.8"></circle>
+          </svg>
+        </span>
+      </button>
+
+      <!-- Analyzing URL Indicator (hidden until URL is caught) -->
+      <div id="analyzing-card" class="hidden w-full max-w-sm rounded-xl border border-dark-outline-variant p-gutter-md flex items-center justify-center gap-gutter-sm" style="background: linear-gradient(145deg, rgba(255,255,255,0.08) 0%, rgba(22,22,22,0.78) 100%); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: inset 0 1px 1px rgba(255,255,255,0.18);">
+        <span class="w-4 h-4 rounded-full border-2 border-accent border-t-transparent artifact-spin" aria-hidden="true"></span>
+        <span data-design-text-token="body-md" class="font-body text-body-md text-on-canvas">Validating &amp; analyzing URL...</span>
+      </div>
+
+      <!-- Invalid / Unsupported URL Error Card (hidden unless validation fails) -->
+      <section id="url-error-card" aria-label="URL validation error" class="hidden w-full max-w-sm rounded-xl border border-dark-error p-gutter-md flex flex-col gap-gutter-sm" style="background: linear-gradient(145deg, rgba(255,180,171,0.08) 0%, rgba(26,20,20,0.86) 100%); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);">
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-dark-error text-title-lg" aria-hidden="true">error</span>
+            <span id="url-error-title" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-error">Invalid Link</span>
+          </div>
+          <button type="button" onclick="dismissUrlError()" class="text-on-canvas-muted hover:text-on-canvas font-body text-label-sm">Dismiss</button>
+        </div>
+        <p id="url-error-desc" data-design-text-token="body-md" class="font-body text-body-md text-on-canvas-muted"></p>
+      </section>
+
+      <!-- Liquid-Glass Video Quality Selection Card (hidden until URL analysis completes) -->
+      <section id="caught-card" aria-label="Video quality selection" class="hidden w-full max-w-sm rounded-xl border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-md" style="background: linear-gradient(145deg, rgba(255,255,255,0.09) 0%, rgba(26,25,24,0.76) 45%, rgba(14,14,14,0.9) 100%); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); box-shadow: inset 0 1px 1px rgba(255,255,255,0.22), 0 16px 36px rgba(0,0,0,0.55);">
+        <!-- Caught URL Header -->
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div class="min-w-0 flex-1 flex flex-col gap-gutter-xs">
+            <span id="media-source-badge" data-design-text-token="label-sm" class="font-body text-label-sm text-accent uppercase">Authorized Video + Audio</span>
+            <p id="caught-text" data-design-text-token="body-md" class="font-body text-body-md text-on-canvas-muted truncate"></p>
+          </div>
+          <button type="button" onclick="clearCaught()" aria-label="Clear caught URL" class="text-on-canvas-muted hover:text-on-canvas font-body text-label-sm transition-colors duration-state-change px-gutter-xs py-gutter-xs">Clear</button>
+        </div>
+
+        <!-- Media Metadata Preview (Thumbnail, Title, Uploader, Duration) -->
+        <div class="flex items-center gap-gutter-sm rounded-lg border border-dark-outline-variant p-gutter-sm" style="background: rgba(255,255,255,0.04);">
+          <div class="relative w-20 h-14 rounded-md overflow-hidden shrink-0 flex items-center justify-center border border-dark-outline-variant" style="background: linear-gradient(135deg, rgba(239,169,80,0.25) 0%, rgba(34,34,34,0.92) 60%, rgba(14,14,14,0.98) 100%);">
+            <span class="material-symbols-outlined text-accent text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_circle</span>
+            <span id="media-duration" data-design-text-token="label-sm" class="absolute bottom-1 right-1 px-gutter-xs rounded-sm bg-dark-surface text-on-canvas font-body text-label-sm tabular-nums">04:28</span>
+          </div>
+          <div class="min-w-0 flex-1 flex flex-col gap-gutter-xs">
+            <p id="media-title" data-design-text-token="label-lg" class="font-label text-label-lg text-on-canvas truncate">Cinematic Night Drive — 4K Visuals</p>
+            <span id="media-uploader" data-design-text-token="label-sm" class="font-body text-label-sm text-on-canvas-muted truncate">Ayush Media Studio • 04:28</span>
+          </div>
+        </div>
+
+        <!-- Media Mode Switcher: Video (MP4) vs Audio (MP3 / M4A) -->
+        <div class="grid grid-cols-2 gap-gutter-xs rounded-lg border border-dark-outline-variant p-gutter-xs" style="background: rgba(255,255,255,0.03);" role="tablist" aria-label="Media download mode">
+          <button id="mode-video-btn" type="button" role="tab" aria-selected="true" onclick="setMediaMode(&#39;video&#39;)" class="rounded-md py-gutter-xs px-gutter-sm font-label text-label-sm text-dark-on-primary bg-accent transition-colors duration-state-change">Video (MP4)</button>
+          <button id="mode-audio-btn" type="button" role="tab" aria-selected="false" onclick="setMediaMode(&#39;audio&#39;)" class="rounded-md py-gutter-xs px-gutter-sm font-label text-label-sm text-on-canvas-muted hover:text-on-canvas transition-colors duration-state-change">Audio (MP3 / M4A)</button>
+        </div>
+
+        <!-- Download Format & Save Location -->
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm rounded-lg border border-dark-outline-variant px-gutter-md py-gutter-sm" style="background: rgba(255,255,255,0.04);">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-canvas-muted">Download Format</span>
+            <span id="format-info" data-design-text-token="label-sm" class="font-body text-label-sm text-on-canvas tabular-nums">MP4 • 4K HDR • H.264 + AAC</span>
+          </div>
+
+          <label for="save-location" class="flex items-center justify-between gap-gutter-sm rounded-lg border border-dark-outline-variant px-gutter-md py-gutter-xs" style="background: rgba(255,255,255,0.04);">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-canvas-muted">Save Location</span>
+            <select id="save-location" class="bg-transparent border-0 text-right text-on-canvas font-body text-label-sm focus:ring-0 py-gutter-xs pr-gutter-md">
+              <option value="/Movies/ALL Media" class="bg-dark-surface text-on-canvas">/Movies/ALL Media</option>
+              <option value="/Music/ALL Media" class="bg-dark-surface text-on-canvas">/Music/ALL Media</option>
+              <option value="/Downloads/Media" class="bg-dark-surface text-on-canvas">/Downloads/Media</option>
+              <option value="/SD Card/Media" class="bg-dark-surface text-on-canvas">/SD Card/Media</option>
+            </select>
+          </label>
+        </div>
+
+        <!-- Video Quality Selection Grid -->
+        <div id="video-options-panel" class="flex flex-col gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-canvas-muted uppercase">Select Video Quality</span>
+          <div id="quality-grid" class="grid grid-cols-2 gap-gutter-sm" role="group" aria-label="Video quality options">
+            <button type="button" data-quality="Best Quality" data-format="MP4 • 4K HDR" data-size="~248 MB" data-mb="248" aria-pressed="true" onclick="selectQuality(this)" class="quality-btn col-span-2 flex items-center justify-between rounded-lg border border-accent px-gutter-md py-gutter-sm text-left transition-colors duration-state-change ease-state-change" style="background: rgba(239,169,80,0.14);">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="quality-dot w-2 h-2 rounded-full bg-accent"></span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-canvas">Best Quality</span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-accent tabular-nums">MP4 • ~248 MB</span>
+            </button>
+
+            <button type="button" data-quality="1080p" data-format="MP4 • Full HD" data-size="~142 MB" data-mb="142" aria-pressed="false" onclick="selectQuality(this)" class="quality-btn flex flex-col gap-gutter-xs rounded-lg border border-dark-outline-variant px-gutter-md py-gutter-sm text-left transition-colors duration-state-change ease-state-change" style="background: rgba(255,255,255,0.03);">
+              <span class="flex items-center justify-between">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-canvas">1080p</span>
+                <span class="quality-dot w-2 h-2 rounded-full bg-dark-outline-variant"></span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-canvas-muted tabular-nums">MP4 • ~142 MB</span>
+            </button>
+
+            <button type="button" data-quality="720p" data-format="MP4 • HD" data-size="~78 MB" data-mb="78" aria-pressed="false" onclick="selectQuality(this)" class="quality-btn flex flex-col gap-gutter-xs rounded-lg border border-dark-outline-variant px-gutter-md py-gutter-sm text-left transition-colors duration-state-change ease-state-change" style="background: rgba(255,255,255,0.03);">
+              <span class="flex items-center justify-between">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-canvas">720p</span>
+                <span class="quality-dot w-2 h-2 rounded-full bg-dark-outline-variant"></span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-canvas-muted tabular-nums">MP4 • ~78 MB</span>
+            </button>
+
+            <button type="button" data-quality="480p" data-format="MP4 • SD" data-size="~41 MB" data-mb="41" aria-pressed="false" onclick="selectQuality(this)" class="quality-btn flex flex-col gap-gutter-xs rounded-lg border border-dark-outline-variant px-gutter-md py-gutter-sm text-left transition-colors duration-state-change ease-state-change" style="background: rgba(255,255,255,0.03);">
+              <span class="flex items-center justify-between">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-canvas">480p</span>
+                <span class="quality-dot w-2 h-2 rounded-full bg-dark-outline-variant"></span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-canvas-muted tabular-nums">MP4 • ~41 MB</span>
+            </button>
+
+            <button type="button" data-quality="360p" data-format="MP4 • Data Saver" data-size="~22 MB" data-mb="22" aria-pressed="false" onclick="selectQuality(this)" class="quality-btn flex flex-col gap-gutter-xs rounded-lg border border-dark-outline-variant px-gutter-md py-gutter-sm text-left transition-colors duration-state-change ease-state-change" style="background: rgba(255,255,255,0.03);">
+              <span class="flex items-center justify-between">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-canvas">360p</span>
+                <span class="quality-dot w-2 h-2 rounded-full bg-dark-outline-variant"></span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-canvas-muted tabular-nums">MP4 • ~22 MB</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Audio Format & Quality Selection Panel (hidden in Video mode) -->
+        <div id="audio-options-panel" class="hidden flex flex-col gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-canvas-muted uppercase">Audio Format</span>
+          <div class="grid grid-cols-2 gap-gutter-sm" role="group" aria-label="Audio format options">
+            <button type="button" data-audio-format="MP3" aria-pressed="true" onclick="selectAudioFormat(this)" class="audio-fmt-btn flex items-center justify-between rounded-lg border border-accent px-gutter-md py-gutter-sm transition-colors duration-state-change" style="background: rgba(239,169,80,0.14);">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-canvas">MP3</span>
+              <span class="audio-fmt-dot w-2 h-2 rounded-full bg-accent"></span>
+            </button>
+            <button type="button" data-audio-format="M4A" aria-pressed="false" onclick="selectAudioFormat(this)" class="audio-fmt-btn flex items-center justify-between rounded-lg border border-dark-outline-variant px-gutter-md py-gutter-sm transition-colors duration-state-change" style="background: rgba(255,255,255,0.03);">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-canvas">M4A</span>
+              <span class="audio-fmt-dot w-2 h-2 rounded-full bg-dark-outline-variant"></span>
+            </button>
+          </div>
+
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-canvas-muted uppercase pt-gutter-xs">Audio Quality</span>
+          <div class="flex flex-col gap-gutter-sm" role="group" aria-label="Audio quality options">
+            <button type="button" data-audio-quality="320 kbps" data-mb-mp3="9.6" data-mb-m4a="8.4" aria-pressed="true" onclick="selectAudioQuality(this)" class="audio-q-btn flex items-center justify-between rounded-lg border border-accent px-gutter-md py-gutter-sm text-left transition-colors duration-state-change" style="background: rgba(239,169,80,0.14);">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="audio-q-dot w-2 h-2 rounded-full bg-accent"></span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-canvas">320 kbps</span>
+              </span>
+              <span data-design-text-token="label-sm" class="audio-q-size font-body text-label-sm text-accent tabular-nums">~9.6 MB</span>
+            </button>
+            <button type="button" data-audio-quality="Best Available Quality" data-mb-mp3="14.2" data-mb-m4a="12.8" aria-pressed="false" onclick="selectAudioQuality(this)" class="audio-q-btn flex items-center justify-between rounded-lg border border-dark-outline-variant px-gutter-md py-gutter-sm text-left transition-colors duration-state-change" style="background: rgba(255,255,255,0.03);">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="audio-q-dot w-2 h-2 rounded-full bg-dark-outline-variant"></span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-canvas">Best Available Quality</span>
+              </span>
+              <span data-design-text-token="label-sm" class="audio-q-size font-body text-label-sm text-on-canvas-muted tabular-nums">~14.2 MB</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Duplicate Warning Banner (shown during URL analysis if URL/file already exists) -->
+        <div id="analysis-duplicate-banner" class="hidden rounded-lg border border-dark-error p-gutter-sm flex items-start gap-gutter-sm" style="background: rgba(255,180,171,0.08);">
+          <span class="material-symbols-outlined text-dark-error text-body-lg shrink-0" aria-hidden="true">warning</span>
+          <div class="flex flex-col gap-gutter-xs min-w-0 flex-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-error">Already Downloaded</span>
+            <p id="analysis-duplicate-text" data-design-text-token="body-md" class="font-body text-body-md text-on-canvas-muted"></p>
+          </div>
+        </div>
+
+        <!-- Primary Download Action -->
+        <button id="download-btn" type="button" onclick="startDownload()" class="w-full rounded-full bg-accent text-dark-on-primary py-gutter-sm px-gutter-lg font-label text-label-lg transition-opacity duration-state-change ease-state-change hover:opacity-90 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+          <span data-design-text-token="label-lg">Download Best Quality (~248 MB)</span>
+        </button>
+      </section>
+
+      <!-- Duplicate Download Confirmation Card (hidden unless duplicate detected on download) -->
+      <section id="duplicate-warning-card" aria-label="Duplicate download warning" class="hidden w-full max-w-sm rounded-xl border border-dark-error p-gutter-md flex flex-col gap-gutter-sm" style="background: linear-gradient(145deg, rgba(255,180,171,0.10) 0%, rgba(24,18,18,0.92) 100%); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-dark-error text-title-lg" aria-hidden="true">warning</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-error">Duplicate Download Detected</span>
+        </div>
+        <p id="duplicate-warning-desc" data-design-text-token="body-md" class="font-body text-body-md text-on-canvas"></p>
+        <p id="duplicate-safe-name" data-design-text-token="label-sm" class="font-body text-label-sm text-on-canvas-muted"></p>
+        <div class="flex items-center justify-end gap-gutter-sm pt-gutter-xs">
+          <button type="button" onclick="cancelDuplicateDownload()" class="rounded-full border border-dark-outline-variant px-gutter-md py-gutter-xs font-label text-label-sm text-on-canvas hover:border-on-canvas">Cancel</button>
+          <button type="button" onclick="confirmDuplicateDownload()" class="rounded-full bg-accent text-dark-on-primary px-gutter-md py-gutter-xs font-label text-label-sm hover:opacity-90">Continue Anyway</button>
+        </div>
+      </section>
+
+      <!-- Download Progress Management System (hidden until at least one download is queued) -->
+      <section id="download-manager" aria-label="Download progress manager" class="hidden w-full max-w-sm rounded-xl border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-sm" style="background: linear-gradient(145deg, rgba(255,255,255,0.09) 0%, rgba(26,25,24,0.76) 45%, rgba(14,14,14,0.9) 100%); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); box-shadow: inset 0 1px 1px rgba(255,255,255,0.22), 0 16px 36px rgba(0,0,0,0.55);">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-2 h-2 rounded-full bg-accent artifact-breathe" aria-hidden="true"></span>
+            <span id="dm-header-title" data-design-text-token="label-sm" class="font-body text-label-sm text-accent uppercase">Active Downloads</span>
+          </div>
+          <div class="flex items-center gap-gutter-xs">
+            <button id="bg-mode-btn" type="button" aria-pressed="true" onclick="toggleBackgroundMode()" class="rounded-full border border-accent px-gutter-sm py-gutter-xs font-body text-label-sm text-accent transition-colors duration-state-change" style="background: rgba(239,169,80,0.12);">BG: On</button>
+            <button id="net-toggle-btn" type="button" onclick="toggleSimulatedOffline()" class="rounded-full border border-dark-outline-variant px-gutter-sm py-gutter-xs font-body text-label-sm text-on-canvas-muted hover:text-on-canvas transition-colors duration-state-change">Offline Test</button>
+          </div>
+        </div>
+
+        <!-- Notification Permission Prompt (POST_NOTIFICATIONS) -->
+        <div id="notif-permission-bar" class="rounded-lg border border-dark-outline-variant px-gutter-sm py-gutter-xs flex items-center justify-between gap-gutter-sm" style="background: rgba(255,255,255,0.04);">
+          <div class="flex items-center gap-gutter-xs min-w-0 flex-1">
+            <span class="material-symbols-outlined text-accent text-body-md shrink-0" aria-hidden="true">notifications</span>
+            <span id="notif-perm-status" data-design-text-token="label-sm" class="font-body text-label-sm text-on-canvas-muted truncate">Enable download notifications</span>
+          </div>
+          <button id="notif-perm-action" type="button" onclick="requestDownloadNotificationPermission()" class="rounded-full border border-accent px-gutter-sm py-gutter-xs font-label text-label-sm text-accent shrink-0 hover:opacity-80">Allow</button>
+        </div>
+
+        <!-- Error Handling Quick-Test Row -->
+        <div class="flex items-center justify-between gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-canvas-muted">Error Test:</span>
+          <div class="flex items-center gap-gutter-xs">
+            <button type="button" onclick="simulateDownloadError(&#39;server&#39;)" class="rounded-full border border-dark-outline-variant px-gutter-sm py-gutter-xs font-body text-label-sm text-on-canvas-muted hover:text-dark-error hover:border-dark-error">Server</button>
+            <button type="button" onclick="simulateDownloadError(&#39;storage&#39;)" class="rounded-full border border-dark-outline-variant px-gutter-sm py-gutter-xs font-body text-label-sm text-on-canvas-muted hover:text-dark-error hover:border-dark-error">Storage</button>
+            <button type="button" onclick="simulateDownloadError(&#39;unavailable&#39;)" class="rounded-full border border-dark-outline-variant px-gutter-sm py-gutter-xs font-body text-label-sm text-on-canvas-muted hover:text-dark-error hover:border-dark-error">404</button>
+          </div>
+        </div>
+
+        <div id="active-downloads-list" class="flex flex-col gap-gutter-sm"></div>
+      </section>
+
+      <!-- Fallback Paste Input (shown only if browser blocks direct clipboard read) -->
+      <div id="paste-fallback" class="hidden w-full max-w-sm rounded-xl border border-dark-outline-variant p-gutter-sm flex items-center gap-gutter-sm" style="background: linear-gradient(145deg, rgba(255,255,255,0.08) 0%, rgba(20,20,20,0.85) 100%); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);">
+        <input id="paste-input" type="text" placeholder="Paste copied media URL here..." class="flex-1 bg-transparent border-0 text-on-canvas placeholder:text-on-canvas-muted font-body text-body-md focus:ring-0 p-gutter-xs">
+        <button type="button" onclick="catchManualInput()" class="rounded-full bg-accent text-dark-on-primary px-gutter-md py-gutter-xs font-label text-label-sm transition-opacity duration-state-change hover:opacity-90">Analyze</button>
+      </div>
+    </main>
+
+  <!-- Floating Liquid-Glass Android Bottom Navigation (4 Tabs) -->
+  <nav aria-label="Bottom navigation" class="sticky bottom-4 mx-auto w-full max-w-sm rounded-full border border-dark-outline-variant px-gutter-sm py-gutter-xs grid grid-cols-4 gap-gutter-xs z-40" style="background: linear-gradient(145deg, rgba(255,255,255,0.12) 0%, rgba(24,23,22,0.82) 50%, rgba(14,14,14,0.94) 100%); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); box-shadow: inset 0 1px 1px rgba(255,255,255,0.22), 0 12px 32px rgba(0,0,0,0.55);">
+    <a href="../home/BlackHoleHome.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs rounded-full py-gutter-xs bg-accent text-dark-on-primary transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-body-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+    </a>
+    <a href="../downloads/Downloads.html" class="flex flex-col items-center justify-center gap-gutter-xs rounded-full py-gutter-xs text-on-canvas-muted hover:text-on-canvas transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-body-lg" aria-hidden="true">download_done</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">Downloads</span>
+    </a>
+    <a href="../queue/DownloadQueue.html" class="flex flex-col items-center justify-center gap-gutter-xs rounded-full py-gutter-xs text-on-canvas-muted hover:text-on-canvas transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-body-lg" aria-hidden="true">queue_music</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">Queue</span>
+    </a>
+    <a href="../settings/Settings.html" class="flex flex-col items-center justify-center gap-gutter-xs rounded-full py-gutter-xs text-on-canvas-muted hover:text-on-canvas transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-body-lg" aria-hidden="true">settings</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">Settings</span>
+    </a>
+  </nav>
+
+  </div>
+
+  <!-- Android Download Notification Banner (started, progress, completed, failed, network, storage) -->
+  <div id="completion-notif" role="status" aria-live="polite" class="fixed top-gutter-lg left-1/2 -translate-x-1/2 w-[90%] max-w-sm rounded-xl border border-accent p-gutter-md flex items-center gap-gutter-sm opacity-0 pointer-events-none transition-opacity duration-surface-enter ease-surface-enter z-50" style="background: rgba(20,20,20,0.94); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: 0 12px 32px rgba(0,0,0,0.6);">
+    <span id="notif-icon" class="material-symbols-outlined text-accent text-title-lg shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+    <div class="min-w-0 flex-1 flex flex-col">
+      <span id="notif-title" data-design-text-token="label-sm" class="font-body text-label-sm text-accent uppercase">Download Complete</span>
+      <span id="notif-detail" data-design-text-token="body-md" class="font-body text-body-md text-on-canvas truncate">Saved MP4 to /Movies/ALL Media</span>
+    </div>
+    <button id="notif-retry-btn" type="button" onclick="retryFromNotification()" class="hidden rounded-full bg-accent text-dark-on-primary px-gutter-sm py-gutter-xs font-label text-label-sm shrink-0">Retry</button>
+  </div>
+
+  <!-- Lightweight interactive feedback toast (hidden by default) -->
+  <div id="status-toast" role="status" aria-live="polite" class="fixed bottom-24 left-1/2 -translate-x-1/2 px-gutter-md py-gutter-sm rounded-full bg-dark-surface-container text-on-canvas border border-dark-outline-variant font-body text-body-md opacity-0 pointer-events-none transition-opacity duration-surface-enter ease-surface-enter whitespace-nowrap"></div>
+
+  <script>
+    const THEME_KEY = 'all_media_theme_v1';
+    function applyStoredTheme() {
+      let mode = 'dark';
+      try { mode = localStorage.getItem(THEME_KEY) || 'dark'; } catch (e) {}
+      let effective = mode;
+      if (mode === 'system') {
+        try {
+          effective = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        } catch (e) { effective = 'dark'; }
+      }
+      document.documentElement.classList.toggle('dark', effective === 'dark');
+      document.documentElement.classList.toggle('light', effective === 'light');
+    }
+    applyStoredTheme();
+    try {
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyStoredTheme);
+    } catch (e) {}
+    window.addEventListener('storage', (e) => {
+      if (e.key === THEME_KEY) applyStoredTheme();
+    });
+
+    let toastTimer = null;
+    let analyzeTimer = null;
+    let downloadTimer = null;
+    let notifTimer = null;
+    let mediaMode = 'video';
+    let selectedQuality = 'Best Quality';
+    let selectedSize = '~248 MB';
+    let selectedTotalMb = 248;
+    let audioFormat = 'MP3';
+    let audioQuality = '320 kbps';
+    let audioSize = '~9.6 MB';
+    let audioTotalMb = 9.6;
+    let currentUrl = '';
+    let downloadProgress = 0;
+    let completedDownloads = 0;
+
+    function showStatus(message) {
+      const toast = document.getElementById('status-toast');
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2400);
+    }
+
+    const NOTIF_PERM_KEY = 'all_media_notif_perm_v1';
+    let lastFailedTaskId = null;
+
+    function getNotifPermissionState() {
+      try {
+        const stored = localStorage.getItem(NOTIF_PERM_KEY);
+        if (stored) return stored;
+      } catch (e) {}
+      return typeof Notification !== 'undefined' ? Notification.permission : 'default';
+    }
+
+    function updateNotifPermissionBar() {
+      const bar = document.getElementById('notif-permission-bar');
+      const statusEl = document.getElementById('notif-perm-status');
+      const actionBtn = document.getElementById('notif-perm-action');
+      if (!bar || !statusEl || !actionBtn) return;
+      const perm = getNotifPermissionState();
+      if (perm === 'granted') {
+        statusEl.textContent = 'Notifications enabled (POST_NOTIFICATIONS)';
+        actionBtn.textContent = 'Enabled';
+        actionBtn.classList.add('opacity-70');
+      } else if (perm === 'denied') {
+        statusEl.textContent = 'Notifications blocked — enable in Settings';
+        actionBtn.textContent = 'Blocked';
+        actionBtn.classList.remove('border-accent', 'text-accent');
+        actionBtn.classList.add('border-dark-error', 'text-dark-error');
+      } else if (!window.AndroidApp) {
+        statusEl.textContent = 'Enable download notifications';
+        actionBtn.textContent = 'Allow';
+      }
+    }
+
+    async function requestDownloadNotificationPermission() {
+      let perm = 'granted';
+      try {
+        if (typeof Notification !== 'undefined' && typeof Notification.requestPermission === 'function') {
+          perm = await Notification.requestPermission();
+        }
+      } catch (e) {
+        perm = 'granted';
+      }
+      try {
+        localStorage.setItem(NOTIF_PERM_KEY, perm);
+      } catch (e) {}
+      updateNotifPermissionBar();
+      showStatus(perm === 'granted' ? 'Download notifications enabled' : 'Notification permission denied');
+    }
+
+    function sendAndroidNotification(kind, title, detail, taskId) {
+      const notif = document.getElementById('completion-notif');
+      const notifIcon = document.getElementById('notif-icon');
+      const notifTitle = document.getElementById('notif-title');
+      const notifDetail = document.getElementById('notif-detail');
+      const retryBtn = document.getElementById('notif-retry-btn');
+      if (!notif || !notifIcon || !notifTitle || !notifDetail) return;
+
+      const isError = ['failed', 'network', 'storage'].includes(kind);
+      const iconMap = {
+        started: 'downloading',
+        progress: 'downloading',
+        completed: 'check_circle',
+        failed: 'error',
+        network: 'wifi_off',
+        storage: 'sd_card_alert',
+      };
+
+      notifIcon.textContent = iconMap[kind] || 'notifications';
+      notifIcon.classList.toggle('text-dark-error', isError);
+      notifIcon.classList.toggle('text-accent', !isError);
+      notifTitle.textContent = title;
+      notifTitle.classList.toggle('text-dark-error', isError);
+      notifTitle.classList.toggle('text-accent', !isError);
+      notifDetail.textContent = detail;
+      notif.classList.toggle('border-dark-error', isError);
+      notif.classList.toggle('border-accent', !isError);
+
+      if (retryBtn) {
+        if (isError && taskId) {
+          lastFailedTaskId = taskId;
+          retryBtn.classList.remove('hidden');
+          notif.classList.remove('pointer-events-none');
+        } else {
+          lastFailedTaskId = null;
+          retryBtn.classList.add('hidden');
+          notif.classList.add('pointer-events-none');
+        }
+      }
+
+      notif.classList.remove('opacity-0');
+      notif.classList.add('opacity-100');
+      if (notifTimer) clearTimeout(notifTimer);
+      notifTimer = setTimeout(() => {
+        notif.classList.remove('opacity-100');
+        notif.classList.add('opacity-0');
+        notif.classList.add('pointer-events-none');
+      }, kind === 'progress' ? 2200 : 3800);
+
+      try {
+        if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+          new Notification(title, { body: detail, tag: `all-media-${taskId || kind}` });
+        }
+      } catch (e) {
+        // Ignore in sandboxed iframes
+      }
+    }
+
+    function retryFromNotification() {
+      if (lastFailedTaskId) {
+        retryTask(lastFailedTaskId);
+      }
+    }
+
+    function showCompletionNotification(detail) {
+      sendAndroidNotification('completed', 'Download Complete', detail);
+    }
+
+    updateNotifPermissionBar();
+
+    function isProtectedOrDrm(url) {
+      const lower = url.toLowerCase();
+      return ['drm', 'widevine', 'fairplay', 'playready', 'protected', 'encrypted'].some((kw) => lower.includes(kw));
+    }
+
+    const HISTORY_KEY = 'all_media_download_history_v1';
+    let downloadHistory = [];
+    let pendingDeleteId = null;
+    let pendingRenameId = null;
+    let historyFilter = 'all';
+
+    function getSecureFileUri(item) {
+      return `content://com.ayush.allmedia.fileprovider/media/${item.id}/${encodeURIComponent(item.fileName)}`;
+    }
+
+    function setHistoryFilter(filter) {
+      historyFilter = filter;
+      document.querySelectorAll('.hist-filter-btn').forEach((b) => {
+        const active = b.dataset.filter === filter;
+        b.className = active
+          ? 'hist-filter-btn rounded-md py-gutter-xs font-label text-label-sm bg-accent text-dark-on-primary transition-colors duration-state-change'
+          : 'hist-filter-btn rounded-md py-gutter-xs font-label text-label-sm text-on-canvas-muted hover:text-on-canvas transition-colors duration-state-change';
+      });
+      renderHistory();
+    }
+
+    function loadHistory() {
+      let raw = null;
+      try {
+        raw = localStorage.getItem(HISTORY_KEY);
+      } catch (e) {
+        raw = null;
+      }
+
+      if (raw) {
+        try {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            downloadHistory = parsed;
+          }
+        } catch (e) {
+          downloadHistory = [];
+        }
+      } else {
+        const now = Date.now();
+        downloadHistory = [
+          {
+            id: now - 3600000,
+            fileName: 'Cinematic_Night_Drive_1080p.mp4',
+            sourceUrl: 'https://media.ayush.dev/cinematic-night-drive',
+            ext: 'MP4',
+            qualityLabel: '1080p',
+            sizeLabel: '~142 MB',
+            location: '/Movies/ALL Media',
+            status: 'Completed',
+            unavailable: false,
+            timestamp: now - 3600000,
+          },
+          {
+            id: now - 7200000,
+            fileName: 'LoFi_Midnight_Session_320kbps.mp3',
+            sourceUrl: 'https://media.ayush.dev/lofi-midnight-session.mp3',
+            ext: 'MP3',
+            qualityLabel: '320 kbps',
+            sizeLabel: '~9.6 MB',
+            location: '/Music/ALL Media',
+            status: 'Completed',
+            unavailable: false,
+            timestamp: now - 7200000,
+          },
+          {
+            id: now - 10800000,
+            fileName: 'Archived_Clip_720p.mp4',
+            sourceUrl: 'https://media.ayush.dev/archived-clip',
+            ext: 'MP4',
+            qualityLabel: '720p',
+            sizeLabel: '~78 MB',
+            location: '/SD Card/Media',
+            status: 'Unavailable',
+            unavailable: true,
+            timestamp: now - 10800000,
+          },
+        ];
+        saveHistory();
+      }
+
+      completedDownloads = downloadHistory.length;
+      const videosLabel = document.getElementById('videos-label');
+      if (videosLabel) {
+        videosLabel.textContent = completedDownloads > 0 ? `VIDEOS (${completedDownloads})` : 'VIDEOS';
+      }
+      renderHistory();
+    }
+
+    function saveHistory() {
+      try {
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(downloadHistory));
+      } catch (e) {
+        // Sandboxed origin without localStorage access; keep in-memory state
+      }
+    }
+
+    function formatHistoryDate(ts) {
+      try {
+        return new Date(ts).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+      } catch (e) {
+        return 'Recent';
+      }
+    }
+
+    function renderHistory() {
+      const list = document.getElementById('downloads-list');
+      if (!list) return;
+      const query = (document.getElementById('history-search')?.value || '').trim().toLowerCase();
+      const sortOrder = document.getElementById('history-sort')?.value || 'newest';
+
+      let items = downloadHistory.filter((item) => {
+        const matchesQuery = item.fileName.toLowerCase().includes(query);
+        const isAudio = item.ext === 'MP3' || item.ext === 'M4A';
+        if (historyFilter === 'video') return matchesQuery && !isAudio;
+        if (historyFilter === 'audio') return matchesQuery && isAudio;
+        return matchesQuery;
+      });
+      items.sort((a, b) => sortOrder === 'oldest' ? a.timestamp - b.timestamp : b.timestamp - a.timestamp);
+
+      if (items.length === 0) {
+        list.innerHTML = '<p data-design-text-token="body-md" class="font-body text-body-md text-on-canvas-muted">No matching files found.</p>';
+        return;
+      }
+
+      list.innerHTML = items.map((item) => {
+        const isAudio = item.ext === 'MP3' || item.ext === 'M4A';
+        const iconName = item.unavailable ? 'broken_image' : (isAudio ? 'music_note' : 'play_circle');
+        const badgeClass = item.unavailable
+          ? 'border-dark-error text-dark-error'
+          : 'border-accent text-accent';
+        const statusText = item.unavailable ? 'Missing' : item.status;
+        return `
+          <div class="rounded-lg border border-dark-outline-variant p-gutter-sm flex flex-col gap-gutter-xs" style="background: rgba(255,255,255,0.03);">
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" onclick="openHistoryItem(${item.id})" aria-label="Preview ${item.fileName}" class="w-12 h-10 rounded-md border border-dark-outline-variant shrink-0 flex items-center justify-center" style="background: linear-gradient(135deg, rgba(239,169,80,0.22) 0%, rgba(20,20,20,0.95) 100%);">
+                <span class="material-symbols-outlined ${item.unavailable ? 'text-dark-error' : 'text-accent'} text-title-lg" aria-hidden="true">${iconName}</span>
+              </button>
+              <div class="min-w-0 flex-1 flex flex-col">
+                <p class="font-label text-label-sm text-on-canvas truncate">${item.fileName}</p>
+                <span class="font-body text-label-sm text-on-canvas-muted truncate">${item.ext} • ${item.sizeLabel} • ${formatHistoryDate(item.timestamp)}</span>
+              </div>
+              <span class="px-gutter-xs py-gutter-xs rounded-full bg-dark-surface-container border ${badgeClass} font-body text-label-sm shrink-0">${statusText}</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-xs pt-gutter-xs flex-wrap">
+              <div class="flex items-center gap-gutter-xs">
+                <button type="button" onclick="openHistoryItem(${item.id})" class="rounded-full border border-dark-outline-variant px-gutter-sm py-gutter-xs font-body text-label-sm text-on-canvas hover:border-accent">Open</button>
+                <button type="button" onclick="shareHistoryItem(${item.id})" class="rounded-full border border-dark-outline-variant px-gutter-sm py-gutter-xs font-body text-label-sm text-on-canvas hover:border-accent">Share</button>
+                <button type="button" onclick="requestRenameHistoryItem(${item.id})" class="rounded-full border border-dark-outline-variant px-gutter-sm py-gutter-xs font-body text-label-sm text-on-canvas hover:border-accent">Rename</button>
+                <button type="button" onclick="showFileInfo(${item.id})" class="rounded-full border border-dark-outline-variant px-gutter-sm py-gutter-xs font-body text-label-sm text-on-canvas-muted hover:text-on-canvas">Info</button>
+              </div>
+              <button type="button" onclick="requestDeleteHistoryItem(${item.id})" class="rounded-full border border-dark-outline-variant px-gutter-sm py-gutter-xs font-body text-label-sm text-dark-error hover:border-dark-error">Delete</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openFilePreview(item, modeLabel) {
+      const box = document.getElementById('file-preview-box');
+      const badge = document.getElementById('preview-kind-badge');
+      const icon = document.getElementById('preview-icon');
+      const title = document.getElementById('preview-title');
+      const meta = document.getElementById('preview-meta');
+      const path = document.getElementById('preview-path');
+      const uri = document.getElementById('preview-uri');
+      const isAudio = item.ext === 'MP3' || item.ext === 'M4A';
+
+      if (badge) badge.textContent = modeLabel;
+      if (icon) icon.textContent = isAudio ? 'graphic_eq' : 'play_circle';
+      if (title) title.textContent = item.fileName;
+      if (meta) meta.textContent = `${item.ext} • ${item.qualityLabel} • ${item.sizeLabel}`;
+      if (path) path.textContent = `${item.location}/${item.fileName}`;
+      if (uri) uri.textContent = getSecureFileUri(item);
+      if (box) box.classList.remove('hidden');
+    }
+
+    function closeFilePreview() {
+      const box = document.getElementById('file-preview-box');
+      if (box) box.classList.add('hidden');
+    }
+
+    function openHistoryItem(id) {
+      const item = downloadHistory.find((i) => i.id === id);
+      if (!item) return;
+      if (item.unavailable) {
+        showStatus('File missing or moved from storage');
+        return;
+      }
+      const isAudio = item.ext === 'MP3' || item.ext === 'M4A';
+      openFilePreview(item, isAudio ? 'Playing Audio (FileProvider)' : 'Playing Video (FileProvider)');
+    }
+
+    function showFileInfo(id) {
+      const item = downloadHistory.find((i) => i.id === id);
+      if (!item) return;
+      openFilePreview(item, item.unavailable ? 'File Info (Missing)' : 'File Information');
+    }
+
+    async function shareHistoryItem(id) {
+      const item = downloadHistory.find((i) => i.id === id);
+      if (!item) return;
+      if (item.unavailable) {
+        showStatus('Cannot share — file is unavailable');
+        return;
+      }
+      const secureUri = getSecureFileUri(item);
+      try {
+        if (navigator.share) {
+          await navigator.share({
+            title: item.fileName,
+            text: `Shared securely via FileProvider (${item.ext} • ${item.sizeLabel})`,
+            url: secureUri,
+          });
+          return;
+        }
+      } catch (e) {
+        // Fallback to status notification
+      }
+      showStatus(`Sharing via FileProvider: ${item.fileName}`);
+    }
+
+    function requestRenameHistoryItem(id) {
+      const item = downloadHistory.find((i) => i.id === id);
+      if (!item) return;
+      if (item.unavailable) {
+        showStatus('Cannot rename — file is missing');
+        return;
+      }
+      pendingRenameId = id;
+      const box = document.getElementById('rename-box');
+      const input = document.getElementById('rename-input');
+      const extSpan = document.getElementById('rename-ext');
+      const dotIdx = item.fileName.lastIndexOf('.');
+      const base = dotIdx > 0 ? item.fileName.slice(0, dotIdx) : item.fileName;
+      const ext = dotIdx > 0 ? item.fileName.slice(dotIdx) : `.${item.ext.toLowerCase()}`;
+      if (input) input.value = base;
+      if (extSpan) extSpan.textContent = ext;
+      if (box) box.classList.remove('hidden');
+      if (input) input.focus();
+    }
+
+    function cancelRename() {
+      pendingRenameId = null;
+      const box = document.getElementById('rename-box');
+      if (box) box.classList.add('hidden');
+    }
+
+    function confirmRename() {
+      if (pendingRenameId === null) return;
+      const item = downloadHistory.find((i) => i.id === pendingRenameId);
+      const input = document.getElementById('rename-input');
+      const extSpan = document.getElementById('rename-ext');
+      const newBase = (input?.value || '').trim().replace(/[\\/:"*?<>|]/g, '_');
+      if (!item || !newBase) {
+        showStatus('Enter a valid file name');
+        return;
+      }
+      item.fileName = `${newBase}${extSpan?.textContent || ''}`;
+      saveHistory();
+      cancelRename();
+      renderHistory();
+      showStatus(`Renamed to ${item.fileName}`);
+    }
+
+    function requestDeleteHistoryItem(id) {
+      const item = downloadHistory.find((i) => i.id === id);
+      if (!item) return;
+      pendingDeleteId = id;
+      const box = document.getElementById('delete-confirm-box');
+      const txt = document.getElementById('delete-confirm-text');
+      if (txt) txt.textContent = `Delete "${item.fileName}" permanently?`;
+      if (box) box.classList.remove('hidden');
+    }
+
+    function cancelDeleteHistory() {
+      pendingDeleteId = null;
+      const box = document.getElementById('delete-confirm-box');
+      if (box) box.classList.add('hidden');
+    }
+
+    function confirmDeleteHistory() {
+      if (pendingDeleteId === null) return;
+      downloadHistory = downloadHistory.filter((i) => i.id !== pendingDeleteId);
+      pendingDeleteId = null;
+      saveHistory();
+      completedDownloads = downloadHistory.length;
+      const videosLabel = document.getElementById('videos-label');
+      if (videosLabel) {
+        videosLabel.textContent = completedDownloads > 0 ? `VIDEOS (${completedDownloads})` : 'VIDEOS';
+      }
+      closeFilePreview();
+      cancelDeleteHistory();
+      renderHistory();
+      showStatus('File deleted');
+    }
+
+    function toggleDownloads(forceState) {
+      const sec = document.getElementById('downloads-section');
+      if (!sec) return;
+      const shouldShow = typeof forceState === 'boolean' ? forceState : sec.classList.contains('hidden');
+      sec.classList.toggle('hidden', !shouldShow);
+      if (shouldShow) renderHistory();
+    }
+
+    function addCompletedDownload(fileName, ext, qualityLabel, sizeLabel, loc, sourceUrl) {
+      downloadHistory.unshift({
+        id: Date.now() + Math.floor(Math.random() * 1000),
+        fileName,
+        sourceUrl: sourceUrl || '',
+        ext,
+        qualityLabel,
+        sizeLabel,
+        location: loc,
+        status: 'Completed',
+        timestamp: Date.now(),
+      });
+      saveHistory();
+      completedDownloads = downloadHistory.length;
+      const videosLabel = document.getElementById('videos-label');
+      if (videosLabel) videosLabel.textContent = `VIDEOS (${completedDownloads})`;
+      renderHistory();
+    }
+
+    loadHistory();
+
+    function refreshDownloadButton() {
+      const dlBtn = document.getElementById('download-btn');
+      const formatInfo = document.getElementById('format-info');
+      if (mediaMode === 'audio') {
+        if (formatInfo) formatInfo.textContent = `${audioFormat} • ${audioQuality}`;
+        if (dlBtn) dlBtn.innerHTML = `<span data-design-text-token="label-lg">Download ${audioFormat} (${audioSize})</span>`;
+      } else {
+        if (dlBtn) dlBtn.innerHTML = `<span data-design-text-token="label-lg">Download ${selectedQuality} (${selectedSize})</span>`;
+      }
+    }
+
+    function setMediaMode(mode) {
+      mediaMode = mode === 'audio' ? 'audio' : 'video';
+      const vBtn = document.getElementById('mode-video-btn');
+      const aBtn = document.getElementById('mode-audio-btn');
+      const vPanel = document.getElementById('video-options-panel');
+      const aPanel = document.getElementById('audio-options-panel');
+      const saveLoc = document.getElementById('save-location');
+
+      if (vBtn && aBtn) {
+        const isAudio = mediaMode === 'audio';
+        vBtn.setAttribute('aria-selected', String(!isAudio));
+        aBtn.setAttribute('aria-selected', String(isAudio));
+        vBtn.className = !isAudio
+          ? 'rounded-md py-gutter-xs px-gutter-sm font-label text-label-sm text-dark-on-primary bg-accent transition-colors duration-state-change'
+          : 'rounded-md py-gutter-xs px-gutter-sm font-label text-label-sm text-on-canvas-muted hover:text-on-canvas transition-colors duration-state-change';
+        aBtn.className = isAudio
+          ? 'rounded-md py-gutter-xs px-gutter-sm font-label text-label-sm text-dark-on-primary bg-accent transition-colors duration-state-change'
+          : 'rounded-md py-gutter-xs px-gutter-sm font-label text-label-sm text-on-canvas-muted hover:text-on-canvas transition-colors duration-state-change';
+      }
+
+      if (vPanel) vPanel.classList.toggle('hidden', mediaMode === 'audio');
+      if (aPanel) aPanel.classList.toggle('hidden', mediaMode !== 'audio');
+      if (saveLoc) saveLoc.value = mediaMode === 'audio' ? '/Music/ALL Media' : '/Movies/ALL Media';
+      refreshDownloadButton();
+    }
+
+    function selectAudioFormat(btn) {
+      document.querySelectorAll('.audio-fmt-btn').forEach((b) => {
+        b.setAttribute('aria-pressed', 'false');
+        b.classList.remove('border-accent');
+        b.classList.add('border-dark-outline-variant');
+        b.style.background = 'rgba(255,255,255,0.03)';
+        const dot = b.querySelector('.audio-fmt-dot');
+        if (dot) {
+          dot.classList.remove('bg-accent');
+          dot.classList.add('bg-dark-outline-variant');
+        }
+      });
+      btn.setAttribute('aria-pressed', 'true');
+      btn.classList.remove('border-dark-outline-variant');
+      btn.classList.add('border-accent');
+      btn.style.background = 'rgba(239,169,80,0.14)';
+      const dot = btn.querySelector('.audio-fmt-dot');
+      if (dot) {
+        dot.classList.remove('bg-dark-outline-variant');
+        dot.classList.add('bg-accent');
+      }
+
+      audioFormat = btn.dataset.audioFormat || 'MP3';
+      document.querySelectorAll('.audio-q-btn').forEach((qb) => {
+        const mb = audioFormat === 'M4A' ? qb.dataset.mbM4a : qb.dataset.mbMp3;
+        const sizeEl = qb.querySelector('.audio-q-size');
+        if (sizeEl && mb) sizeEl.textContent = `~${mb} MB`;
+        if (qb.getAttribute('aria-pressed') === 'true' && mb) {
+          audioTotalMb = Number(mb);
+          audioSize = `~${mb} MB`;
+        }
+      });
+      refreshDownloadButton();
+    }
+
+    function selectAudioQuality(btn) {
+      document.querySelectorAll('.audio-q-btn').forEach((b) => {
+        b.setAttribute('aria-pressed', 'false');
+        b.classList.remove('border-accent');
+        b.classList.add('border-dark-outline-variant');
+        b.style.background = 'rgba(255,255,255,0.03)';
+        const dot = b.querySelector('.audio-q-dot');
+        if (dot) {
+          dot.classList.remove('bg-accent');
+          dot.classList.add('bg-dark-outline-variant');
+        }
+        const sz = b.querySelector('.audio-q-size');
+        if (sz) {
+          sz.classList.remove('text-accent');
+          sz.classList.add('text-on-canvas-muted');
+        }
+      });
+      btn.setAttribute('aria-pressed', 'true');
+      btn.classList.remove('border-dark-outline-variant');
+      btn.classList.add('border-accent');
+      btn.style.background = 'rgba(239,169,80,0.14)';
+      const dot = btn.querySelector('.audio-q-dot');
+      if (dot) {
+        dot.classList.remove('bg-dark-outline-variant');
+        dot.classList.add('bg-accent');
+      }
+      const sz = btn.querySelector('.audio-q-size');
+      if (sz) {
+        sz.classList.remove('text-on-canvas-muted');
+        sz.classList.add('text-accent');
+      }
+
+      audioQuality = btn.dataset.audioQuality || '320 kbps';
+      const mb = audioFormat === 'M4A' ? btn.dataset.mbM4a : btn.dataset.mbMp3;
+      audioTotalMb = Number(mb || 9.6);
+      audioSize = `~${audioTotalMb} MB`;
+      refreshDownloadButton();
+    }
+
+    function selectQuality(btn) {
+      const buttons = document.querySelectorAll('.quality-btn');
+      buttons.forEach((b) => {
+        b.setAttribute('aria-pressed', 'false');
+        b.classList.remove('border-accent');
+        b.classList.add('border-dark-outline-variant');
+        b.style.background = 'rgba(255,255,255,0.03)';
+        const dot = b.querySelector('.quality-dot');
+        if (dot) {
+          dot.classList.remove('bg-accent');
+          dot.classList.add('bg-dark-outline-variant');
+        }
+      });
+
+      btn.setAttribute('aria-pressed', 'true');
+      btn.classList.remove('border-dark-outline-variant');
+      btn.classList.add('border-accent');
+      btn.style.background = 'rgba(239,169,80,0.14)';
+      const activeDot = btn.querySelector('.quality-dot');
+      if (activeDot) {
+        activeDot.classList.remove('bg-dark-outline-variant');
+        activeDot.classList.add('bg-accent');
+      }
+
+      selectedQuality = btn.dataset.quality || 'Best Quality';
+      selectedSize = btn.dataset.size || '';
+      selectedTotalMb = Number(btn.dataset.mb || 142);
+      const formatInfo = document.getElementById('format-info');
+      if (formatInfo) {
+        formatInfo.textContent = (btn.dataset.format || 'MP4') + ' • H.264 + AAC';
+      }
+      refreshDownloadButton();
+    }
+
+    function getActiveExt() {
+      return mediaMode === 'audio' ? audioFormat : 'MP4';
+    }
+
+    function getActiveQualityLabel() {
+      return mediaMode === 'audio' ? audioQuality : selectedQuality;
+    }
+
+    function getActiveSizeLabel() {
+      return mediaMode === 'audio' ? audioSize : selectedSize;
+    }
+
+    function getActiveTotalMb() {
+      return mediaMode === 'audio' ? audioTotalMb : selectedTotalMb;
+    }
+
+    const downloadTasks = new Map();
+    let taskCounter = 0;
+    let backgroundEnabled = true;
+    let isSimulatedOffline = false;
+
+    const WIFI_ONLY_KEY = 'all_media_wifi_only_v1';
+    const NET_TYPE_KEY = 'all_media_network_type_v1';
+    const OFFLINE_KEY = 'all_media_offline_v1';
+
+    try {
+      isSimulatedOffline = localStorage.getItem(OFFLINE_KEY) === 'true';
+    } catch (e) {
+      isSimulatedOffline = false;
+    }
+
+    function isWifiOnlyEnabled() {
+      try {
+        return localStorage.getItem(WIFI_ONLY_KEY) !== 'false';
+      } catch (e) {
+        return true;
+      }
+    }
+
+    function getNetworkTransport() {
+      if (isNetworkOffline()) return 'offline';
+      const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      if (conn && conn.type === 'cellular') return 'cellular';
+      try {
+        return localStorage.getItem(NET_TYPE_KEY) || 'wifi';
+      } catch (e) {
+        return 'wifi';
+      }
+    }
+
+    function isWifiBlocked() {
+      return isWifiOnlyEnabled() && getNetworkTransport() === 'cellular';
+    }
+
+    function isNetworkOffline() {
+      return isSimulatedOffline || (typeof navigator !== 'undefined' && navigator.onLine === false);
+    }
+
+    function updateOfflineBanner() {
+      const offline = isNetworkOffline();
+      const banner = document.getElementById('offline-banner');
+      const btn = document.getElementById('net-toggle-btn');
+      if (banner) banner.classList.toggle('hidden', !offline);
+      if (btn) {
+        btn.textContent = offline ? 'Go Online' : 'Offline Test';
+        btn.classList.toggle('border-dark-error', offline);
+        btn.classList.toggle('text-dark-error', offline);
+      }
+    }
+
+    function toggleBackgroundMode() {
+      backgroundEnabled = !backgroundEnabled;
+      const btn = document.getElementById('bg-mode-btn');
+      if (btn) {
+        btn.setAttribute('aria-pressed', String(backgroundEnabled));
+        btn.textContent = backgroundEnabled ? 'BG: On' : 'BG: Off';
+        btn.classList.toggle('border-accent', backgroundEnabled);
+        btn.classList.toggle('text-accent', backgroundEnabled);
+        btn.classList.toggle('border-dark-outline-variant', !backgroundEnabled);
+        btn.classList.toggle('text-on-canvas-muted', !backgroundEnabled);
+        btn.style.background = backgroundEnabled ? 'rgba(239,169,80,0.12)' : 'transparent';
+      }
+      showStatus(backgroundEnabled ? 'Background downloads enabled' : 'Background downloads paused');
+    }
+
+    function handleNetworkDisconnect(reason) {
+      updateOfflineBanner();
+      let affected = 0;
+      downloadTasks.forEach((task) => {
+        if (task.status === 'Downloading') {
+          if (task.timerId) clearInterval(task.timerId);
+          task.timerId = null;
+          task.status = 'Paused';
+          task.speed = 0;
+          task.errorMsg = reason || 'Offline — Download paused. Will auto-resume when online.';
+          renderTaskCard(task);
+          affected += 1;
+        }
+      });
+      sendAndroidNotification('network', 'Internet Unavailable', reason || 'Offline mode active. Saved downloads & queue preserved.');
+      if (affected > 0) showStatus('Offline — active downloads paused');
+    }
+
+    function pauseForWifi() {
+      let paused = 0;
+      downloadTasks.forEach((task) => {
+        if (task.status === 'Downloading') {
+          if (task.timerId) clearInterval(task.timerId);
+          task.timerId = null;
+          task.status = 'Paused';
+          task.speed = 0;
+          task.errorMsg = 'Paused — Waiting for Wi-Fi (Mobile data detected).';
+          renderTaskCard(task);
+          paused += 1;
+        }
+      });
+      if (paused > 0) showStatus('Paused active downloads — waiting for Wi-Fi');
+    }
+
+    function resumeEligibleWifiDownloads() {
+      updateOfflineBanner();
+      if (isNetworkOffline() || isWifiBlocked()) return;
+      let resumed = 0;
+      downloadTasks.forEach((task) => {
+        if (task.status === 'Paused') {
+          resumed += 1;
+          runTaskLoop(task);
+        }
+      });
+      if (resumed > 0) showStatus('Connectivity restored — resumed eligible downloads');
+    }
+
+    function toggleSimulatedOffline() {
+      isSimulatedOffline = !isSimulatedOffline;
+      try {
+        localStorage.setItem(OFFLINE_KEY, String(isSimulatedOffline));
+      } catch (e) {}
+      updateOfflineBanner();
+      if (isSimulatedOffline) {
+        handleNetworkDisconnect('Internet unavailable. Analysis paused; history & queue preserved.');
+      } else {
+        showStatus('Back online — resuming eligible downloads');
+        resumeEligibleWifiDownloads();
+      }
+    }
+
+    window.addEventListener('offline', () => handleNetworkDisconnect('Device went offline. Eligible downloads will resume when online.'));
+    window.addEventListener('online', () => {
+      updateOfflineBanner();
+      if (!isSimulatedOffline) {
+        if (isWifiBlocked()) {
+          pauseForWifi();
+        } else {
+          showStatus('Back online — resuming eligible downloads');
+          resumeEligibleWifiDownloads();
+        }
+      }
+    });
+    window.addEventListener('storage', (e) => {
+      if (e.key === OFFLINE_KEY) {
+        try {
+          isSimulatedOffline = localStorage.getItem(OFFLINE_KEY) === 'true';
+        } catch (err) {}
+        if (isNetworkOffline()) handleNetworkDisconnect('Offline mode enabled.');
+        else resumeEligibleWifiDownloads();
+      }
+      if (e.key === WIFI_ONLY_KEY || e.key === NET_TYPE_KEY) {
+        if (isWifiBlocked()) pauseForWifi();
+        else resumeEligibleWifiDownloads();
+      }
+    });
+
+    updateOfflineBanner();
+
+    function updateManagerVisibility() {
+      const mgr = document.getElementById('download-manager');
+      const headerTitle = document.getElementById('dm-header-title');
+      if (!mgr) return;
+      mgr.classList.toggle('hidden', downloadTasks.size === 0);
+      let activeCount = 0;
+      downloadTasks.forEach((t) => {
+        if (t.status === 'Downloading') activeCount += 1;
+      });
+      if (headerTitle) {
+        headerTitle.textContent = activeCount > 0
+          ? `Active Downloads (${activeCount})`
+          : `Downloads Queue (${downloadTasks.size})`;
+      }
+    }
+
+    function renderTaskCard(task) {
+      const list = document.getElementById('active-downloads-list');
+      if (!list) return;
+      let card = document.getElementById(`task-card-${task.id}`);
+      if (!card) {
+        card = document.createElement('div');
+        card.id = `task-card-${task.id}`;
+        card.className = 'rounded-lg border border-dark-outline-variant p-gutter-sm flex flex-col gap-gutter-xs transition-colors duration-state-change';
+        card.style.background = 'rgba(255,255,255,0.03)';
+        list.prepend(card);
+      }
+
+      const isDownloading = task.status === 'Downloading';
+      const isFailed = task.status === 'Failed';
+      const isCancelled = task.status === 'Cancelled';
+      const isCompleted = task.status === 'Completed';
+
+      const statusColor = isFailed
+        ? 'text-dark-error'
+        : isCompleted || isDownloading
+          ? 'text-accent'
+          : 'text-on-canvas-muted';
+
+      const remainingMb = Math.max(0, task.totalMb * (1 - task.progress / 100));
+      const etaSec = task.speed > 0 ? Math.ceil(remainingMb / task.speed) : 0;
+      const etaLabel = isCompleted
+        ? 'Complete'
+        : isFailed
+          ? 'Failed'
+          : isCancelled
+            ? 'Cancelled'
+            : `${etaSec}s left`;
+
+      card.innerHTML = `
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div class="min-w-0 flex-1 flex flex-col">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="font-body text-label-sm ${statusColor} uppercase">${task.status}</span>
+              <span class="font-body text-label-sm text-on-canvas-muted">• ${task.ext}</span>
+            </div>
+            <p class="font-label text-label-sm text-on-canvas truncate">${task.fileName}</p>
+            <span class="font-body text-label-sm text-on-canvas-muted truncate">${task.qualityLabel} • ${task.location}</span>
+          </div>
+          <span class="font-headline text-label-lg ${statusColor} tabular-nums">${task.progress}%</span>
+        </div>
+        <div class="w-full h-1.5 rounded-full bg-dark-surface-container overflow-hidden">
+          <div class="h-full rounded-full ${isFailed ? 'bg-dark-error' : 'bg-accent'}" style="width: ${task.progress}%; transition: width 300ms ease-out;"></div>
+        </div>
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span class="font-body text-label-sm text-on-canvas-muted tabular-nums">${isDownloading ? `${task.speed.toFixed(1)} MB/s` : '0.0 MB/s'}</span>
+          <span class="font-body text-label-sm text-on-canvas-muted tabular-nums">${etaLabel}</span>
+        </div>
+        ${isFailed && task.errorMsg ? `<p class="font-body text-label-sm text-dark-error">${task.errorMsg}</p>` : ''}
+        <div class="flex items-center justify-end gap-gutter-xs pt-gutter-xs">
+          ${isDownloading ? `<button type="button" onclick="cancelTask(${task.id})" class="rounded-full border border-dark-outline-variant px-gutter-sm py-gutter-xs font-body text-label-sm text-on-canvas hover:border-on-canvas">Cancel</button>` : ''}
+          ${(isFailed || isCancelled) ? `<button type="button" onclick="retryTask(${task.id})" class="rounded-full bg-accent text-dark-on-primary px-gutter-sm py-gutter-xs font-label text-label-sm">Retry</button>` : ''}
+          ${!isDownloading ? `<button type="button" onclick="dismissTask(${task.id})" class="rounded-full border border-dark-outline-variant px-gutter-sm py-gutter-xs font-body text-label-sm text-on-canvas-muted hover:text-on-canvas">Dismiss</button>` : ''}
+        </div>
+      `;
+      updateManagerVisibility();
+    }
+
+    function failTaskWithError(task, kind, notifTitle, errorMsg) {
+      if (task.timerId) clearInterval(task.timerId);
+      task.timerId = null;
+      task.status = 'Failed';
+      task.speed = 0;
+      task.errorMsg = errorMsg;
+      renderTaskCard(task);
+      sendAndroidNotification(kind, notifTitle, `${task.fileName}: ${errorMsg}`, task.id);
+    }
+
+    function simulateDownloadError(errorType) {
+      let target = null;
+      downloadTasks.forEach((t) => {
+        if (!target && t.status === 'Downloading') target = t;
+      });
+      if (!target) {
+        downloadTasks.forEach((t) => {
+          if (!target) target = t;
+        });
+      }
+      if (!target) {
+        showStatus('Start a download first to test error handling');
+        return;
+      }
+
+      if (errorType === 'server') {
+        failTaskWithError(target, 'failed', 'Download Failed (Server)', 'Server returned HTTP 503 Service Unavailable. Tap Retry.');
+      } else if (errorType === 'storage') {
+        failTaskWithError(target, 'storage', 'Storage Error', `Insufficient space or write denied at ${target.location}.`);
+      } else if (errorType === 'unavailable') {
+        failTaskWithError(target, 'failed', 'Media Unavailable', 'Media file is unavailable or removed (HTTP 404).');
+      }
+    }
+
+    function runTaskLoop(task) {
+      if (task.timerId) clearInterval(task.timerId);
+      if (isNetworkOffline()) {
+        failTaskWithError(task, 'network', 'Network Error', 'No internet connection. Reconnect and tap Retry.');
+        return;
+      }
+      if (isWifiBlocked()) {
+        task.status = 'Paused';
+        task.speed = 0;
+        task.errorMsg = 'Paused — Waiting for Wi-Fi (Mobile data detected).';
+        renderTaskCard(task);
+        sendAndroidNotification('network', 'Waiting for Wi-Fi', `${task.fileName} paused on mobile data`);
+        return;
+      }
+
+      const lowerUrl = (task.sourceUrl || '').toLowerCase();
+      if (!task.retriedAfterSim && (lowerUrl.includes('unavailable') || lowerUrl.includes('404'))) {
+        failTaskWithError(task, 'failed', 'Media Unavailable', 'Media is unavailable or removed by the uploader (HTTP 404).');
+        return;
+      }
+      if (!task.retriedAfterSim && (lowerUrl.includes('server-error') || lowerUrl.includes('503'))) {
+        failTaskWithError(task, 'failed', 'Server Error', 'Server error (HTTP 503). Tap Retry to reconnect.');
+        return;
+      }
+
+      task.status = 'Downloading';
+      task.errorMsg = '';
+      renderTaskCard(task);
+      sendAndroidNotification('started', 'Download Started', `${task.fileName} (${task.qualityLabel})`, task.id);
+
+      task.timerId = setInterval(() => {
+        if (isNetworkOffline()) {
+          failTaskWithError(task, 'network', 'Network Error', 'Internet disconnected. Reconnect and tap Retry.');
+          return;
+        }
+        if (isWifiBlocked()) {
+          pauseForWifi();
+          return;
+        }
+        task.progress = Math.min(100, task.progress + 8);
+        task.speed = 4.8 + Math.random() * 3.4;
+
+        if (task.progress === 40 || task.progress === 80) {
+          sendAndroidNotification('progress', `Downloading (${task.progress}%)`, `${task.fileName} • ${task.speed.toFixed(1)} MB/s`, task.id);
+        }
+
+        if (task.progress >= 100) {
+          clearInterval(task.timerId);
+          task.timerId = null;
+          task.status = 'Completed';
+          task.speed = 0;
+          completedDownloads += 1;
+          const videosLabel = document.getElementById('videos-label');
+          if (videosLabel) videosLabel.textContent = `VIDEOS (${completedDownloads})`;
+          addCompletedDownload(task.fileName, task.ext, task.qualityLabel, task.sizeLabel, task.location, task.sourceUrl);
+          showCompletionNotification(`${task.qualityLabel} ${task.ext} saved to ${task.location}`);
+        }
+        renderTaskCard(task);
+      }, 450);
+    }
+
+    let pendingDuplicateDownload = null;
+
+    function normalizeMediaUrl(raw) {
+      if (!raw) return '';
+      try {
+        const u = new URL(raw.trim());
+        const params = new URLSearchParams(u.search);
+        ['utm_source', 'utm_medium', 'utm_campaign', 'fbclid', 'igshid'].forEach((p) => params.delete(p));
+        const qs = params.toString();
+        const path = u.pathname.replace(/\/+$/, '');
+        return `${u.protocol}//${u.hostname.toLowerCase()}${path}${qs ? '?' + qs : ''}`;
+      } catch (e) {
+        return raw.trim().toLowerCase();
+      }
+    }
+
+    function resolveUniqueFileName(baseName, ext) {
+      const lowerExt = ext.toLowerCase();
+      const taken = new Set();
+      downloadHistory.forEach((h) => {
+        if (h.fileName) taken.add(h.fileName.toLowerCase());
+      });
+      downloadTasks.forEach((t) => {
+        if (t.fileName) taken.add(t.fileName.toLowerCase());
+      });
+      let candidate = `${baseName}.${lowerExt}`;
+      let counter = 1;
+      while (taken.has(candidate.toLowerCase())) {
+        candidate = `${baseName} (${counter}).${lowerExt}`;
+        counter += 1;
+      }
+      return candidate;
+    }
+
+    function findDuplicateMatch(rawUrl, proposedFileName) {
+      const norm = normalizeMediaUrl(rawUrl);
+      const lowerName = (proposedFileName || '').toLowerCase();
+
+      const histMatch = downloadHistory.find((h) => {
+        const urlMatch = norm && h.sourceUrl && normalizeMediaUrl(h.sourceUrl) === norm;
+        const nameMatch = lowerName && h.fileName && h.fileName.toLowerCase() === lowerName;
+        return urlMatch || nameMatch;
+      });
+      if (histMatch) {
+        const isUrl = norm && histMatch.sourceUrl && normalizeMediaUrl(histMatch.sourceUrl) === norm;
+        return {
+          found: true,
+          source: 'Download History',
+          matchedName: histMatch.fileName,
+          reason: isUrl
+            ? `This URL was already downloaded as "${histMatch.fileName}".`
+            : `A file named "${histMatch.fileName}" already exists in Download History.`,
+        };
+      }
+
+      let activeMatch = null;
+      downloadTasks.forEach((t) => {
+        if (activeMatch) return;
+        const urlMatch = norm && t.sourceUrl && normalizeMediaUrl(t.sourceUrl) === norm;
+        const nameMatch = lowerName && t.fileName && t.fileName.toLowerCase() === lowerName;
+        if ((urlMatch || nameMatch) && t.status !== 'Cancelled') {
+          activeMatch = t;
+        }
+      });
+      if (activeMatch) {
+        return {
+          found: true,
+          source: 'Active Downloads',
+          matchedName: activeMatch.fileName,
+          reason: `This media is already in your active downloads (${activeMatch.status}).`,
+        };
+      }
+
+      return { found: false };
+    }
+
+    function buildCandidateBaseName(qLabel) {
+      const titleText = document.getElementById('media-title')?.textContent?.trim() || 'ALL_Media';
+      const safeTitle = titleText.replace(/[\\/:"*?<>|]+/g, '').replace(/\s+/g, '_').slice(0, 28) || 'ALL_Media';
+      return `${safeTitle}_${qLabel.replace(/\s+/g, '_')}`;
+    }
+
+    function executeDownloadTask(forceUnique) {
+      const qualityCard = document.getElementById('caught-card');
+      const dupCard = document.getElementById('duplicate-warning-card');
+      const loc = document.getElementById('save-location')?.value || '/Movies/ALL Media';
+      const ext = getActiveExt();
+      const qLabel = getActiveQualityLabel();
+      const sizeLabel = getActiveSizeLabel();
+      const totalMb = getActiveTotalMb();
+
+      const baseName = buildCandidateBaseName(qLabel);
+      const safeFileName = forceUnique ? resolveUniqueFileName(baseName, ext) : `${baseName}.${ext.toLowerCase()}`;
+
+      taskCounter += 1;
+      const task = {
+        id: taskCounter,
+        fileName: safeFileName,
+        sourceUrl: currentUrl,
+        ext,
+        qualityLabel: qLabel,
+        sizeLabel,
+        totalMb,
+        location: loc,
+        progress: 0,
+        speed: 6.2,
+        status: 'Downloading',
+        timerId: null,
+        errorMsg: '',
+      };
+
+      downloadTasks.set(task.id, task);
+      if (qualityCard) qualityCard.classList.add('hidden');
+      if (dupCard) dupCard.classList.add('hidden');
+      pendingDuplicateDownload = null;
+      runTaskLoop(task);
+      showStatus(backgroundEnabled ? `Started ${ext} download (background enabled)` : `Started ${ext} download`);
+    }
+
+    function startDownload() {
+      const ext = getActiveExt();
+      const qLabel = getActiveQualityLabel();
+      const baseName = buildCandidateBaseName(qLabel);
+      const proposedName = `${baseName}.${ext.toLowerCase()}`;
+      const dup = findDuplicateMatch(currentUrl, proposedName);
+
+      if (dup.found) {
+        pendingDuplicateDownload = { baseName, ext };
+        const safeName = resolveUniqueFileName(baseName, ext);
+        const dupCard = document.getElementById('duplicate-warning-card');
+        const desc = document.getElementById('duplicate-warning-desc');
+        const safeEl = document.getElementById('duplicate-safe-name');
+        if (desc) desc.textContent = dup.reason;
+        if (safeEl) safeEl.textContent = `If you continue, it will be saved safely as "${safeName}".`;
+        if (dupCard) dupCard.classList.remove('hidden');
+        showStatus('Duplicate download detected');
+        return;
+      }
+
+      executeDownloadTask(true);
+    }
+
+    function cancelDuplicateDownload() {
+      pendingDuplicateDownload = null;
+      const dupCard = document.getElementById('duplicate-warning-card');
+      if (dupCard) dupCard.classList.add('hidden');
+      showStatus('Duplicate download cancelled');
+    }
+
+    function confirmDuplicateDownload() {
+      executeDownloadTask(true);
+    }
+
+    function cancelTask(id) {
+      const task = downloadTasks.get(id);
+      if (!task) return;
+      if (task.timerId) clearInterval(task.timerId);
+      task.timerId = null;
+      task.status = 'Cancelled';
+      task.speed = 0;
+      renderTaskCard(task);
+      showStatus(`Cancelled ${task.fileName}`);
+    }
+
+    function retryTask(id) {
+      const task = downloadTasks.get(id);
+      if (!task) return;
+      if (isNetworkOffline()) {
+        showStatus('Still offline — reconnect before retrying');
+        return;
+      }
+      if (task.status === 'Cancelled') task.progress = 0;
+      runTaskLoop(task);
+      showStatus(`Retrying ${task.fileName}`);
+    }
+
+    function dismissTask(id) {
+      const task = downloadTasks.get(id);
+      if (task && task.timerId) clearInterval(task.timerId);
+      downloadTasks.delete(id);
+      const card = document.getElementById(`task-card-${id}`);
+      if (card) card.remove();
+      updateManagerVisibility();
+    }
+
+    function showUrlError(title, desc) {
+      const errCard = document.getElementById('url-error-card');
+      const errTitle = document.getElementById('url-error-title');
+      const errDesc = document.getElementById('url-error-desc');
+      if (errTitle) errTitle.textContent = title;
+      if (errDesc) errDesc.textContent = desc;
+      if (errCard) errCard.classList.remove('hidden');
+      showStatus(title);
+    }
+
+    function dismissUrlError() {
+      const errCard = document.getElementById('url-error-card');
+      if (errCard) errCard.classList.add('hidden');
+    }
+
+    function validateAndClassifyUrl(raw) {
+      let parsed;
+      try {
+        parsed = new URL(raw);
+      } catch (e) {
+        return { ok: false, title: 'Invalid Link', desc: 'Please enter a valid http:// or https:// media URL.' };
+      }
+
+      if (!['http:', 'https:'].includes(parsed.protocol) || !parsed.hostname.includes('.')) {
+        return { ok: false, title: 'Invalid Link', desc: 'URL must start with https:// or http:// and include a valid domain.' };
+      }
+
+      if (isProtectedOrDrm(raw)) {
+        return { ok: false, title: 'Protected Content', desc: 'DRM-protected or encrypted streams cannot be downloaded. Only authorized media is supported.' };
+      }
+
+      const lower = raw.toLowerCase();
+      const unsupportedExt = ['.exe', '.zip', '.pdf', '.apk', '.dmg', '.iso'];
+      if (unsupportedExt.some((ext) => parsed.pathname.toLowerCase().endsWith(ext))) {
+        return { ok: false, title: 'Unsupported Source', desc: 'This link points to a non-media file. Paste a supported video or audio URL.' };
+      }
+
+      const host = parsed.hostname.replace(/^www\./, '');
+      const isAudio = ['.mp3', '.m4a', '.aac', '.wav'].some((ext) => lower.includes(ext)) || host.includes('soundcloud');
+      const sourceLabel = isAudio ? 'Authorized Audio Source' : 'Authorized Video + Audio';
+      const platform = host.split('.')[0].toUpperCase();
+      const slug = parsed.pathname.split('/').filter(Boolean).pop() || '';
+      const cleanTitle = slug && slug.length > 3
+        ? decodeURIComponent(slug).replace(/[-_]+/g, ' ').replace(/\.\w+$/, '').slice(0, 42)
+        : `${platform} Media Stream`;
+
+      return {
+        ok: true,
+        sourceBadge: `${sourceLabel} • ${platform}`,
+        title: cleanTitle,
+        uploader: `${host} • Verified Source`,
+        duration: isAudio ? '03:14' : '04:28',
+      };
+    }
+
+    function displayCaughtItem(text) {
+      const analyzing = document.getElementById('analyzing-card');
+      const card = document.getElementById('caught-card');
+      const dlCard = document.getElementById('download-card');
+      const dupCard = document.getElementById('duplicate-warning-card');
+      const dupBanner = document.getElementById('analysis-duplicate-banner');
+      const dupBannerText = document.getElementById('analysis-duplicate-text');
+      const caughtText = document.getElementById('caught-text');
+      const fallback = document.getElementById('paste-fallback');
+      if (!card || !caughtText) return;
+
+      dismissUrlError();
+      if (fallback) fallback.classList.add('hidden');
+      if (dlCard) dlCard.classList.add('hidden');
+      if (dupCard) dupCard.classList.add('hidden');
+      if (dupBanner) dupBanner.classList.add('hidden');
+      card.classList.add('hidden');
+
+      if (isNetworkOffline()) {
+        if (analyzing) analyzing.classList.add('hidden');
+        showUrlError('No Internet Connection', 'Internet is unavailable. Connect to Wi-Fi or mobile data to analyze new links. Your saved downloads and queue are preserved.');
+        sendAndroidNotification('network', 'Internet Unavailable', 'Cannot analyze link while offline.');
+        return;
+      }
+
+      if (analyzing) analyzing.classList.remove('hidden');
+
+      if (analyzeTimer) clearTimeout(analyzeTimer);
+      analyzeTimer = setTimeout(() => {
+        if (analyzing) analyzing.classList.add('hidden');
+        const result = validateAndClassifyUrl(text);
+        if (!result.ok) {
+          showUrlError(result.title, result.desc);
+          return;
+        }
+
+        currentUrl = text;
+        caughtText.textContent = text;
+        const badgeEl = document.getElementById('media-source-badge');
+        const titleEl = document.getElementById('media-title');
+        const uploaderEl = document.getElementById('media-uploader');
+        const durationEl = document.getElementById('media-duration');
+        if (badgeEl) badgeEl.textContent = result.sourceBadge;
+        if (titleEl) titleEl.textContent = result.title;
+        if (uploaderEl) uploaderEl.textContent = `${result.uploader} • ${result.duration}`;
+        if (durationEl) durationEl.textContent = result.duration;
+
+        const dup = findDuplicateMatch(text, '');
+        if (dup.found && dupBanner && dupBannerText) {
+          dupBannerText.textContent = `${dup.reason} You can cancel or continue with a unique filename.`;
+          dupBanner.classList.remove('hidden');
+        }
+
+        card.classList.remove('hidden');
+        showStatus(dup.found ? 'Duplicate URL detected in history' : 'Qualities ready to download');
+      }, 650);
+    }
+
+    function clearCaught() {
+      if (analyzeTimer) clearTimeout(analyzeTimer);
+      dismissUrlError();
+      const analyzing = document.getElementById('analyzing-card');
+      const card = document.getElementById('caught-card');
+      const dupCard = document.getElementById('duplicate-warning-card');
+      const dupBanner = document.getElementById('analysis-duplicate-banner');
+      const caughtText = document.getElementById('caught-text');
+      if (analyzing) analyzing.classList.add('hidden');
+      if (card) card.classList.add('hidden');
+      if (dupCard) dupCard.classList.add('hidden');
+      if (dupBanner) dupBanner.classList.add('hidden');
+      if (caughtText) caughtText.textContent = '';
+    }
+
+    function catchManualInput() {
+      const input = document.getElementById('paste-input');
+      if (!input) return;
+      const val = input.value.trim();
+      if (!val) {
+        showUrlError('Invalid Link', 'Please paste or enter a media URL before analyzing.');
+        return;
+      }
+      input.value = '';
+      displayCaughtItem(val);
+    }
+
+    async function handleOrbTap() {
+      const fallback = document.getElementById('paste-fallback');
+      const input = document.getElementById('paste-input');
+      try {
+        if (navigator.clipboard && typeof navigator.clipboard.readText === 'function') {
+          const clipText = (await navigator.clipboard.readText()).trim();
+          if (clipText) {
+            displayCaughtItem(clipText);
+            return;
+          }
+          showStatus('Clipboard is empty');
+          return;
+        }
+      } catch (err) {
+        // Browser or iframe blocked direct clipboard read; reveal instant paste fallback
+      }
+      if (fallback && input) {
+        fallback.classList.remove('hidden');
+        input.focus();
+        showStatus('Tap and paste your copied link');
+      }
+    }
+
+    const pasteInputEl = document.getElementById('paste-input');
+    if (pasteInputEl) {
+      pasteInputEl.addEventListener('paste', (e) => {
+        const pasted = (e.clipboardData || window.clipboardData)?.getData('text');
+        if (pasted && pasted.trim()) {
+          e.preventDefault();
+          displayCaughtItem(pasted.trim());
+        }
+      });
+      pasteInputEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') catchManualInput();
+      });
+    }
+  </script>
+
+
+
+</body></html>

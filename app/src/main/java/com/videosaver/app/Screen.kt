@@ -1,15 +1,18 @@
 package com.videosaver.app
 
 import android.Manifest
+import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.widget.Toast
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -26,8 +29,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.verticalScroll
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.AlertDialog
@@ -36,6 +41,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -54,6 +60,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -73,6 +80,8 @@ fun AppScreen(vm: MainViewModel) {
                 .getBoolean("welcome_completed", false)
         )
     }
+    var showAbout by rememberSaveable { mutableStateOf(false) }
+    BackHandler(enabled = showAbout) { showAbout = false }
 
     val permLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
     LaunchedEffect(showWelcome) {
@@ -107,11 +116,13 @@ fun AppScreen(vm: MainViewModel) {
                             .background(Brush.linearGradient(listOf(Purple, Cyan))),
                         contentAlignment = Alignment.Center
                     ) {
-                        Text(
-                            "AY",
-                            color = androidx.compose.ui.graphics.Color.White,
-                            fontSize = 20.sp,
-                            fontWeight = FontWeight.ExtraBold
+                        Image(
+                            painter = painterResource(R.drawable.developer_avatar),
+                            contentDescription = "Ayush",
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .clip(CircleShape)
                         )
                     }
                     Text("This app is made by", color = TextDim)
@@ -137,56 +148,157 @@ fun AppScreen(vm: MainViewModel) {
         )
     }
 
-    LazyColumn(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(Bg)
-            .statusBarsPadding()
-            .navigationBarsPadding(),
-        contentPadding = PaddingValues(16.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp)
-    ) {
-        item { Header(s) }
-        item { LinkCard(s, vm) }
-        s.error?.let { e -> item { ErrorCard(e) } }
-        if (s.analyzing) item { LoadingCard() }
-        s.info?.let { info -> item { InfoCard(info, s, vm) } }
-        if (s.downloading) item { ProgressCard(s, vm) }
-        s.message?.let { m -> item { MessageCard(m, vm) } }
-        if (s.history.isNotEmpty()) {
-            item {
-                Text(
-                    "Recent downloads",
-                    color = TextDim,
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    modifier = Modifier.padding(top = 6.dp)
-                )
+    if (showAbout) {
+        AboutScreen(onBack = { showAbout = false })
+    } else {
+        LazyColumn(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(Bg)
+                .statusBarsPadding()
+                .navigationBarsPadding(),
+            contentPadding = PaddingValues(16.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp)
+        ) {
+            item { Header(s, onAboutClick = { showAbout = true }) }
+            item { LinkCard(s, vm) }
+            s.error?.let { e -> item { ErrorCard(e) } }
+            if (s.analyzing) item { LoadingCard() }
+            s.info?.let { info -> item { InfoCard(info, s, vm) } }
+            if (s.downloading) item { ProgressCard(s, vm) }
+            s.message?.let { m -> item { MessageCard(m, vm) } }
+            if (s.history.isNotEmpty()) {
+                item {
+                    Text(
+                        "Recent downloads",
+                        color = TextDim,
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier.padding(top = 6.dp)
+                    )
+                }
+                items(s.history, key = { it.uri + it.time }) { h -> HistoryRow(h, vm) }
             }
-            items(s.history, key = { it.uri + it.time }) { h -> HistoryRow(h, vm) }
+            item { Footer(vm, s) }
         }
-        item { Footer(vm, s) }
     }
 }
 
 @Composable
-private fun Header(s: UiState) {
-    Column(Modifier.padding(top = 8.dp)) {
-        Text(
-            "All Media",
-            style = TextStyle(
-                brush = Brush.linearGradient(listOf(Purple, Cyan)),
-                fontSize = 32.sp,
-                fontWeight = FontWeight.ExtraBold
+private fun Header(s: UiState, onAboutClick: () -> Unit) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = 8.dp),
+        verticalAlignment = Alignment.Top,
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+        Column {
+            Text(
+                "All Media",
+                style = TextStyle(
+                    brush = Brush.linearGradient(listOf(Purple, Cyan)),
+                    fontSize = 32.sp,
+                    fontWeight = FontWeight.ExtraBold
+                )
             )
-        )
-        Text("1000+ sites  ·  one link  ·  up to 4K", color = TextDim, fontSize = 14.sp)
-        if (!s.ready && s.engineStatus.isNotBlank()) {
-            Spacer(Modifier.size(8.dp))
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                CircularProgressIndicator(Modifier.size(14.dp), strokeWidth = 2.dp, color = Cyan)
-                Spacer(Modifier.width(8.dp))
-                Text(s.engineStatus, color = Cyan, fontSize = 12.sp)
+            Text("1000+ sites  ·  one link  ·  up to 4K", color = TextDim, fontSize = 14.sp)
+            if (!s.ready && s.engineStatus.isNotBlank()) {
+                Spacer(Modifier.size(8.dp))
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    CircularProgressIndicator(Modifier.size(14.dp), strokeWidth = 2.dp, color = Cyan)
+                    Spacer(Modifier.width(8.dp))
+                    Text(s.engineStatus, color = Cyan, fontSize = 12.sp)
+                }
+            }
+        }
+        TextButton(onClick = onAboutClick) { Text("About", color = Cyan) }
+    }
+}
+
+@Composable
+private fun AboutScreen(onBack: () -> Unit) {
+    val context = LocalContext.current
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Bg)
+            .statusBarsPadding()
+            .navigationBarsPadding()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 24.dp, vertical = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(24.dp)
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            IconButton(onClick = onBack) {
+                Text("←", color = androidx.compose.ui.graphics.Color.White, fontSize = 24.sp)
+            }
+            Text("About", color = androidx.compose.ui.graphics.Color.White, fontSize = 20.sp)
+        }
+
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Image(
+                painter = painterResource(R.drawable.developer_avatar),
+                contentDescription = "Ayush, app developer",
+                contentScale = ContentScale.Crop,
+                modifier = Modifier
+                    .size(112.dp)
+                    .clip(CircleShape)
+            )
+            Text(
+                "All Media",
+                color = androidx.compose.ui.graphics.Color.White,
+                fontSize = 34.sp,
+                fontWeight = FontWeight.Light
+            )
+            Text(
+                "Version ${com.videosaver.app.BuildConfig.VERSION_NAME}",
+                color = TextDim,
+                fontSize = 12.sp,
+                modifier = Modifier
+                    .background(Surface2, RoundedCornerShape(8.dp))
+                    .padding(horizontal = 10.dp, vertical = 5.dp)
+            )
+        }
+
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("DEVELOPER", color = TextDim, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                colors = CardDefaults.cardColors(containerColor = Surface2),
+                shape = RoundedCornerShape(20.dp)
+            ) {
+                Text(
+                    "Developed by ~ Ayush",
+                    color = androidx.compose.ui.graphics.Color.White,
+                    fontSize = 16.sp,
+                    modifier = Modifier.padding(18.dp)
+                )
+            }
+        }
+
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("TELEGRAM", color = TextDim, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+            OutlinedButton(
+                onClick = {
+                    try {
+                        context.startActivity(
+                            Intent(Intent.ACTION_VIEW, Uri.parse("https://t.me/Zerotracechatbot"))
+                        )
+                    } catch (_: ActivityNotFoundException) {
+                        Toast.makeText(context, "Could not open Telegram link", Toast.LENGTH_SHORT).show()
+                    }
+                },
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(20.dp)
+            ) {
+                Text("@Zerotracechatbot", modifier = Modifier.weight(1f))
+                Text("↗")
             }
         }
     }

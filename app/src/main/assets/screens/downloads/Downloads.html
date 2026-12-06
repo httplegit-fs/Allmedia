@@ -1,0 +1,438 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Downloads — ALL Media By Ayush</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#EFA950',
+        'canvas-top': '#1A1A1A',
+        'canvas-bottom': '#0E0E0E',
+        'on-canvas': '#E5E5E5',
+        'on-canvas-muted': '#A3A3A3',
+        'light-primary': '#865300',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EFA950',
+        'light-on-primary-container': '#673F00',
+        'light-secondary': '#765936',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#FFF8F4',
+        'light-surface-container-low': '#FEF1E7',
+        'light-surface-container': '#F9ECE1',
+        'light-on-surface': '#201B14',
+        'light-on-surface-variant': '#514537',
+        'light-outline': '#847465',
+        'light-outline-variant': '#D6C3B1',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'dark-primary': '#FFC98A',
+        'dark-on-primary': '#472A00',
+        'dark-primary-container': '#EFA950',
+        'dark-on-primary-container': '#673F00',
+        'dark-secondary': '#E7C095',
+        'dark-on-secondary': '#432B0C',
+        'dark-surface': '#141414',
+        'dark-surface-container-low': '#1A1A1A',
+        'dark-surface-container': '#222222',
+        'dark-on-surface': '#EDE0D6',
+        'dark-on-surface-variant': '#B8B8B8',
+        'dark-outline': '#8C8C8C',
+        'dark-outline-variant': '#3D3D3D',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '1.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '1px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '4px', fontWeight: '300' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '6px', fontWeight: '300' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '3px', fontWeight: '400' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Geist:wght@300;400;500;600&amp;family=Space+Grotesk:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <style id="perf-120hz">
+    html, body { scroll-behavior: smooth; overscroll-behavior-y: contain; }
+    button, a, input, select { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+    nav[aria-label="Bottom navigation"] { will-change: transform; transform: translateZ(0); }
+    #dl-list > div, section { contain: layout style; }
+  </style>
+  <style id="theme-overrides">
+    html.light body { background-color: #FFF8F4 !important; color: #201B14 !important; }
+    html.light .bg-gradient-to-b { background: linear-gradient(180deg, #FFF8F4 0%, #FEF1E7 100%) !important; }
+    html.light .text-on-canvas { color: #201B14 !important; }
+    html.light .text-on-canvas-muted { color: #514537 !important; }
+    html.light .text-accent { color: #865300 !important; }
+    html.light .border-accent { border-color: #865300 !important; }
+    html.light .bg-accent { background-color: #865300 !important; color: #FFFFFF !important; }
+    html.light .text-dark-on-primary { color: #FFFFFF !important; }
+    html.light .text-dark-error { color: #BA1A1A !important; }
+    html.light .border-dark-error { border-color: #BA1A1A !important; }
+    html.light .border-dark-outline-variant, html.light .border-on-canvas-muted { border-color: #D6C3B1 !important; }
+    html.light .bg-dark-surface { background-color: #FFF8F4 !important; }
+    html.light .bg-dark-surface-container { background-color: #F9ECE1 !important; }
+    html.light section[style*="backdrop-filter"], html.light nav[style*="backdrop-filter"] { background: rgba(255, 252, 249, 0.88) !important; box-shadow: 0 8px 24px rgba(32, 27, 20, 0.08) !important; }
+    html.light #dl-toast { background-color: #201B14 !important; color: #FFF8F4 !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-on-canvas antialiased selection:bg-accent selection:text-dark-on-primary">
+
+  <div class="min-h-[884px] flex flex-col gap-gutter-lg bg-gradient-to-b from-canvas-top to-canvas-bottom px-page-margin pt-gutter-lg pb-28" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="flex items-center justify-between gap-gutter-sm">
+      <button type="button" onclick="handleAndroidBack()" aria-label="Go back" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-on-canvas-muted text-on-canvas transition-opacity duration-state-change hover:opacity-80">
+        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_back</span>
+      </button>
+      <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-canvas text-center">Downloads</h1>
+      <a href="../more/SecondaryViews.html?view=storage" aria-label="Open Storage Manager" class="inline-flex items-center gap-gutter-xs rounded-full border border-dark-outline-variant px-gutter-sm py-gutter-xs font-label text-label-sm text-accent hover:border-accent">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">storage</span>
+        <span>Storage</span>
+      </a>
+    </header>
+
+    <main class="flex-1 w-full max-w-sm mx-auto flex flex-col gap-gutter-md">
+
+      <!-- Filter Tabs -->
+      <div class="grid grid-cols-3 gap-gutter-xs rounded-xl border border-dark-outline-variant p-gutter-xs" style="background: rgba(255,255,255,0.04);">
+        <button type="button" data-filter="all" onclick="setFilter(&#39;all&#39;)" class="dl-filter-btn rounded-lg py-gutter-xs font-label text-label-sm bg-accent text-dark-on-primary transition-colors duration-state-change">All</button>
+        <button type="button" data-filter="video" onclick="setFilter(&#39;video&#39;)" class="dl-filter-btn rounded-lg py-gutter-xs font-label text-label-sm text-on-canvas-muted hover:text-on-canvas transition-colors duration-state-change">Videos</button>
+        <button type="button" data-filter="audio" onclick="setFilter(&#39;audio&#39;)" class="dl-filter-btn rounded-lg py-gutter-xs font-label text-label-sm text-on-canvas-muted hover:text-on-canvas transition-colors duration-state-change">Audio</button>
+      </div>
+
+      <!-- Search & Sort -->
+      <div class="flex items-center gap-gutter-xs">
+        <div class="flex-1 flex items-center gap-gutter-xs rounded-lg border border-dark-outline-variant px-gutter-sm py-gutter-xs" style="background: rgba(255,255,255,0.04);">
+          <span class="material-symbols-outlined text-on-canvas-muted text-body-md" aria-hidden="true">search</span>
+          <input id="dl-search" type="text" placeholder="Search downloaded files..." oninput="renderDownloads()" class="w-full bg-transparent border-0 text-on-canvas placeholder:text-on-canvas-muted font-body text-label-sm focus:ring-0 p-0">
+        </div>
+        <select id="dl-sort" aria-label="Sort downloads" onchange="renderDownloads()" class="rounded-lg border border-dark-outline-variant bg-dark-surface-container text-on-canvas font-body text-label-sm px-gutter-sm py-gutter-xs focus:ring-0">
+          <option value="newest" class="bg-dark-surface text-on-canvas">Newest</option>
+          <option value="oldest" class="bg-dark-surface text-on-canvas">Oldest</option>
+        </select>
+      </div>
+
+      <!-- File Actions: Rename Prompt -->
+      <div id="dl-rename-box" class="hidden rounded-xl border border-accent p-gutter-sm flex flex-col gap-gutter-xs" style="background: rgba(239,169,80,0.08);">
+        <span data-design-text-token="label-sm" class="font-body text-label-sm text-accent uppercase">Rename File</span>
+        <div class="flex items-center gap-gutter-xs">
+          <input id="dl-rename-input" type="text" class="flex-1 rounded-md border border-dark-outline-variant bg-dark-surface text-on-canvas font-body text-label-sm px-gutter-sm py-gutter-xs focus:ring-0">
+          <span id="dl-rename-ext" class="font-body text-label-sm text-on-canvas-muted">.mp4</span>
+        </div>
+        <div class="flex items-center justify-end gap-gutter-xs">
+          <button type="button" onclick="cancelRename()" class="rounded-full border border-dark-outline-variant px-gutter-sm py-gutter-xs font-body text-label-sm text-on-canvas-muted">Cancel</button>
+          <button type="button" onclick="confirmRename()" class="rounded-full bg-accent text-dark-on-primary px-gutter-sm py-gutter-xs font-label text-label-sm">Save</button>
+        </div>
+      </div>
+
+      <!-- File Actions: Delete Confirm -->
+      <div id="dl-delete-box" class="hidden rounded-xl border border-dark-error p-gutter-sm flex flex-col gap-gutter-xs" style="background: rgba(255,180,171,0.08);">
+        <p id="dl-delete-text" data-design-text-token="label-sm" class="font-body text-label-sm text-on-canvas"></p>
+        <div class="flex items-center justify-end gap-gutter-xs">
+          <button type="button" onclick="cancelDelete()" class="rounded-full border border-dark-outline-variant px-gutter-sm py-gutter-xs font-body text-label-sm text-on-canvas-muted">Cancel</button>
+          <button type="button" onclick="confirmDelete()" class="rounded-full border border-dark-error px-gutter-sm py-gutter-xs font-label text-label-sm text-dark-error">Delete</button>
+        </div>
+      </div>
+
+      <!-- File Info / Preview Modal Card -->
+      <section id="dl-preview-box" class="hidden rounded-xl border border-accent p-gutter-md flex flex-col gap-gutter-xs" style="background: rgba(239,169,80,0.08);">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span id="dl-preview-badge" data-design-text-token="label-sm" class="font-body text-label-sm text-accent uppercase">File Actions</span>
+          <button type="button" onclick="closePreview()" class="font-body text-label-sm text-on-canvas-muted hover:text-on-canvas">Close</button>
+        </div>
+        <p id="dl-preview-title" data-design-text-token="label-lg" class="font-label text-label-lg text-on-canvas truncate"></p>
+        <span id="dl-preview-meta" data-design-text-token="label-sm" class="font-body text-label-sm text-on-canvas-muted"></span>
+        <span id="dl-preview-uri" data-design-text-token="label-sm" class="font-body text-label-sm text-on-canvas-muted truncate"></span>
+      </section>
+
+      <!-- Downloaded Files List -->
+      <div id="dl-list" class="flex flex-col gap-gutter-sm"></div>
+
+    </main>
+
+  <!-- Floating Liquid-Glass Android Bottom Navigation (4 Tabs) -->
+  <nav aria-label="Bottom navigation" class="sticky bottom-4 mx-auto w-full max-w-sm rounded-full border border-dark-outline-variant px-gutter-sm py-gutter-xs grid grid-cols-4 gap-gutter-xs z-40" style="background: linear-gradient(145deg, rgba(255,255,255,0.12) 0%, rgba(24,23,22,0.82) 50%, rgba(14,14,14,0.94) 100%); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); box-shadow: inset 0 1px 1px rgba(255,255,255,0.22), 0 12px 32px rgba(0,0,0,0.55);">
+    <a href="../home/BlackHoleHome.html" class="flex flex-col items-center justify-center gap-gutter-xs rounded-full py-gutter-xs text-on-canvas-muted hover:text-on-canvas transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-body-lg" aria-hidden="true">home</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+    </a>
+    <a href="../downloads/Downloads.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs rounded-full py-gutter-xs bg-accent text-dark-on-primary transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-body-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">download_done</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">Downloads</span>
+    </a>
+    <a href="../queue/DownloadQueue.html" class="flex flex-col items-center justify-center gap-gutter-xs rounded-full py-gutter-xs text-on-canvas-muted hover:text-on-canvas transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-body-lg" aria-hidden="true">queue_music</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">Queue</span>
+    </a>
+    <a href="../settings/Settings.html" class="flex flex-col items-center justify-center gap-gutter-xs rounded-full py-gutter-xs text-on-canvas-muted hover:text-on-canvas transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-body-lg" aria-hidden="true">settings</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">Settings</span>
+    </a>
+  </nav>
+
+  </div>
+
+  <div id="dl-toast" role="status" aria-live="polite" class="fixed bottom-24 left-1/2 -translate-x-1/2 px-gutter-md py-gutter-sm rounded-full bg-dark-surface-container text-on-canvas border border-dark-outline-variant font-body text-body-md opacity-0 pointer-events-none transition-opacity duration-surface-enter ease-surface-enter whitespace-nowrap"></div>
+
+  <script>
+    const THEME_KEY = 'all_media_theme_v1';
+    const HISTORY_KEY = 'all_media_download_history_v1';
+    let historyItems = [];
+    let filterMode = 'all';
+    let pendingRenameId = null;
+    let pendingDeleteId = null;
+    let toastTimer = null;
+
+    function applyStoredTheme() {
+      let mode = 'dark';
+      try { mode = localStorage.getItem(THEME_KEY) || 'dark'; } catch (e) {}
+      let effective = mode;
+      if (mode === 'system') {
+        try { effective = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; } catch (e) { effective = 'dark'; }
+      }
+      document.documentElement.classList.toggle('dark', effective === 'dark');
+      document.documentElement.classList.toggle('light', effective === 'light');
+    }
+    applyStoredTheme();
+
+    function handleAndroidBack() {
+      if (window.history.length > 1) window.history.back();
+      else window.location.href = '../home/BlackHoleHome.html';
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('dl-toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0');
+      }, 2400);
+    }
+
+    function loadDownloads() {
+      try {
+        const raw = localStorage.getItem(HISTORY_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) historyItems = parsed;
+        }
+      } catch (e) {}
+
+      if (historyItems.length === 0 && !window.AndroidApp) {
+        const now = Date.now();
+        historyItems = [
+          { id: now - 3600000, fileName: 'Cinematic_Night_Drive_1080p.mp4', ext: 'MP4', qualityLabel: '1080p', sizeLabel: '~142 MB', location: '/Movies/ALL Media', status: 'Completed', unavailable: false, timestamp: now - 3600000 },
+          { id: now - 7200000, fileName: 'LoFi_Midnight_Session_320kbps.mp3', ext: 'MP3', qualityLabel: '320 kbps', sizeLabel: '~9.6 MB', location: '/Music/ALL Media', status: 'Completed', unavailable: false, timestamp: now - 7200000 },
+          { id: now - 10800000, fileName: 'Archived_Clip_720p.mp4', ext: 'MP4', qualityLabel: '720p', sizeLabel: '~78 MB', location: '/SD Card/Media', status: 'Unavailable', unavailable: true, timestamp: now - 10800000 },
+        ];
+      }
+      renderDownloads();
+    }
+
+    function saveDownloads() {
+      try { localStorage.setItem(HISTORY_KEY, JSON.stringify(historyItems)); } catch (e) {}
+    }
+
+    function setFilter(mode) {
+      filterMode = mode;
+      document.querySelectorAll('.dl-filter-btn').forEach((b) => {
+        const active = b.dataset.filter === mode;
+        b.className = active
+          ? 'dl-filter-btn rounded-lg py-gutter-xs font-label text-label-sm bg-accent text-dark-on-primary transition-colors duration-state-change'
+          : 'dl-filter-btn rounded-lg py-gutter-xs font-label text-label-sm text-on-canvas-muted hover:text-on-canvas transition-colors duration-state-change';
+      });
+      renderDownloads();
+    }
+
+    function renderDownloads() {
+      const list = document.getElementById('dl-list');
+      if (!list) return;
+      const q = (document.getElementById('dl-search')?.value || '').trim().toLowerCase();
+      const sort = document.getElementById('dl-sort')?.value || 'newest';
+
+      const filtered = historyItems.filter((item) => {
+        const matchQ = item.fileName.toLowerCase().includes(q);
+        const isAudio = item.ext === 'MP3' || item.ext === 'M4A';
+        if (filterMode === 'video') return matchQ && !isAudio;
+        if (filterMode === 'audio') return matchQ && isAudio;
+        return matchQ;
+      }).sort((a, b) => sort === 'oldest' ? a.timestamp - b.timestamp : b.timestamp - a.timestamp);
+
+      if (filtered.length === 0) {
+        list.innerHTML = '<p data-design-text-token="body-md" class="font-body text-body-md text-on-canvas-muted text-center py-gutter-lg">No downloaded files found.</p>';
+        return;
+      }
+
+      list.innerHTML = filtered.map((item) => {
+        const isAudio = item.ext === 'MP3' || item.ext === 'M4A';
+        const iconName = item.unavailable ? 'broken_image' : (isAudio ? 'music_note' : 'play_circle');
+        const badgeCls = item.unavailable ? 'border-dark-error text-dark-error' : 'border-accent text-accent';
+        const dateStr = new Date(item.timestamp).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+        return `
+          <div class="rounded-xl border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-xs" style="background: linear-gradient(145deg, rgba(255,255,255,0.08) 0%, rgba(22,22,22,0.88) 100%); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);">
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" onclick="openItem(${item.id})" class="w-12 h-10 rounded-lg border border-dark-outline-variant shrink-0 flex items-center justify-center bg-dark-surface-container">
+                <span class="material-symbols-outlined ${item.unavailable ? 'text-dark-error' : 'text-accent'} text-title-lg" aria-hidden="true">${iconName}</span>
+              </button>
+              <div class="min-w-0 flex-1 flex flex-col">
+                <p class="font-label text-label-sm text-on-canvas truncate">${item.fileName}</p>
+                <span class="font-body text-label-sm text-on-canvas-muted truncate">${item.ext} • ${item.qualityLabel} • ${item.sizeLabel} • ${dateStr}</span>
+              </div>
+              <span class="px-gutter-xs py-gutter-xs rounded-full border ${badgeCls} font-body text-label-sm shrink-0">${item.unavailable ? 'Missing' : item.status}</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-xs pt-gutter-xs">
+              <div class="flex items-center gap-gutter-xs">
+                <button type="button" onclick="openItem(${item.id})" class="rounded-full border border-dark-outline-variant px-gutter-sm py-gutter-xs font-body text-label-sm text-on-canvas hover:border-accent">Open</button>
+                <button type="button" onclick="shareItem(${item.id})" class="rounded-full border border-dark-outline-variant px-gutter-sm py-gutter-xs font-body text-label-sm text-on-canvas hover:border-accent">Share</button>
+                <button type="button" onclick="startRename(${item.id})" class="rounded-full border border-dark-outline-variant px-gutter-sm py-gutter-xs font-body text-label-sm text-on-canvas hover:border-accent">Rename</button>
+                <button type="button" onclick="showInfo(${item.id})" class="rounded-full border border-dark-outline-variant px-gutter-sm py-gutter-xs font-body text-label-sm text-on-canvas hover:border-accent">Info</button>
+              </div>
+              <button type="button" onclick="startDelete(${item.id})" class="rounded-full border border-dark-outline-variant px-gutter-sm py-gutter-xs font-body text-label-sm text-dark-error hover:border-dark-error">Delete</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openItem(id) {
+      const item = historyItems.find((i) => i.id === id);
+      if (!item) return;
+      if (item.unavailable) { showToast('File missing or unavailable'); return; }
+      document.getElementById('dl-preview-badge').textContent = 'FileProvider Preview';
+      document.getElementById('dl-preview-title').textContent = item.fileName;
+      document.getElementById('dl-preview-meta').textContent = `${item.ext} • ${item.qualityLabel} • ${item.sizeLabel} • ${item.location}`;
+      document.getElementById('dl-preview-uri').textContent = `content://com.ayush.allmedia.fileprovider/media/${item.id}`;
+      document.getElementById('dl-preview-box').classList.remove('hidden');
+    }
+
+    function showInfo(id) {
+      const item = historyItems.find((i) => i.id === id);
+      if (!item) return;
+      const dateStr = new Date(item.timestamp).toLocaleString();
+      document.getElementById('dl-preview-badge').textContent = item.unavailable ? 'Missing File Info' : 'File Information';
+      document.getElementById('dl-preview-title').textContent = item.fileName;
+      document.getElementById('dl-preview-meta').textContent = `${item.ext} • ${item.qualityLabel} • ${item.sizeLabel} • ${dateStr}`;
+      document.getElementById('dl-preview-uri').textContent = item.unavailable ? 'File not found on storage' : `${item.location} • content://com.ayush.allmedia.fileprovider/media/${item.id}`;
+      document.getElementById('dl-preview-box').classList.remove('hidden');
+    }
+
+    function closePreview() {
+      document.getElementById('dl-preview-box').classList.add('hidden');
+    }
+
+    function shareItem(id) {
+      const item = historyItems.find((i) => i.id === id);
+      if (!item || item.unavailable) { showToast('File unavailable to share'); return; }
+      showToast(`Sharing ${item.fileName}`);
+    }
+
+    function startRename(id) {
+      const item = historyItems.find((i) => i.id === id);
+      if (!item || item.unavailable) return;
+      pendingRenameId = id;
+      const dot = item.fileName.lastIndexOf('.');
+      document.getElementById('dl-rename-input').value = dot > 0 ? item.fileName.slice(0, dot) : item.fileName;
+      document.getElementById('dl-rename-ext').textContent = dot > 0 ? item.fileName.slice(dot) : '';
+      document.getElementById('dl-rename-box').classList.remove('hidden');
+    }
+
+    function cancelRename() {
+      pendingRenameId = null;
+      document.getElementById('dl-rename-box').classList.add('hidden');
+    }
+
+    function confirmRename() {
+      const item = historyItems.find((i) => i.id === pendingRenameId);
+      const base = document.getElementById('dl-rename-input').value.trim();
+      const ext = document.getElementById('dl-rename-ext').textContent;
+      if (!item || !base) return;
+      item.fileName = `${base}${ext}`;
+      saveDownloads();
+      cancelRename();
+      renderDownloads();
+      showToast(`Renamed to ${item.fileName}`);
+    }
+
+    function startDelete(id) {
+      const item = historyItems.find((i) => i.id === id);
+      if (!item) return;
+      pendingDeleteId = id;
+      document.getElementById('dl-delete-text').textContent = `Delete "${item.fileName}" permanently?`;
+      document.getElementById('dl-delete-box').classList.remove('hidden');
+    }
+
+    function cancelDelete() {
+      pendingDeleteId = null;
+      document.getElementById('dl-delete-box').classList.add('hidden');
+    }
+
+    function confirmDelete() {
+      historyItems = historyItems.filter((i) => i.id !== pendingDeleteId);
+      saveDownloads();
+      cancelDelete();
+      closePreview();
+      renderDownloads();
+      showToast('File deleted');
+    }
+
+    loadDownloads();
+  </script>
+
+
+
+</body></html>

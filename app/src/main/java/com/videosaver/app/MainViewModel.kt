@@ -5,6 +5,7 @@ import android.content.Context
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -35,7 +36,19 @@ data class UiState(
     val progress: Float = 0f,
     val statusLine: String = "",
     val message: String? = null,
-    val history: List<HistoryItem> = emptyList()
+    val history: List<HistoryItem> = emptyList(),
+    val queue: List<QueuedDownload> = emptyList()
+)
+
+data class QueuedDownload(
+    val id: String,
+    val url: String,
+    val height: Int,
+    val audioOnly: Boolean,
+    val audioFormat: String,
+    val status: String = "Waiting",
+    val progress: Float = 0f,
+    val error: String? = null
 )
 
 class MainViewModel(application: Application) : AndroidViewModel(application) {
@@ -49,6 +62,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private var processId: String? = null
     @Volatile private var cancelled = false
     private var pendingAnalyze = false
+    private var queueWorker: Job? = null
+    private var activeQueueId: String? = null
 
     init {
         _state.update { it.copy(history = loadHistory()) }
@@ -62,6 +77,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     // offline or rate-limited: keep the bundled engine
                 }
                 _state.update { it.copy(ready = true, engineStatus = "") }
+                startQueueWorker()
                 if (pendingAnalyze) {
                     pendingAnalyze = false
                     analyze()
@@ -117,7 +133,13 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    fun download(audioOnly: Boolean) {
+    fun download(audioOnly: Boolean, audioFormat: String = "mp3") {
+        viewModelScope.launch(Dispatchers.IO) {
+            performDownload(audioOnly, audioFormat)
+        }
+    }
+
+    private suspend fun performDownload(audioOnly: Boolean, audioFormat: String) {
         val st = _state.value
         val info = st.info ?: return
         if (st.downloading || !st.ready) return
@@ -128,45 +150,144 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         _state.update {
             it.copy(downloading = true, progress = 0f, statusLine = "Starting…", message = null, error = null)
         }
-        viewModelScope.launch(Dispatchers.IO) {
-            try {
-                val file = Engine.download(ctx, info.url, height, audioOnly, id) { p, eta, _ ->
-                    val pct = p.coerceIn(0f, 100f)
-                    val line = when {
-                        pct >= 100f -> "Processing…"
-                        eta > 0 -> "${pct.toInt()}%  ·  ETA ${fmtDur(eta)}"
-                        else -> "${pct.toInt()}%"
-                    }
-                    _state.update { it.copy(progress = pct, statusLine = line) }
+        try {
+            val file = Engine.download(ctx, info.url, height, audioOnly, id, audioFormat) { p, eta, _ ->
+                val pct = p.coerceIn(0f, 100f)
+                val line = when {
+                    pct >= 100f -> "Processing…"
+                    eta > 0 -> "${pct.toInt()}%  ·  ETA ${fmtDur(eta)}"
+                    else -> "${pct.toInt()}%"
                 }
-                _state.update { it.copy(statusLine = "Saving to Downloads…") }
-                val uri = Storage.saveToDownloads(ctx, file)
-                val item = HistoryItem(
-                    name = file.name,
-                    uri = uri.toString(),
-                    size = file.length(),
-                    time = System.currentTimeMillis(),
-                    mime = Storage.mimeOf(file.name)
+                _state.update { current ->
+                    val queue = activeQueueId?.let { queueId ->
+                        current.queue.map { queued ->
+                            if (queued.id == queueId) queued.copy(progress = pct) else queued
+                        }
+                    } ?: current.queue
+                    current.copy(progress = pct, statusLine = line, queue = queue)
+                }
+            }
+            _state.update { it.copy(statusLine = "Saving to Downloads…") }
+            val uri = Storage.saveToDownloads(ctx, file)
+            val item = HistoryItem(
+                name = file.name,
+                uri = uri.toString(),
+                size = file.length(),
+                time = System.currentTimeMillis(),
+                mime = Storage.mimeOf(file.name)
+            )
+            val newHistory = (listOf(item) + _state.value.history).take(30)
+            saveHistory(newHistory)
+            _state.update {
+                it.copy(
+                    history = newHistory,
+                    message = "✅ Saved to Downloads/VideoSaver\n${file.name}"
                 )
-                val newHistory = (listOf(item) + _state.value.history).take(30)
-                saveHistory(newHistory)
-                _state.update {
-                    it.copy(
-                        history = newHistory,
-                        message = "✅ Saved to Downloads/VideoSaver\n${file.name}"
+            }
+        } catch (e: Exception) {
+            if (cancelled) {
+                _state.update { it.copy(message = "🚫 Download cancelled") }
+            } else {
+                _state.update { it.copy(error = friendlyError(e)) }
+            }
+        } finally {
+            File(ctx.filesDir, "dl/$id").deleteRecursively()
+            processId = null
+            _state.update { it.copy(downloading = false, progress = 0f, statusLine = "") }
+        }
+    }
+
+    fun enqueueDownloads(urls: List<String>, height: Int, audioOnly: Boolean, audioFormat: String) {
+        val entries = urls.mapNotNull { extractUrl(it) }.distinct().map { url ->
+            QueuedDownload(
+                id = UUID.randomUUID().toString(),
+                url = url,
+                height = height,
+                audioOnly = audioOnly,
+                audioFormat = audioFormat
+            )
+        }
+        if (entries.isEmpty()) return
+        _state.update { current ->
+            val existingUrls = current.queue.mapTo(mutableSetOf()) { it.url }
+            val unique = entries.filter { existingUrls.add(it.url) }
+            current.copy(queue = current.queue + unique)
+        }
+        startQueueWorker()
+    }
+
+    fun removeQueuedDownload(id: String) {
+        if (activeQueueId == id) cancel()
+        _state.update { current -> current.copy(queue = current.queue.filterNot { it.id == id }) }
+    }
+
+    fun retryQueuedDownload(id: String) {
+        _state.update { current ->
+            current.copy(
+                queue = current.queue.map {
+                    if (it.id == id && it.status == "Failed") it.copy(status = "Waiting", error = null, progress = 0f)
+                    else it
+                }
+            )
+        }
+        startQueueWorker()
+    }
+
+    fun clearCompletedQueue() {
+        _state.update { current -> current.copy(queue = current.queue.filterNot { it.status == "Completed" }) }
+    }
+
+    private fun startQueueWorker() {
+        if (queueWorker?.isActive == true || !_state.value.ready) return
+        queueWorker = viewModelScope.launch(Dispatchers.IO) {
+            while (true) {
+                val next = _state.value.queue.firstOrNull { it.status == "Waiting" } ?: break
+                _state.update { current ->
+                    current.copy(
+                        link = next.url,
+                        info = null,
+                        error = null,
+                        queue = current.queue.map {
+                            if (it.id == next.id) it.copy(status = "Analyzing") else it
+                        }
                     )
                 }
-            } catch (e: Exception) {
-                if (cancelled) {
-                    _state.update { it.copy(message = "🚫 Download cancelled") }
-                } else {
-                    _state.update { it.copy(error = friendlyError(e)) }
+                try {
+                    val metadata = Engine.analyze(next.url)
+                    _state.update {
+                        it.copy(
+                            info = metadata,
+                            selectedHeight = next.height,
+                            queue = it.queue.map { queued ->
+                                if (queued.id == next.id) queued.copy(status = "Downloading") else queued
+                            }
+                        )
+                    }
+                    activeQueueId = next.id
+                    performDownload(next.audioOnly, next.audioFormat)
+                    val finished = _state.value.error == null && _state.value.message?.startsWith("✅") == true
+                    _state.update { current ->
+                        current.copy(
+                            queue = current.queue.map {
+                                if (it.id == next.id) {
+                                    it.copy(status = if (finished) "Completed" else "Failed", error = current.error)
+                                } else it
+                            }
+                        )
+                    }
+                } catch (e: Exception) {
+                    _state.update { current ->
+                        current.copy(
+                            queue = current.queue.map {
+                                if (it.id == next.id) it.copy(status = "Failed", error = friendlyError(e)) else it
+                            }
+                        )
+                    }
+                } finally {
+                    activeQueueId = null
                 }
-            } finally {
-                File(ctx.filesDir, "dl/$id").deleteRecursively()
-                processId = null
-                _state.update { it.copy(downloading = false, progress = 0f, statusLine = "") }
             }
+            queueWorker = null
         }
     }
 
@@ -192,6 +313,38 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         val list = _state.value.history.filterNot { it.uri == item.uri && it.time == item.time }
         saveHistory(list)
         _state.update { it.copy(history = list) }
+    }
+
+    fun deleteHistoryItem(index: Int) {
+        val item = _state.value.history.getOrNull(index) ?: return
+        viewModelScope.launch(Dispatchers.IO) {
+            try {
+                Storage.deleteDownload(ctx, item)
+                val list = _state.value.history.filterNot { it.uri == item.uri && it.time == item.time }
+                saveHistory(list)
+                _state.update { it.copy(history = list, message = "Removed ${item.name}") }
+            } catch (e: Exception) {
+                _state.update { it.copy(error = "Could not delete ${item.name}: ${e.message}") }
+            }
+        }
+    }
+
+    fun renameHistoryItem(index: Int, requestedName: String) {
+        val item = _state.value.history.getOrNull(index) ?: return
+        viewModelScope.launch(Dispatchers.IO) {
+            try {
+                val (newName, newUri) = Storage.renameDownload(ctx, item, requestedName)
+                val list = _state.value.history.map {
+                    if (it.uri == item.uri && it.time == item.time) {
+                        it.copy(name = newName, uri = newUri.toString())
+                    } else it
+                }
+                saveHistory(list)
+                _state.update { it.copy(history = list, message = "Renamed to $newName") }
+            } catch (e: Exception) {
+                _state.update { it.copy(error = "Could not rename ${item.name}: ${e.message}") }
+            }
+        }
     }
 
     private fun loadHistory(): List<HistoryItem> {
