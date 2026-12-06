@@ -11,6 +11,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -28,6 +29,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -41,6 +44,9 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -61,15 +67,74 @@ import coil.compose.AsyncImage
 fun AppScreen(vm: MainViewModel) {
     val s by vm.state.collectAsStateWithLifecycle()
     val ctx = LocalContext.current
+    var showWelcome by rememberSaveable {
+        mutableStateOf(
+            !ctx.getSharedPreferences("app_preferences", Context.MODE_PRIVATE)
+                .getBoolean("welcome_completed", false)
+        )
+    }
 
     val permLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
-    LaunchedEffect(Unit) {
-        if (Build.VERSION.SDK_INT <= 28 &&
+    LaunchedEffect(showWelcome) {
+        if (!showWelcome &&
+            Build.VERSION.SDK_INT <= 28 &&
             ContextCompat.checkSelfPermission(ctx, Manifest.permission.WRITE_EXTERNAL_STORAGE)
             != PackageManager.PERMISSION_GRANTED
         ) {
             permLauncher.launch(Manifest.permission.WRITE_EXTERNAL_STORAGE)
         }
+    }
+
+    if (showWelcome) {
+        AlertDialog(
+            onDismissRequest = {},
+            title = {
+                Text(
+                    "Welcome to All Media",
+                    fontWeight = FontWeight.Bold
+                )
+            },
+            text = {
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(64.dp)
+                            .clip(CircleShape)
+                            .background(Brush.linearGradient(listOf(Purple, Cyan))),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            "AY",
+                            color = androidx.compose.ui.graphics.Color.White,
+                            fontSize = 20.sp,
+                            fontWeight = FontWeight.ExtraBold
+                        )
+                    }
+                    Text("This app is made by", color = TextDim)
+                    Text("~ Ayush", fontWeight = FontWeight.SemiBold)
+                }
+            },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        ctx.getSharedPreferences("app_preferences", Context.MODE_PRIVATE)
+                            .edit()
+                            .putBoolean("welcome_completed", true)
+                            .apply()
+                        showWelcome = false
+                    },
+                    shape = RoundedCornerShape(14.dp)
+                ) {
+                    Text("Start App")
+                }
+            },
+            shape = RoundedCornerShape(24.dp),
+            containerColor = Surface1
+        )
     }
 
     LazyColumn(
@@ -108,7 +173,7 @@ fun AppScreen(vm: MainViewModel) {
 private fun Header(s: UiState) {
     Column(Modifier.padding(top = 8.dp)) {
         Text(
-            "Video Saver",
+            "All Media",
             style = TextStyle(
                 brush = Brush.linearGradient(listOf(Purple, Cyan)),
                 fontSize = 32.sp,

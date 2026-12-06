@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "VideoSaver"
+rootProject.name = "AllMedia"
 include(":app")
