@@ -365,7 +365,10 @@ private class NativeWebBridge(
             .setType(item.mime)
             .putExtra(Intent.EXTRA_STREAM, Uri.parse(item.uri))
             .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-        launchIntent(Intent.createChooser(send, "Share ${item.name}").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        launchIntent(
+            Intent.createChooser(send, "Share ${item.name}").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+            "No app found to share this file"
+        )
     }
 
     @JavascriptInterface
