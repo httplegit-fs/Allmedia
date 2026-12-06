@@ -141,11 +141,29 @@
         if (image.src !== info.thumbnail) image.src = info.thumbnail;
       }
 
-      const available = new Set((info.qualities || []).map((quality) => String(quality.height)));
+      const qualities = info.qualities || [];
+      const available = new Set(qualities.map((quality) => String(quality.height)));
+      const bestQuality = qualities.reduce(
+        (best, quality) => (quality.height > (best?.height || 0) ? quality : best),
+        null
+      );
       document.querySelectorAll('.quality-btn').forEach((button) => {
         const height = String(button.dataset.quality || '').replace(/\D/g, '');
         if (height) button.classList.toggle('hidden', !available.has(height));
+        const quality = height
+          ? qualities.find((item) => String(item.height) === height)
+          : bestQuality;
+        const size = Number(quality?.size) || 0;
+        const sizeLabel = size > 0 ? `~${formatSize(size)}` : 'Size unavailable';
+        button.dataset.size = sizeLabel;
+        button.dataset.mb = size > 0 ? String(size / (1024 * 1024)) : '';
+        const sizeText = button.querySelector(':scope > span:last-child');
+        if (sizeText) sizeText.textContent = `MP4 • ${sizeLabel}`;
       });
+      const selectedQuality = document.querySelector('.quality-btn[aria-pressed="true"]');
+      if (selectedQuality && typeof window.selectQuality === 'function') {
+        window.selectQuality(selectedQuality);
+      }
     } else if (!state.analyzing && !state.downloading && !state.link) {
       show('caught-card', false);
     }

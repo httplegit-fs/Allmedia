@@ -34,6 +34,7 @@ data class UiState(
     val error: String? = null,
     val downloading: Boolean = false,
     val progress: Float = 0f,
+    val downloadedBytes: Long = 0L,
     val statusLine: String = "",
     val message: String? = null,
     val history: List<HistoryItem> = emptyList(),
@@ -147,16 +148,35 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         processId = id
         cancelled = false
         val height = if (audioOnly) 0 else st.selectedHeight
+        val expectedBytes = if (audioOnly) 0L else {
+            info.qualities.firstOrNull { it.height == height }?.sizeBytes
+                ?: info.qualities.firstOrNull { height == 0 || it.height <= height }?.sizeBytes
+                ?: 0L
+        }
         _state.update {
-            it.copy(downloading = true, progress = 0f, statusLine = "Starting…", message = null, error = null)
+            it.copy(
+                downloading = true,
+                progress = 0f,
+                downloadedBytes = 0L,
+                statusLine = "Starting…",
+                message = null,
+                error = null
+            )
         }
         try {
-            val file = Engine.download(ctx, info.url, height, audioOnly, id, audioFormat) { p, eta, _ ->
+            val file = Engine.download(ctx, info.url, height, audioOnly, id, audioFormat) { p, eta, _, bytes ->
                 val pct = p.coerceIn(0f, 100f)
+                val sizeLine = if (bytes > 0L) {
+                    "Downloaded ${humanSize(bytes)}" +
+                        if (expectedBytes > 0L) " / ~${humanSize(expectedBytes)}" else ""
+                } else {
+                    ""
+                }
                 val line = when {
-                    pct >= 100f -> "Processing…"
-                    eta > 0 -> "${pct.toInt()}%  ·  ETA ${fmtDur(eta)}"
-                    else -> "${pct.toInt()}%"
+                    pct >= 100f -> listOf(sizeLine, "Processing…").filter(String::isNotBlank).joinToString(" · ")
+                    eta > 0 -> listOf(sizeLine, "${pct.toInt()}%  ·  ETA ${fmtDur(eta)}")
+                        .filter(String::isNotBlank).joinToString(" · ")
+                    else -> listOf(sizeLine, "${pct.toInt()}%").filter(String::isNotBlank).joinToString(" · ")
                 }
                 _state.update { current ->
                     val queue = activeQueueId?.let { queueId ->
@@ -164,10 +184,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                             if (queued.id == queueId) queued.copy(progress = pct) else queued
                         }
                     } ?: current.queue
-                    current.copy(progress = pct, statusLine = line, queue = queue)
+                    current.copy(progress = pct, downloadedBytes = bytes, statusLine = line, queue = queue)
                 }
             }
-            _state.update { it.copy(statusLine = "Saving to Downloads…") }
+            _state.update { it.copy(statusLine = "Saving ${humanSize(file.length())} to Downloads…") }
             val uri = Storage.saveToDownloads(ctx, file)
             val item = HistoryItem(
                 name = file.name,
@@ -193,7 +213,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         } finally {
             File(ctx.filesDir, "dl/$id").deleteRecursively()
             processId = null
-            _state.update { it.copy(downloading = false, progress = 0f, statusLine = "") }
+            _state.update {
+                it.copy(downloading = false, progress = 0f, downloadedBytes = 0L, statusLine = "")
+            }
         }
     }
 

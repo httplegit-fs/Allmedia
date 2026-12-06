@@ -1098,7 +1098,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       selectedQuality = btn.dataset.quality || 'Best Quality';
       selectedSize = btn.dataset.size || '';
-      selectedTotalMb = Number(btn.dataset.mb || 142);
+      selectedTotalMb = Number(btn.dataset.mb || 0);
       const formatInfo = document.getElementById('format-info');
       if (formatInfo) {
         formatInfo.textContent = (btn.dataset.format || 'MP4') + ' • H.264 + AAC';

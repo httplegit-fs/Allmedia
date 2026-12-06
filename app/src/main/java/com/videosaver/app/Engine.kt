@@ -63,6 +63,7 @@ object Engine {
 
         var audioSize = 0L
         val byHeight = TreeMap<Int, Long>(compareByDescending<Int> { it })
+        val videoOnlyByHeight = mutableMapOf<Int, Long>()
         val formats = json.optJSONArray("formats")
         if (formats != null) {
             for (i in 0 until formats.length()) {
@@ -71,17 +72,27 @@ object Engine {
                 val a = f.optString("acodec", "none")
                 val hasVideo = v != "none" && v != "null"
                 val hasAudio = a != "none" && a != "null"
-                val size = maxOf(f.optLong("filesize", 0L), f.optLong("filesize_approx", 0L))
+                val size = f.optLong("filesize").takeIf { it > 0L }
+                    ?: f.optLong("filesize_approx").coerceAtLeast(0L)
                 val h = f.optInt("height", 0)
                 if (h > 0 && hasVideo) {
-                    byHeight[h] = maxOf(byHeight[h] ?: 0L, size)
+                    if (hasAudio) {
+                        byHeight[h] = maxOf(byHeight[h] ?: 0L, size)
+                    } else {
+                        videoOnlyByHeight[h] = maxOf(videoOnlyByHeight[h] ?: 0L, size)
+                    }
                 } else if (!hasVideo && hasAudio) {
                     audioSize = maxOf(audioSize, size)
                 }
             }
         }
+        videoOnlyByHeight.forEach { (height, size) ->
+            if (size > 0L && audioSize > 0L) {
+                byHeight[height] = maxOf(byHeight[height] ?: 0L, size + audioSize)
+            }
+        }
         val qualities = byHeight.entries.take(8).map {
-            Quality(it.key, if (it.value > 0) it.value + audioSize else 0L)
+            Quality(it.key, it.value)
         }
         val dur = json.optDouble("duration", 0.0)
         val site = clean(json.optString("extractor_key", "Web"))
@@ -104,7 +115,7 @@ object Engine {
         audioOnly: Boolean,
         processId: String,
         audioFormat: String = "mp3",
-        onProgress: (Float, Long, String) -> Unit
+        onProgress: (Float, Long, String, Long) -> Unit
     ): File {
         val dir = File(ctx.filesDir, "dl/$processId").apply { mkdirs() }
         val req = YoutubeDLRequest(url)
@@ -126,7 +137,10 @@ object Engine {
             req.addOption("--merge-output-format", "mp4")
         }
         YoutubeDL.getInstance().execute(req, processId) { progress, eta, line ->
-            onProgress(progress, eta, line)
+            val downloadedBytes = dir.walkTopDown()
+                .filter { it.isFile && !it.name.endsWith(".ytdl") }
+                .sumOf { it.length() }
+            onProgress(progress, eta, line, downloadedBytes)
         }
         return dir.listFiles()
             ?.filter { it.isFile && !it.name.endsWith(".part") && !it.name.endsWith(".ytdl") }
